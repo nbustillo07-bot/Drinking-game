@@ -47,6 +47,19 @@ function cleanEntries(list) {
   });
 }
 
+function fullEntries(list) {
+  if (!Array.isArray(list)) return [];
+  const s = (v, n) => String(v == null ? "" : v).slice(0, n);
+  return list.slice(0, 20000).flatMap(e => {
+    if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))) return [];
+    const q = Math.round(Number(e.qty)), ml = Math.round(Number(e.ml));
+    if (!(q >= 1 && q <= 100) || !String(e.drink || "").trim()) return [];
+    const o = { id: Number(e.id) || 0, date: e.date, time: /^\d{2}:\d{2}$/.test(String(e.time)) ? e.time : "", drink: s(e.drink, 60).trim(), qty: q, place: s(e.place, 100) };
+    if (ml >= 10 && ml <= 5000) o.ml = ml;
+    return [o];
+  });
+}
+
 const actions = {
   async register(b) {
     const name = cleanName(b.name);
@@ -69,7 +82,15 @@ const actions = {
     await auth(b);
     const e = cleanEntries(b.entries);
     await r("SET", "entries:" + b.id, JSON.stringify(e));
+    await r("SET", "mine:" + b.id, JSON.stringify(fullEntries(b.entries)));
     return { ok: true, count: e.length };
+  },
+
+  // Para pasar la cuenta a otro teléfono o a la app instalada
+  async me(b) {
+    const u = await auth(b);
+    const mine = JSON.parse((await r("GET", "mine:" + b.id)) || "[]");
+    return { name: u.name, entries: mine };
   },
 
   async myGroups(b) {
