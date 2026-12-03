@@ -57,6 +57,13 @@ label.l{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14p
 .dt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .big{display:block;width:100%;border:2px solid var(--ink);background:var(--ink);color:var(--yel);font:400 24px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:16px;border-radius:6px;cursor:pointer;margin-top:16px;box-shadow:4px 4px 0 var(--yel)}
 .big.alt{background:var(--yel);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.photo-box{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.photo-pick{display:block;width:100%;text-align:center;border:2px dashed var(--line);border-radius:6px;padding:12px;background:var(--paper2);color:var(--fg);font-weight:700;cursor:pointer}
+.photo-preview{display:block;width:100%;max-height:220px;object-fit:contain;margin-top:10px;border-radius:6px;background:var(--paper2)}
+.photo-thumb{width:54px;height:54px;object-fit:cover;border:2px solid var(--line);border-radius:6px;display:block}
+.photo-open{padding:0;border:0;background:none;cursor:pointer;flex:none}
+#photoView img{display:block;max-width:100%;max-height:76vh;margin:16px auto;object-fit:contain}
+.big:disabled{opacity:.55;cursor:wait}
 .big:active,.icon:active{transform:translate(2px,2px);box-shadow:none}
 .row{display:flex;gap:8px;align-items:stretch}
 .row input{flex:1}
@@ -118,6 +125,9 @@ tr.me td{font-weight:800}
 .gi{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:2px solid var(--line);background:var(--paper2);color:var(--fg);font:inherit;padding:13px 14px;border-radius:6px;cursor:pointer;margin-top:8px}
 .gi b{font:400 20px Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 .gi small{display:block;color:var(--mut)}
+.admin-tag{display:inline-block;font:700 11px Archivo,sans-serif;background:#ffd23f;color:#17120e;padding:3px 7px;border:1px solid #17120e;border-radius:4px;vertical-align:middle;margin-left:5px}
+.member-admin-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.member-admin-row:last-child{border-bottom:0}.member-admin-actions{display:flex;gap:12px;flex-wrap:wrap}.kick-btn{color:#a52525!important}
 .inv{background:var(--yel);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:14px;margin-top:12px}
 .inv .u{font:13px ui-monospace,Menlo,monospace;word-break:break-all;margin:6px 0 10px}
 .inv .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -164,6 +174,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
       <div class="qty"><button id="m" aria-label="Menos">−</button><b id="qty">1</b><button id="p" aria-label="Más">+</button></div>
       <div class="when"><span>Cuándo: <b id="whenTxt">ahora</b></span><button class="lnk" id="whenBtn">Cambiar</button></div>
       <div class="dt" id="dtBox" hidden><input id="fecha" type="date" aria-label="Fecha"><input id="hora" type="time" aria-label="Hora"></div>
+      <div class="photo-box">
+        <label class="l" style="margin-top:0">Foto del trago · opcional</label>
+        <label class="photo-pick" for="drinkPhoto" id="photoPick">📷 Agregar foto</label>
+        <input id="drinkPhoto" type="file" accept="image/*" hidden>
+        <img id="photoPreview" class="photo-preview" alt="Vista previa de tu foto" hidden>
+        <button type="button" class="lnk" id="removePhoto" hidden>Quitar foto</button>
+        <small class="mut" style="display:block;margin-top:6px">Solo vos la ves en este dispositivo.</small>
+      </div>
       <button class="big" id="add">Sumar trago</button>
     </div>
     <div class="tk rc" id="list"></div>
@@ -175,6 +193,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   </section>
 </div>
 
+<div class="over" id="photoView" hidden role="dialog" aria-label="Foto del trago"><div class="in"><button class="lnk" id="closePhoto">← Cerrar foto</button><img id="fullPhoto" alt="Foto del trago"></div></div>
 <nav class="dock"><div>
   <button id="t-log" class="on" data-v="log"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12l-1.5 17a1 1 0 0 1-1 .9h-7a1 1 0 0 1-1-.9z"/><path d="M6.6 9h10.8"/></svg>Cargar</button>
   <button id="t-gr" data-v="gr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.3c2.3.2 4 1.7 4.5 4.7"/></svg>Grupos</button>
@@ -264,14 +283,32 @@ function drawWhen(){
   if(!customWhen){const d=new Date();$("#fecha").value=ds(d);$("#hora").value=hm(d);$("#whenTxt").textContent="ahora · "+hm(d)}
   else $("#whenTxt").textContent=dmy($("#fecha").value||ds(new Date()))+" · "+($("#hora").value||"--:--");
 }
+let pendingPhoto="", photoJob=0;
+function validPhoto(v){return typeof v==="string"&&v.length<=90000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(v)}
+function resetPhoto(){photoJob++;pendingPhoto="";$("#drinkPhoto").value="";$("#photoPreview").removeAttribute("src");$("#photoPreview").hidden=true;$("#removePhoto").hidden=true;$("#photoPick").textContent="📷 Agregar foto";$("#add").disabled=false}
+$("#removePhoto").onclick=resetPhoto;
+$("#drinkPhoto").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const job=++photoJob;$("#add").disabled=true;$("#photoPick").textContent="Preparando foto…";
+  const url=URL.createObjectURL(f);
+  try{
+    const img=new Image();img.src=url;await img.decode();
+    const c=document.createElement("canvas"),ctx=c.getContext("2d");let scale=Math.min(1,720/Math.max(img.width,img.height)),data;
+    for(let i=0;i<12;i++){c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);data=c.toDataURL("image/jpeg",.65);if(validPhoto(data))break;scale*=.78}
+    if(!validPhoto(data))throw Error("Foto demasiado grande");if(job!==photoJob)return;
+    pendingPhoto=data;$("#photoPreview").src=data;$("#photoPreview").hidden=false;$("#removePhoto").hidden=false;$("#photoPick").textContent="📷 Cambiar foto";
+  }catch(x){if(job===photoJob){resetPhoto();toast("No se pudo abrir la foto. Probá con JPG o PNG.")}}
+  finally{URL.revokeObjectURL(url);if(job===photoJob)$("#add").disabled=false}
+};
+$("#closePhoto").onclick=()=>{$("#photoView").hidden=true;$("#fullPhoto").removeAttribute("src")};
 function drawList(){
   const L=[...log].sort((a,b)=>b.date.localeCompare(a.date)||String(b.time||"").localeCompare(String(a.time||""))||b.id-a.id).slice(0,25);
-  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?L.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small></div><button class="x" data-x="${l.id}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>');
+  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?L.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small></div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="x" data-x="${l.id}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>');
 }
 $("#tiles").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;size=0;if(b.dataset.d==="__otro"){otro=true;drawTiles();$("#otro").focus()}else{otro=false;sel=b.dataset.d;drawTiles()}});
 $("#sizes").addEventListener("click",e=>{const b=e.target.closest("[data-sz]");if(!b)return;size=b.dataset.sz==="o"?"o":Number(b.dataset.sz);drawSizes();if(size==="o")$("#ml-other").focus()});
 $("#places").addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(!b)return;place=b.dataset.pl;drawPlaces();if(place==="Otro")$("#place-other").focus()});
-$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;log=log.filter(l=>String(l.id)!==b.dataset.x);save();drawTiles();drawList();toast("Trago borrado")});
+$("#list").addEventListener("click",e=>{const ph=e.target.closest("[data-photo]");if(ph){const l=log.find(l=>String(l.id)===ph.dataset.photo);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-x]");if(!b)return;log=log.filter(l=>String(l.id)!==b.dataset.x);save();drawTiles();drawList();toast("Trago borrado")});
 $("#m").onclick=()=>{qty=Math.max(1,qty-1);$("#qty").textContent=qty};
 $("#p").onclick=()=>{qty=Math.min(50,qty+1);$("#qty").textContent=qty};
 $("#whenBtn").onclick=()=>{customWhen=!customWhen;$("#dtBox").hidden=!customWhen;$("#whenBtn").textContent=customWhen?"Usar ahora":"Cambiar";drawWhen()};
@@ -285,7 +322,10 @@ $("#add").onclick=()=>{
   if(size==="o"){ml=Math.round(Number($("#ml-other").value));if(!(ml>=10&&ml<=5000)){toast("Poné los ml (entre 10 y 5000)");$("#ml-other").focus();return}}
   else ml=sizesOf(otro?"":sel)[size][1];
   drawWhen();
-  log.push({id:Date.now(),date:$("#fecha").value,time:$("#hora").value,drink,qty,place:loc,ml});
+  const entry={id:Date.now(),date:$("#fecha").value,time:$("#hora").value,drink,qty,place:loc,ml};
+  if(pendingPhoto)entry.photo=pendingPhoto;
+  if(pendingPhoto){try{localStorage.setItem(K,JSON.stringify([...log,entry]))}catch(e){toast("Sin espacio para la foto. Quitala o descargá un backup.");return}}
+  log.push(entry);resetPhoto();
   sel=drink;otro=false;$("#otro").value="";$("#ml-other").value="";size=0;qty=1;$("#qty").textContent=1;
   save();drawTiles();drawList();toast("¡Anotado! Salud 🍻");
 };
@@ -300,7 +340,7 @@ $("#closeWr").onclick=()=>{$("#wrapView").hidden=true;document.body.style.overfl
 $("#year").onchange=drawWrapped;
 $("#renameBtn").onclick=async()=>{$("#sheet").hidden=true;const n=prompt("Tu nuevo nombre",me.name);if(n&&n.trim()){try{const r=await api("rename",{name:n});me.name=r.name;saveMe();toast("Nombre cambiado");if(G.data)loadGroup(G.cur)}catch(e){toast(e.message)}}};
 $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(log)],{type:"application/json"}));a.download="drinking-wrapped-backup-"+ds(new Date())+".json";a.click();$("#sheet").hidden=true};
-$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;const ids=new Set(log.map(l=>l.id));let n=0;d.forEach(l=>{if(l&&l.date&&l.drink&&!ids.has(l.id)){log.push(l);n++}});save();drawTiles();drawList();toast(n+" tragos recuperados")}catch(x){toast("Ese archivo no es un backup válido")}};r.readAsText(f);e.target.value="";$("#sheet").hidden=true};
+$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;const ids=new Set(log.map(l=>l.id));let n=0;d.forEach(l=>{if(l&&l.date&&l.drink){if(!validPhoto(l.photo))delete l.photo;if(!ids.has(l.id)){log.push(l);ids.add(l.id);n++}else if(l.photo){const old=log.find(v=>v.id===l.id);if(old&&!old.photo)old.photo=l.photo}}});save();drawTiles();drawList();toast(n+" tragos recuperados")}catch(x){toast("Ese archivo no es un backup válido")}};r.readAsText(f);e.target.value="";$("#sheet").hidden=true};
 function drawYears(){
   const ys=new Set(log.map(l=>l.date.slice(0,4)));ys.add(String(new Date().getFullYear()));
   const cur=$("#year").value||String(new Date().getFullYear());
@@ -344,7 +384,7 @@ async function api(action,data={}){
 }
 let syncT=null;
 function queueSync(){if(!me)return;clearTimeout(syncT);syncT=setTimeout(doSync,800)}
-async function doSync(){if(!me)return;try{await api("sync",{entries:log})}catch(e){}}
+async function doSync(){if(!me)return;try{await api("sync",{entries:log.map(({photo,...entry})=>entry)})}catch(e){}}
 function setErr(m){$("#gerr").innerHTML=m?`<div class="err">${esc(m)}</div>`:""}
 function range(per,off){
   const d=new Date();d.setHours(12,0,0,0);let s,e,label;
@@ -376,7 +416,7 @@ async function openGroups(){
 function drawGroupList(){
   const L=G.list;
   $("#gr").innerHTML=`<div class="tk"><h2 class="h">Tus grupos</h2>
-  ${L===null?'<p class="mut" style="margin:0">Cargando…</p>':L.length?L.map(g=>`<button class="gi" data-act="open" data-g="${esc(g.code)}"><span><b>${esc(g.name)}</b><small>${g.members} ${g.members===1?"integrante":"integrantes"}</small></span><span aria-hidden="true" style="font-size:22px">›</span></button>`).join(""):'<p class="mut" style="margin:0">Todavía no estás en ningún grupo. Creá uno y mandale el link a tus amigos.</p>'}</div>
+  ${L===null?'<p class="mut" style="margin:0">Cargando…</p>':L.length?L.map(g=>`<button class="gi" data-act="open" data-g="${esc(g.code)}"><span><b>${esc(g.name)}</b>${g.isAdmin?'<span class="admin-tag">ADMIN</span>':""}<small>${g.members} ${g.members===1?"integrante":"integrantes"}</small></span><span aria-hidden="true" style="font-size:22px">›</span></button>`).join(""):'<p class="mut" style="margin:0">Todavía no estás en ningún grupo. Creá uno y mandale el link a tus amigos.</p>'}</div>
   <div class="tk"><h2 class="h">Crear grupo</h2><div class="row"><input id="gname" maxlength="30" placeholder="Ej: Los del rugby" autocomplete="off"><button data-act="create">Crear</button></div>
   <details style="margin-top:14px"><summary class="mut" style="cursor:pointer;font-weight:700;font-size:14px">Tengo un código de invitación</summary>
   <div class="row" style="margin-top:8px"><input id="gcode" maxlength="8" placeholder="Ej: K7MQ2P" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><button data-act="join">Unirme</button></div></details></div>`;
@@ -395,14 +435,17 @@ function drawGroup(){
   const T=S.reduce((s,m)=>s+m.tot,0);
   const show=n=>L?fmtL(n):n,unit=L?"litros":"vasos";
   let pos=0,prev=null;
-  const rows=S.map((m,i)=>{if(m.tot!==prev){pos=i+1;prev=m.tot}return`<tr class="${m.id===me.id?"me":""}"><td class="pos">${pos}</td><td><span class="dot" style="background:${cOf[m.id]}"></span>${esc(m.name)}${m.id===me.id?" (vos)":""}</td><td class="n">${show(m.tot)}</td><td class="n">${pct(m.tot,T)}</td></tr>`}).join("");
+  const rows=S.map((m,i)=>{if(m.tot!==prev){pos=i+1;prev=m.tot}return`<tr class="${m.id===me.id?"me":""}"><td class="pos">${pos}</td><td><span class="dot" style="background:${cOf[m.id]}"></span>${esc(m.name)}${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">ADMIN</span>':""}</td><td class="n">${show(m.tot)}</td><td class="n">${pct(m.tot,T)}</td></tr>`}).join("");
   const sel=G.who==="*"?{name:"El grupo",by:S.reduce((acc,m)=>{for(const k in m.by)acc[k]=(acc[k]||0)+m.by[k];return acc},{})}:S.find(m=>m.id===G.who);
-  const dr=Object.entries(sel.by).sort((x,y)=>y[1]-x[1]),DT=dr.reduce((s,x)=>s+x[1],0);
+  const dr=Object.entries(sel?.by||{}).sort((x,y)=>y[1]-x[1]),DT=dr.reduce((s,x)=>s+x[1],0);
   const solo=D.members.length===1;
   $("#gr").innerHTML=`
   <div class="tk"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><h2 class="h" style="font-size:28px;margin:0">${esc(D.name)}</h2><button class="lnk" data-act="back">‹ Grupos</button></div>
   <p class="mut" style="margin:4px 0 0;font-size:14px">${D.members.length} ${D.members.length===1?"integrante":"integrantes"}</p>
   ${G.fresh||solo?inviteBox(D.code,D.name):`<button class="lnk" data-act="invite">+ Invitar amigos</button>`}<div id="invSlot"></div></div>
+  <div class="tk"><details ${D.isAdmin&&G.manageOpen?"open":""} id="memberDetails"><summary style="cursor:pointer;font-weight:700">${D.isAdmin?"Administrar integrantes":"Integrantes"} (${D.members.length})</summary>
+  ${D.members.map(m=>`<div class="member-admin-row"><span><b>${esc(m.name)}</b>${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">ADMIN</span>':""}</span>${D.isAdmin&&m.id!==me.id?`<span class="member-admin-actions"><button class="lnk" data-act="transfer" data-id="${esc(m.id)}">Hacer admin</button><button class="lnk kick-btn" data-act="kick" data-id="${esc(m.id)}">Expulsar</button></span>`:""}</div>`).join("")}
+  ${D.isAdmin&&(D.banned||[]).length?`<h3 style="font-size:14px;margin:16px 0 4px">Expulsados</h3>${D.banned.map(m=>`<div class="member-admin-row"><span>${esc(m.name)}</span><button class="lnk" data-act="unban" data-id="${esc(m.id)}">Permitir volver</button></div>`).join("")}`:""}</details></div>
   <div class="seg">${[["w","Semana"],["m","Mes"],["y","Año"]].map(([k,n])=>`<button data-act="per" data-p="${k}" class="${G.per===k?"on":""}">${n}</button>`).join("")}</div>
   <div class="per"><button data-act="prev" aria-label="Anterior">‹</button><b>${esc(label)}</b><button data-act="next" aria-label="Siguiente" ${G.off>=0?"disabled":""}>›</button></div>
   <div class="seg" style="margin-top:-4px">${[["v","Por vasos"],["l","Por litros"]].map(([k,n])=>`<button data-act="metric" data-m="${k}" class="${(G.metric||"v")===k?"on":""}">${n}</button>`).join("")}</div>
@@ -411,8 +454,9 @@ function drawGroup(){
   ${T?pie(S.filter(m=>m.tot).map(m=>({v:m.tot,c:cOf[m.id]})),show(T),unit):'<p class="mut" style="margin:12px 0 0">Nadie anotó tragos en este período.</p>'}</div>
   <div class="tk"><h2 class="h">Qué toma cada uno</h2>
   <div class="chips">${[{id:"*",name:"Todos"},...S].map(m=>`<button class="chip${G.who===m.id?" on":""}" data-act="who" data-id="${esc(m.id)}">${esc(m.id===me.id?"Vos":m.name)}</button>`).join("")}</div>
-  ${DT?pie(dr.map(([n,c],i)=>({v:c,c:COL[i%COL.length]})),show(DT),unit)+`<table><thead><tr><th>Trago</th><th class="n">${L?"Litros":"Vasos"}</th><th class="n">%</th></tr></thead><tbody>${dr.map(([n,c],i)=>`<tr><td><span class="dot" style="background:${COL[i%COL.length]}"></span>${esc(n)}</td><td class="n">${show(c)}</td><td class="n">${pct(c,DT)}</td></tr>`).join("")}</tbody></table>`:`<p class="mut" style="margin:12px 0 0">${esc(sel.name)} no anotó tragos en este período.</p>`}</div>
+  ${DT?pie(dr.map(([n,c],i)=>({v:c,c:COL[i%COL.length]})),show(DT),unit)+`<table><thead><tr><th>Trago</th><th class="n">${L?"Litros":"Vasos"}</th><th class="n">%</th></tr></thead><tbody>${dr.map(([n,c],i)=>`<tr><td><span class="dot" style="background:${COL[i%COL.length]}"></span>${esc(n)}</td><td class="n">${show(c)}</td><td class="n">${pct(c,DT)}</td></tr>`).join("")}</tbody></table>`:`<p class="mut" style="margin:12px 0 0">${esc(sel?.name||"El grupo")} no anotó tragos en este período.</p>`}</div>
   <div style="display:flex;justify-content:space-between;color:var(--paper)"><button class="lnk" data-act="refresh">Actualizar</button><button class="lnk" data-act="leave">Salir del grupo</button></div>`;
+  $("#memberDetails").ontoggle=e=>{G.manageOpen=e.target.open};
   G.fresh=false;
 }
 $("#gr").addEventListener("click",async e=>{
@@ -429,7 +473,15 @@ $("#gr").addEventListener("click",async e=>{
     else if(act==="who"){G.who=bt.dataset.id;drawGroup()}
     else if(act==="invite"){bt.hidden=true;$("#invSlot").innerHTML=inviteBox(G.data.code,G.data.name)}
     else if(act==="refresh"){await loadGroup(G.cur);toast("Actualizado")}
-    else if(act==="leave"){if(confirm("¿Salir de "+G.data.name+"?")){await api("leaveGroup",{code:G.cur});G.cur=null;G.data=null;G.list=null;openGroups()}}
+    else if(["kick","unban","transfer"].includes(act)){
+      const D=G.data;if(!D?.isAdmin)return;const target=bt.dataset.id;
+      const m=[...D.members,...(D.banned||[])].find(x=>x.id===target);if(!m)return;
+      const msg=act==="kick"?`¿Expulsar a ${m.name}? No podrá volver con el link hasta que lo permitas.`:act==="transfer"?`¿Hacer administrador a ${m.name}? Dejarás de ser admin.`:`¿Permitir que ${m.name} vuelva a unirse con el link?`;
+      if(!confirm(msg))return;bt.disabled=true;G.manageOpen=true;
+      await api("manageMember",{code:D.code,target,op:act});G.list=null;await loadGroup(D.code);
+      toast(act==="kick"?"Integrante expulsado":act==="transfer"?"Administrador cambiado":"Puede volver a unirse");
+    }
+    else if(act==="leave"){if(G.data.isAdmin&&G.data.members.length>1){setErr("Antes de salir, hacé admin a otro integrante desde Administrar integrantes.");return}if(confirm(G.data.isAdmin?"¿Eliminar este grupo vacío y salir?":"¿Salir de "+G.data.name+"?")){await api("leaveGroup",{code:G.cur});G.cur=null;G.data=null;G.list=null;openGroups()}}
     else if(act==="share"){
       const url=inviteUrl(G.data.code),text=`Sumate a "${G.data.name}" en Drinking Wrapped 🍻`;
       if(navigator.share){try{await navigator.share({title:"Drinking Wrapped",text,url})}catch(x){}}
@@ -485,9 +537,9 @@ $("#authCard").addEventListener("submit",async e=>{
 });
 $("#logoutBtn").onclick=async()=>{
   $("#sheet").hidden=true;
-  if(!confirm("¿Cerrar sesión? Tus tragos quedan guardados en tu cuenta."))return;
+  if(!confirm("¿Cerrar sesión? Tus tragos quedan en tu cuenta, pero las fotos son locales y se borrarán de este dispositivo. Descargá un backup antes si querés conservarlas."))return;
   await doSync();try{await api("logout")}catch(x){}
-  me=null;saveMe();log=[];save();G.list=null;G.cur=null;G.data=null;drawTiles();drawList();show("log");aMode="login";gate();
+  resetPhoto();me=null;saveMe();log=[];save();G.list=null;G.cur=null;G.data=null;drawTiles();drawList();show("log");aMode="login";gate();
 };
 
 /* ---------- Arranque ---------- */
