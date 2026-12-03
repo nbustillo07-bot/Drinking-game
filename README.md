@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35836737/README.md)
+[README.md](https://github.com/user-attachments/files/35836986/README.md)
 # Drinking Wrapped
 
 Web app (PWA) para registrar tragos, ver tu Wrapped anual y competir con grupos de amigos
