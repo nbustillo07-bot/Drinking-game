@@ -160,7 +160,8 @@ const actions = {
     for (const code of codes) {
       const g = JSON.parse((await r("GET", "group:" + code)) || "null");
       if (!g) continue;
-      out.push({ code, name: g.name, members: await r("SCARD", "gm:" + code) });
+      if (!(await r("SISMEMBER", "gm:" + code, b.id))) continue;
+      out.push({ code, name: g.name, isAdmin: g.owner === b.id, members: await r("SCARD", "gm:" + code) });
     }
     return { groups: out.sort((a, b) => a.name.localeCompare(b.name)) };
   },
@@ -179,7 +180,7 @@ const actions = {
     if (!code) fail(500, "No se pudo crear el grupo, probá de nuevo");
     await r("SADD", "gm:" + code, b.id);
     await r("SADD", "ug:" + b.id, code);
-    return { code, name };
+    return { code, name, isAdmin: true };
   },
 
   async joinGroup(b) {
@@ -187,20 +188,74 @@ const actions = {
     const code = String(b.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     const g = JSON.parse((await r("GET", "group:" + code)) || "null");
     if (!g) fail(404, "No existe un grupo con ese código");
-    if (!(await r("SISMEMBER", "gm:" + code, b.id))) {
-      if ((await r("SCARD", "gm:" + code)) >= MAX_MEMBERS) fail(400, "El grupo está lleno");
-      if ((await r("SCARD", "ug:" + b.id)) >= MAX_GROUPS) fail(400, "Llegaste al máximo de grupos");
-    }
-    await r("SADD", "gm:" + code, b.id);
-    await r("SADD", "ug:" + b.id, code);
+    // Atomic membership changes prevent a simultaneous join from bypassing a ban.
+    const result = await r("EVAL", `
+      if redis.call('EXISTS', KEYS[1]) == 0 then return 'missing' end
+      if redis.call('SISMEMBER', KEYS[4], ARGV[1]) == 1 then return 'banned' end
+      if redis.call('SISMEMBER', KEYS[2], ARGV[1]) == 0 then
+        if redis.call('SCARD', KEYS[2]) >= tonumber(ARGV[3]) then return 'full' end
+        if redis.call('SCARD', KEYS[3]) >= tonumber(ARGV[4]) then return 'limit' end
+      end
+      redis.call('SADD', KEYS[2], ARGV[1])
+      redis.call('SADD', KEYS[3], ARGV[2])
+      return 'ok'
+    `, 4, "group:"+code, "gm:"+code, "ug:"+b.id, "gb:"+code, b.id, code, MAX_MEMBERS, MAX_GROUPS);
+    if (result === "banned") fail(403, "El administrador te quitó de este grupo");
+    if (result === "missing") fail(404, "El grupo ya no existe");
+    if (result === "full") fail(400, "El grupo está lleno");
+    if (result === "limit") fail(400, "Llegaste al máximo de grupos");
     return { code, name: g.name };
   },
 
   async leaveGroup(b) {
     await auth(b);
     const code = String(b.code || "");
-    await r("SREM", "gm:" + code, b.id);
-    await r("SREM", "ug:" + b.id, code);
+    const result = await r("EVAL", `
+      local raw = redis.call('GET', KEYS[1])
+      if not raw then return 'missing' end
+      if redis.call('SISMEMBER', KEYS[2], ARGV[1]) == 0 then return 'missing' end
+      local g = cjson.decode(raw)
+      if g.owner == ARGV[1] then
+        if redis.call('SCARD', KEYS[2]) > 1 then return 'admin' end
+        redis.call('DEL', KEYS[1], KEYS[2], KEYS[4])
+      else
+        redis.call('SREM', KEYS[2], ARGV[1])
+      end
+      redis.call('SREM', KEYS[3], ARGV[2])
+      return 'ok'
+    `, 4, "group:"+code, "gm:"+code, "ug:"+b.id, "gb:"+code, b.id, code);
+    if (result === "admin") fail(400, "Antes de salir, transferí la administración a otro integrante");
+    if (result === "missing") fail(404, "No sos parte de este grupo");
+    return { ok: true };
+  },
+
+  async manageMember(b) {
+    await auth(b);
+    const code = String(b.code || ""), target = String(b.target || ""), op = String(b.op || "");
+    if (!/^[a-f0-9]{24}$/.test(target) || target === b.id || !["kick", "unban", "transfer"].includes(op)) fail(400, "Acción inválida");
+    const result = await r("EVAL", `
+      local raw = redis.call('GET', KEYS[1])
+      if not raw then return 'missing' end
+      local g = cjson.decode(raw)
+      if g.owner ~= ARGV[1] or redis.call('SISMEMBER', KEYS[2], ARGV[1]) == 0 then return 'forbidden' end
+      if ARGV[4] == 'unban' then
+        redis.call('SREM', KEYS[4], ARGV[2])
+        return 'ok'
+      end
+      if redis.call('SISMEMBER', KEYS[2], ARGV[2]) == 0 then return 'notmember' end
+      if ARGV[4] == 'transfer' then
+        g.owner = ARGV[2]
+        redis.call('SET', KEYS[1], cjson.encode(g))
+      else
+        redis.call('SADD', KEYS[4], ARGV[2])
+        redis.call('SREM', KEYS[2], ARGV[2])
+        redis.call('SREM', KEYS[3], ARGV[3])
+      end
+      return 'ok'
+    `, 4, "group:"+code, "gm:"+code, "ug:"+target, "gb:"+code, b.id, target, code, op);
+    if (result === "missing") fail(404, "El grupo ya no existe");
+    if (result === "forbidden") fail(403, "Solo el administrador puede gestionar integrantes");
+    if (result === "notmember") fail(404, "Esa persona ya no está en el grupo");
     return { ok: true };
   },
 
@@ -218,7 +273,15 @@ const actions = {
       const e = JSON.parse((await r("GET", "entries:" + id)) || "[]");
       members.push({ id, name: u.name, entries: e });
     }
-    return { code, name: g.name, members };
+    const isAdmin = g.owner === b.id;
+    const banned = [];
+    if (isAdmin) for (const id of (await r("SMEMBERS", "gb:" + code)) || []) {
+      const u = JSON.parse((await r("GET", "user:" + id)) || "null");
+      banned.push({ id, name: u ? u.name : "Usuario" });
+    }
+    // Recheck access after reading member data.
+    if (!(await r("SISMEMBER", "gm:" + code, b.id))) fail(403, "No sos parte de este grupo");
+    return { code, name: g.name, owner: g.owner, isAdmin, members, banned };
   },
 };
 
