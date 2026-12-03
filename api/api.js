@@ -161,7 +161,7 @@ const actions = {
       const g = JSON.parse((await r("GET", "group:" + code)) || "null");
       if (!g) continue;
       if (!(await r("SISMEMBER", "gm:" + code, b.id))) continue;
-      out.push({ code, name: g.name, isAdmin: g.owner === b.id, members: await r("SCARD", "gm:" + code) });
+      out.push({ code, name: g.name, isAdmin: (g.owner === b.id || (g.admins || {})[b.id] === true), members: await r("SCARD", "gm:" + code) });
     }
     return { groups: out.sort((a, b) => a.name.localeCompare(b.name)) };
   },
@@ -215,16 +215,18 @@ const actions = {
       if not raw then return 'missing' end
       if redis.call('SISMEMBER', KEYS[2], ARGV[1]) == 0 then return 'missing' end
       local g = cjson.decode(raw)
-      if g.owner == ARGV[1] then
-        if redis.call('SCARD', KEYS[2]) > 1 then return 'admin' end
+      if redis.call('SCARD', KEYS[2]) == 1 then
         redis.call('DEL', KEYS[1], KEYS[2], KEYS[4])
       else
+        if g.owner == ARGV[1] then return 'admin' end
+        if g.admins then g.admins[ARGV[1]] = nil end
+        redis.call('SET', KEYS[1], cjson.encode(g))
         redis.call('SREM', KEYS[2], ARGV[1])
       end
       redis.call('SREM', KEYS[3], ARGV[2])
       return 'ok'
     `, 4, "group:"+code, "gm:"+code, "ug:"+b.id, "gb:"+code, b.id, code);
-    if (result === "admin") fail(400, "Antes de salir, transferí la administración a otro integrante");
+    if (result === "admin") fail(400, "Antes de salir, transferí la propiedad a otro integrante");
     if (result === "missing") fail(404, "No sos parte de este grupo");
     return { ok: true };
   },
@@ -232,29 +234,43 @@ const actions = {
   async manageMember(b) {
     await auth(b);
     const code = String(b.code || ""), target = String(b.target || ""), op = String(b.op || "");
-    if (!/^[a-f0-9]{24}$/.test(target) || target === b.id || !["kick", "unban", "transfer"].includes(op)) fail(400, "Acción inválida");
+    if (!/^[a-f0-9]{24}$/.test(target) || target === b.id || !["kick", "unban", "transfer", "promote", "demote"].includes(op)) fail(400, "Acción inválida");
     const result = await r("EVAL", `
       local raw = redis.call('GET', KEYS[1])
       if not raw then return 'missing' end
       local g = cjson.decode(raw)
-      if g.owner ~= ARGV[1] or redis.call('SISMEMBER', KEYS[2], ARGV[1]) == 0 then return 'forbidden' end
+      g.admins = g.admins or {}
+      local owner = g.owner == ARGV[1]
+      if (not owner and g.admins[ARGV[1]] ~= true) or redis.call('SISMEMBER', KEYS[2], ARGV[1]) == 0 then return 'forbidden' end
       if ARGV[4] == 'unban' then
         redis.call('SREM', KEYS[4], ARGV[2])
         return 'ok'
       end
       if redis.call('SISMEMBER', KEYS[2], ARGV[2]) == 0 then return 'notmember' end
+      if g.owner == ARGV[2] then return 'protected' end
       if ARGV[4] == 'transfer' then
+        if not owner then return 'protected' end
+        g.admins[ARGV[1]] = true
+        g.admins[ARGV[2]] = nil
         g.owner = ARGV[2]
-        redis.call('SET', KEYS[1], cjson.encode(g))
+      elseif ARGV[4] == 'promote' then
+        g.admins[ARGV[2]] = true
+      elseif ARGV[4] == 'demote' then
+        if not owner then return 'protected' end
+        g.admins[ARGV[2]] = nil
       else
+        if g.admins[ARGV[2]] and not owner then return 'protected' end
+        g.admins[ARGV[2]] = nil
         redis.call('SADD', KEYS[4], ARGV[2])
         redis.call('SREM', KEYS[2], ARGV[2])
         redis.call('SREM', KEYS[3], ARGV[3])
       end
+      redis.call('SET', KEYS[1], cjson.encode(g))
       return 'ok'
     `, 4, "group:"+code, "gm:"+code, "ug:"+target, "gb:"+code, b.id, target, code, op);
     if (result === "missing") fail(404, "El grupo ya no existe");
-    if (result === "forbidden") fail(403, "Solo el administrador puede gestionar integrantes");
+    if (result === "forbidden") fail(403, "Solo los administradores pueden gestionar integrantes");
+    if (result === "protected") fail(403, "No tenés permiso para modificar ese rol");
     if (result === "notmember") fail(404, "Esa persona ya no está en el grupo");
     return { ok: true };
   },
@@ -271,9 +287,9 @@ const actions = {
       const u = JSON.parse((await r("GET", "user:" + id)) || "null");
       if (!u) continue;
       const e = JSON.parse((await r("GET", "entries:" + id)) || "[]");
-      members.push({ id, name: u.name, entries: e });
+      members.push({ id, name: u.name, entries: e, isAdmin: id === g.owner || (g.admins || {})[id] === true });
     }
-    const isAdmin = g.owner === b.id;
+    const isAdmin = (g.owner === b.id || (g.admins || {})[b.id] === true);
     const banned = [];
     if (isAdmin) for (const id of (await r("SMEMBERS", "gb:" + code)) || []) {
       const u = JSON.parse((await r("GET", "user:" + id)) || "null");
