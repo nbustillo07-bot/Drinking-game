@@ -179,7 +179,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   <label class="mi" for="imp" style="display:block">Cargar backup<span>Recuperá tus tragos desde un archivo</span></label>
   <input id="imp" type="file" accept=".json,application/json" hidden>
   <button class="mi" id="renameBtn" hidden>Cambiar mi nombre<span id="renameSub"></span></button>
-  <button class="mi" id="closeSheet">Cerrar</button>
+  <button class="mi" id="closeSheet">Cerrar<span>Versión 8</span></button>
 </div></div>
 
 <div class="over" id="wrapView" hidden><div class="in">
@@ -437,7 +437,7 @@ $("#gr").addEventListener("click",async e=>{
 drawTiles();drawPlaces();drawWhen();drawList();warn();hello();
 {const m=location.hash.match(/^#join-([A-Z0-9]{4,8})$/i);if(m){G.pendingJoin=m[1].toUpperCase();history.replaceState(null,"",location.pathname);show("gr")}}
 if(me)queueSync();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||!had)return;rl=true;location.reload()})}
 }
 </script>
 </body>
