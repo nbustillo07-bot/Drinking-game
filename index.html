@@ -435,7 +435,7 @@ function drawGroup(){
   const T=S.reduce((s,m)=>s+m.tot,0);
   const show=n=>L?fmtL(n):n,unit=L?"litros":"vasos";
   let pos=0,prev=null;
-  const rows=S.map((m,i)=>{if(m.tot!==prev){pos=i+1;prev=m.tot}return`<tr class="${m.id===me.id?"me":""}"><td class="pos">${pos}</td><td><span class="dot" style="background:${cOf[m.id]}"></span>${esc(m.name)}${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">ADMIN</span>':""}</td><td class="n">${show(m.tot)}</td><td class="n">${pct(m.tot,T)}</td></tr>`}).join("");
+  const rows=S.map((m,i)=>{if(m.tot!==prev){pos=i+1;prev=m.tot}return`<tr class="${m.id===me.id?"me":""}"><td class="pos">${pos}</td><td><span class="dot" style="background:${cOf[m.id]}"></span>${esc(m.name)}${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}</td><td class="n">${show(m.tot)}</td><td class="n">${pct(m.tot,T)}</td></tr>`}).join("");
   const sel=G.who==="*"?{name:"El grupo",by:S.reduce((acc,m)=>{for(const k in m.by)acc[k]=(acc[k]||0)+m.by[k];return acc},{})}:S.find(m=>m.id===G.who);
   const dr=Object.entries(sel?.by||{}).sort((x,y)=>y[1]-x[1]),DT=dr.reduce((s,x)=>s+x[1],0);
   const solo=D.members.length===1;
@@ -444,7 +444,7 @@ function drawGroup(){
   <p class="mut" style="margin:4px 0 0;font-size:14px">${D.members.length} ${D.members.length===1?"integrante":"integrantes"}</p>
   ${G.fresh||solo?inviteBox(D.code,D.name):`<button class="lnk" data-act="invite">+ Invitar amigos</button>`}<div id="invSlot"></div></div>
   <div class="tk"><details ${D.isAdmin&&G.manageOpen?"open":""} id="memberDetails"><summary style="cursor:pointer;font-weight:700">${D.isAdmin?"Administrar integrantes":"Integrantes"} (${D.members.length})</summary>
-  ${D.members.map(m=>`<div class="member-admin-row"><span><b>${esc(m.name)}</b>${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">ADMIN</span>':""}</span>${D.isAdmin&&m.id!==me.id?`<span class="member-admin-actions"><button class="lnk" data-act="transfer" data-id="${esc(m.id)}">Hacer admin</button><button class="lnk kick-btn" data-act="kick" data-id="${esc(m.id)}">Expulsar</button></span>`:""}</div>`).join("")}
+  ${D.members.map(m=>`<div class="member-admin-row"><span><b>${esc(m.name)}</b>${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}</span>${D.isAdmin&&m.id!==me.id&&m.id!==D.owner?`<span class="member-admin-actions">${!m.isAdmin?`<button class="lnk" data-act="promote" data-id="${esc(m.id)}">Hacer admin</button>`:me.id===D.owner?`<button class="lnk" data-act="demote" data-id="${esc(m.id)}">Quitar admin</button>`:""}${me.id===D.owner?`<button class="lnk" data-act="transfer" data-id="${esc(m.id)}">Transferir propiedad</button>`:""}${!m.isAdmin||me.id===D.owner?`<button class="lnk kick-btn" data-act="kick" data-id="${esc(m.id)}">Expulsar</button>`:""}</span>`:""}</div>`).join("")}
   ${D.isAdmin&&(D.banned||[]).length?`<h3 style="font-size:14px;margin:16px 0 4px">Expulsados</h3>${D.banned.map(m=>`<div class="member-admin-row"><span>${esc(m.name)}</span><button class="lnk" data-act="unban" data-id="${esc(m.id)}">Permitir volver</button></div>`).join("")}`:""}</details></div>
   <div class="seg">${[["w","Semana"],["m","Mes"],["y","Año"]].map(([k,n])=>`<button data-act="per" data-p="${k}" class="${G.per===k?"on":""}">${n}</button>`).join("")}</div>
   <div class="per"><button data-act="prev" aria-label="Anterior">‹</button><b>${esc(label)}</b><button data-act="next" aria-label="Siguiente" ${G.off>=0?"disabled":""}>›</button></div>
@@ -473,15 +473,15 @@ $("#gr").addEventListener("click",async e=>{
     else if(act==="who"){G.who=bt.dataset.id;drawGroup()}
     else if(act==="invite"){bt.hidden=true;$("#invSlot").innerHTML=inviteBox(G.data.code,G.data.name)}
     else if(act==="refresh"){await loadGroup(G.cur);toast("Actualizado")}
-    else if(["kick","unban","transfer"].includes(act)){
+    else if(["kick","unban","transfer","promote","demote"].includes(act)){
       const D=G.data;if(!D?.isAdmin)return;const target=bt.dataset.id;
       const m=[...D.members,...(D.banned||[])].find(x=>x.id===target);if(!m)return;
-      const msg=act==="kick"?`¿Expulsar a ${m.name}? No podrá volver con el link hasta que lo permitas.`:act==="transfer"?`¿Hacer administrador a ${m.name}? Dejarás de ser admin.`:`¿Permitir que ${m.name} vuelva a unirse con el link?`;
+      const msg=act==="kick"?`¿Expulsar a ${m.name}? No podrá volver con el link hasta que lo permitas.`:act==="transfer"?`¿Transferir la propiedad a ${m.name}? Seguirás siendo admin.`:act==="promote"?`¿Hacer administrador a ${m.name}? Vos seguirás siendo admin.`:act==="demote"?`¿Quitar el rol de admin a ${m.name}?`:`¿Permitir que ${m.name} vuelva a unirse con el link?`;
       if(!confirm(msg))return;bt.disabled=true;G.manageOpen=true;
       await api("manageMember",{code:D.code,target,op:act});G.list=null;await loadGroup(D.code);
-      toast(act==="kick"?"Integrante expulsado":act==="transfer"?"Administrador cambiado":"Puede volver a unirse");
+      toast(act==="kick"?"Integrante expulsado":act==="transfer"?"Propiedad transferida":act==="promote"?"Administrador agregado":act==="demote"?"Rol de admin quitado":"Puede volver a unirse");
     }
-    else if(act==="leave"){if(G.data.isAdmin&&G.data.members.length>1){setErr("Antes de salir, hacé admin a otro integrante desde Administrar integrantes.");return}if(confirm(G.data.isAdmin?"¿Eliminar este grupo vacío y salir?":"¿Salir de "+G.data.name+"?")){await api("leaveGroup",{code:G.cur});G.cur=null;G.data=null;G.list=null;openGroups()}}
+    else if(act==="leave"){if(G.data.owner===me.id&&G.data.members.length>1){setErr("Antes de salir, transferí la propiedad a otro integrante.");return}if(confirm(G.data.members.length===1?"¿Eliminar este grupo vacío y salir?":"¿Salir de "+G.data.name+"?")){await api("leaveGroup",{code:G.cur});G.cur=null;G.data=null;G.list=null;openGroups()}}
     else if(act==="share"){
       const url=inviteUrl(G.data.code),text=`Sumate a "${G.data.name}" en Drinking Wrapped 🍻`;
       if(navigator.share){try{await navigator.share({title:"Drinking Wrapped",text,url})}catch(x){}}
