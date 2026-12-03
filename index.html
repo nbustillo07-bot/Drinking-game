@@ -129,6 +129,13 @@ tr.me td{font-weight:800}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.auth{position:fixed;inset:0;z-index:15;background:var(--bg);overflow-y:auto;padding:calc(var(--top) + 24px) 16px calc(var(--bot) + 30px)}
+.auth .in{max-width:460px;margin:0 auto}
+.atabs{display:flex;gap:4px;background:var(--ink);padding:4px;border-radius:8px;margin-bottom:14px}
+.atabs button{flex:1;border:0;background:none;color:#cbbfb3;font:800 15px Archivo,sans-serif;padding:10px;border-radius:6px;cursor:pointer}
+.atabs button.on{background:var(--yel);color:var(--ink)}
+.aerr{color:#b3261e;font-weight:700;font-size:14px;margin-top:10px}
+@media(prefers-color-scheme:dark){.aerr{color:var(--yel)}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -178,23 +185,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   <button class="mi" id="exp">Descargar backup<span>Guardá tus tragos en un archivo</span></button>
   <label class="mi" for="imp" style="display:block">Cargar backup<span>Recuperá tus tragos desde un archivo</span></label>
   <input id="imp" type="file" accept=".json,application/json" hidden>
-  <button class="mi" id="acctBtn" hidden>Pasar mi cuenta<span>A la app instalada o a otro teléfono</span></button>
-  <button class="mi" id="renameBtn" hidden>Cambiar mi nombre<span id="renameSub"></span></button>
-  <button class="mi" id="closeSheet">Cerrar<span>Versión 9</span></button>
-</div></div>
-
-<div class="sheet" id="acct" hidden><div role="dialog" aria-label="Pasar mi cuenta">
-  <h2 class="h">Pasar mi cuenta</h2>
-  <p class="mut" style="margin:0 0 10px">Copiá este código y pegalo en la otra app (Grupos → "Ya tengo cuenta"). Se pasan tus grupos y tus tragos. No se lo pases a nadie: con él se puede entrar a tu cuenta.</p>
-  <div class="rc" id="acctCode" style="word-break:break-all;background:var(--paper2);border:2px solid var(--line);border-radius:6px;padding:10px;font-size:13px"></div>
-  <button class="big alt" id="acctCopy">Copiar código</button>
-  <button class="mi" id="acctClose" style="text-align:center;margin-top:6px">Cerrar</button>
+    <button class="mi" id="renameBtn" hidden>Cambiar mi nombre<span id="renameSub"></span></button>
+  <button class="mi" id="logoutBtn" hidden>Cerrar sesión<span id="logoutSub"></span></button>
+  <button class="mi" id="closeSheet">Cerrar<span>Versión 10</span></button>
 </div></div>
 
 <div class="over" id="wrapView" hidden><div class="in">
   <div class="top"><div class="brand" style="color:var(--yel)">Mi Wrapped</div><button class="icon" id="closeWr" aria-label="Cerrar">✕</button></div>
   <select id="year" aria-label="Año"></select>
   <div id="wr"></div>
+</div></div>
+
+<div class="auth" id="auth" hidden><div class="in">
+  <div class="brand" style="font-size:52px;margin:6px 0 18px">Drinking<br>Wrapped<small style="font-size:14px">Anotá lo que tomás. Competí con tus amigos.</small></div>
+  <div class="tk" id="authCard"></div>
 </div></div>
 
 <div id="toast" role="status"></div>
@@ -237,7 +241,7 @@ let tT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on
 function save(){try{localStorage.setItem(K,JSON.stringify(log))}catch(e){storageOk=false}warn();queueSync()}
 function saveMe(){try{me?localStorage.setItem(MK,JSON.stringify(me)):localStorage.removeItem(MK)}catch(e){}hello()}
 function warn(){$("#warn").innerHTML=storageOk?"":'<div class="err">Este navegador no está guardando los datos. Descargá un backup desde el menú.</div>'}
-function hello(){$("#hello").textContent=me?"Hola, "+me.name:"Anotá lo que tomás";$("#renameBtn").hidden=!me;$("#acctBtn").hidden=!me;if(me)$("#renameSub").textContent="Ahora sos "+me.name}
+function hello(){$("#hello").textContent=me?"Hola, "+me.name:"Anotá lo que tomás";$("#renameBtn").hidden=!me;$("#logoutBtn").hidden=!me;if(me){$("#renameSub").textContent="Ahora sos "+me.name;$("#logoutSub").textContent=me.email||""}}
 
 /* ---------- Cargar ---------- */
 function drawTiles(){
@@ -294,11 +298,6 @@ $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("#sheet").hi
 $("#openWr").onclick=()=>{$("#sheet").hidden=true;$("#wrapView").hidden=false;document.body.style.overflow="hidden";drawYears();drawWrapped()};
 $("#closeWr").onclick=()=>{$("#wrapView").hidden=true;document.body.style.overflow=""};
 $("#year").onchange=drawWrapped;
-const acctCode=()=>me.id+"."+me.secret;
-$("#acctBtn").onclick=()=>{$("#sheet").hidden=true;$("#acctCode").textContent=acctCode();$("#acct").hidden=false};
-$("#acctClose").onclick=()=>{$("#acct").hidden=true};
-$("#acct").addEventListener("click",e=>{if(e.target.id==="acct")$("#acct").hidden=true});
-$("#acctCopy").onclick=async()=>{try{await navigator.clipboard.writeText(acctCode());toast("Código copiado")}catch(x){const r=document.createRange();r.selectNodeContents($("#acctCode"));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast("Mantené apretado y copiá")}};
 $("#renameBtn").onclick=async()=>{$("#sheet").hidden=true;const n=prompt("Tu nuevo nombre",me.name);if(n&&n.trim()){try{const r=await api("rename",{name:n});me.name=r.name;saveMe();toast("Nombre cambiado");if(G.data)loadGroup(G.cur)}catch(e){toast(e.message)}}};
 $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(log)],{type:"application/json"}));a.download="drinking-wrapped-backup-"+ds(new Date())+".json";a.click();$("#sheet").hidden=true};
 $("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;const ids=new Set(log.map(l=>l.id));let n=0;d.forEach(l=>{if(l&&l.date&&l.drink&&!ids.has(l.id)){log.push(l);n++}});save();drawTiles();drawList();toast(n+" tragos recuperados")}catch(x){toast("Ese archivo no es un backup válido")}};r.readAsText(f);e.target.value="";$("#sheet").hidden=true};
@@ -336,10 +335,10 @@ $("#t-log").onclick=()=>show("log");$("#t-gr").onclick=()=>show("gr");
 
 /* ---------- Grupos ---------- */
 async function api(action,data={}){
-  const body={action,...data};if(me){body.id=me.id;body.secret=me.secret}
+  const body={action,...data};if(me){if(me.token)body.token=me.token;else{body.id=me.id;body.secret=me.secret}}
   let r;try{r=await fetch("/api/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}catch(e){throw new Error("Sin conexión. Los grupos necesitan internet.")}
   const j=await r.json().catch(()=>({error:"El servidor respondió algo raro ("+r.status+")"}));
-  if(r.status===401&&action!=="register"){me=null;saveMe();G.cur=null;G.list=null}
+  if(r.status===401&&me&&!["login","register"].includes(action)){me=null;saveMe();G.cur=null;G.list=null;G.data=null;setTimeout(gate,0)}
   if(!r.ok)throw new Error(j.error||"Error "+r.status);
   return j;
 }
@@ -368,20 +367,11 @@ function inviteBox(code,name){
 }
 async function openGroups(){
   setErr("");
-  if(!me){drawJoin();return}
+  if(!me){gate();return}
   if(G.pendingJoin){const code=G.pendingJoin;G.pendingJoin=null;try{await doSync();const r=await api("joinGroup",{code});toast("Entraste a "+r.name);G.list=null;loadGroup(code);return}catch(e){setErr(e.message)}}
   if(G.cur){loadGroup(G.cur);return}
   drawGroupList();
-  try{G.list=(await api("myGroups")).groups;drawGroupList()}catch(e){setErr(e.message);if(!me)drawJoin()}
-}
-function drawJoin(){
-  $("#gr").innerHTML=`<div class="tk"><h2 class="h">${G.pendingJoin?"Te invitaron a un grupo":"Competí con tus amigos"}</h2>
-  <p class="mut" style="margin:0">Rankings de la semana, el mes y el año. Elegí cómo te van a ver.</p>
-  <label class="l" for="myname">Tu nombre</label><div class="row"><input id="myname" maxlength="30" placeholder="Ej: Nico" autocomplete="off"><button data-act="start">${G.pendingJoin?"Unirme":"Empezar"}</button></div>
-  <p class="mut" style="font-size:13px;margin:12px 0 0">Tu grupo ve qué tomaste, cuánto y cuándo. El lugar no lo ve nadie.</p>
-  <details style="margin-top:14px"${G.showLogin?" open":""}><summary style="cursor:pointer;font-weight:800">Ya tengo cuenta (en Safari u otro teléfono)</summary>
-  <p class="mut" style="font-size:13px;margin:8px 0">Donde ya tenés la cuenta, abrí el menú ☰ → "Pasar mi cuenta", copiá el código y pegalo acá.</p>
-  <div class="row"><input id="acode" placeholder="Pegá tu código" autocomplete="off" autocapitalize="off" spellcheck="false"><button data-act="login">Entrar</button></div></details></div>`;
+  try{G.list=(await api("myGroups")).groups;drawGroupList()}catch(e){setErr(e.message)}
 }
 function drawGroupList(){
   const L=G.list;
@@ -395,7 +385,7 @@ async function loadGroup(code){
   G.cur=code;setErr("");
   if(!G.data||G.data.code!==code)$("#gr").innerHTML='<div class="tk mut">Cargando grupo…</div>';
   try{await doSync();G.data=await api("group",{code});if(!G.who||(G.who!=="*"&&!G.data.members.some(m=>m.id===G.who)))G.who=me.id;drawGroup()}
-  catch(e){setErr(e.message);G.cur=null;G.data=null;if(me){G.list=null;drawGroupList();api("myGroups").then(r=>{G.list=r.groups;drawGroupList()}).catch(()=>{})}else drawJoin()}
+  catch(e){setErr(e.message);G.cur=null;G.data=null;if(me){G.list=null;drawGroupList();api("myGroups").then(r=>{G.list=r.groups;drawGroupList()}).catch(()=>{})}}
 }
 function drawGroup(){
   const D=G.data,{a,b,label}=range(G.per,G.off);
@@ -428,17 +418,7 @@ function drawGroup(){
 $("#gr").addEventListener("click",async e=>{
   const bt=e.target.closest("button[data-act]");if(!bt)return;const act=bt.dataset.act;
   try{
-    if(act==="start"){const name=$("#myname").value.trim();if(!name){$("#myname").focus();return}bt.disabled=true;
-      const r=await api("register",{name});me={id:r.id,secret:r.secret,name:r.name};saveMe();await doSync();openGroups()}
-    else if(act==="login"){
-      const raw=$("#acode").value.trim().toLowerCase(),m=raw.match(/([a-f0-9]{24})\W*([a-f0-9]{32})/);
-      if(!m){toast("Ese código no es válido");$("#acode").focus();return}
-      bt.disabled=true;me={id:m[1],secret:m[2],name:""};
-      let r;try{r=await api("me")}catch(x){me=null;saveMe();throw new Error("No encontramos esa cuenta. Revisá el código.")}
-      me.name=r.name;saveMe();
-      const ids=new Set(log.map(l=>l.id));let n=0;(r.entries||[]).forEach(l=>{if(l&&l.date&&l.drink&&!ids.has(l.id)){log.push(l);n++}});
-      save();drawTiles();drawList();await doSync();toast("Listo, "+r.name+(n?" · "+n+" tragos recuperados":""));openGroups()}
-    else if(act==="create"){const name=$("#gname").value.trim();if(!name){$("#gname").focus();return}bt.disabled=true;const r=await api("createGroup",{name});G.list=null;G.fresh=true;G.per="w";G.off=0;loadGroup(r.code)}
+    if(act==="create"){const name=$("#gname").value.trim();if(!name){$("#gname").focus();return}bt.disabled=true;const r=await api("createGroup",{name});G.list=null;G.fresh=true;G.per="w";G.off=0;loadGroup(r.code)}
     else if(act==="join"){const code=$("#gcode").value.trim().toUpperCase();if(!code){$("#gcode").focus();return}bt.disabled=true;const r=await api("joinGroup",{code});G.list=null;toast("Entraste a "+r.name);loadGroup(r.code)}
     else if(act==="open"){G.per="w";G.off=0;loadGroup(bt.dataset.g)}
     else if(act==="back"){G.cur=null;G.data=null;G.list=null;openGroups()}
@@ -455,12 +435,65 @@ $("#gr").addEventListener("click",async e=>{
       if(navigator.share){try{await navigator.share({title:"Drinking Wrapped",text,url})}catch(x){}}
       else{try{await navigator.clipboard.writeText(text+" "+url);toast("Link copiado")}catch(x){toast("Copiá el link de arriba")}}
     }
-  }catch(err){setErr(err.message);bt.disabled=false;if(!me)drawJoin()}
+  }catch(err){setErr(err.message);bt.disabled=false}
 });
+
+/* ---------- Cuenta: entrar / crear / asegurar ---------- */
+let aMode="login";
+function gate(){
+  if(me&&me.email){$("#auth").hidden=true;hello();return}
+  if(me&&!me.email)aMode="secure";else if(aMode==="secure")aMode="login";
+  drawAuth();$("#auth").hidden=false;
+}
+function drawAuth(){
+  const inv=G.pendingJoin?'<p style="margin:0 0 12px;font-weight:700">Te invitaron a un grupo 🍻 Entrá o creá tu cuenta para unirte.</p>':"";
+  const f=(id,lab,type,ac,ph)=>`<label class="l" for="${id}">${lab}</label><input id="${id}" type="${type}" autocomplete="${ac}" placeholder="${ph}" ${type==="email"?'autocapitalize="off" spellcheck="false"':""} required>`;
+  let h="";
+  if(aMode==="secure"){
+    h=`<h2 class="h">Asegurá tu cuenta</h2><p class="mut" style="margin:0">Ahora se entra con mail y contraseña. Ponéselos a tu cuenta de <b>${esc(me.name)}</b> así no perdés tus grupos ni tus tragos.</p>
+    <form id="aform">${f("aemail","Tu mail","email","username","tu@gmail.com")}${f("apass","Elegí una contraseña","password","new-password","Mínimo 6 caracteres")}
+    <button class="big" type="submit">Guardar</button><div class="aerr" id="aerr"></div></form>
+    <button class="lnk" id="aother" style="margin-top:8px">Usar otra cuenta</button>`;
+  }else{
+    h=`<div class="atabs"><button type="button" data-am="login" class="${aMode==="login"?"on":""}">Entrar</button><button type="button" data-am="register" class="${aMode==="register"?"on":""}">Crear cuenta</button></div>${inv}
+    <form id="aform">${aMode==="register"?f("aname","Tu nombre (lo ven tus amigos)","text","nickname","Ej: Nico"):""}
+    ${f("aemail","Mail","email","username","tu@gmail.com")}${f("apass","Contraseña","password",aMode==="register"?"new-password":"current-password",aMode==="register"?"Mínimo 6 caracteres":"Tu contraseña")}
+    <button class="big" type="submit">${aMode==="register"?"Crear cuenta":"Entrar"}</button><div class="aerr" id="aerr"></div></form>
+    ${aMode==="register"?'<p class="mut" style="font-size:13px;margin:12px 0 0">No conectamos nada con Gmail: tu mail es solo tu usuario. Tus amigos ven qué tomaste, cuánto y cuándo, nunca dónde.</p>':""}`;
+  }
+  $("#authCard").innerHTML=h;
+}
+$("#authCard").addEventListener("click",e=>{
+  const t=e.target.closest("[data-am]");if(t){aMode=t.dataset.am;drawAuth();return}
+  if(e.target.id==="aother"){me=null;saveMe();aMode="login";drawAuth()}
+});
+$("#authCard").addEventListener("submit",async e=>{
+  e.preventDefault();const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;$("#aerr").textContent="";
+  const email=$("#aemail").value.trim(),password=$("#apass").value;
+  try{
+    let r;
+    if(aMode==="register"){const name=$("#aname").value.trim();if(!name)throw new Error("Poné tu nombre");r=await api("register",{name,email,password})}
+    else if(aMode==="secure")r=await api("setLogin",{email,password});
+    else r=await api("login",{email,password});
+    me={id:r.id,token:r.token,name:r.name,email:r.email};saveMe();
+    if(aMode==="login"){try{const m=await api("me");const ids=new Set(log.map(l=>l.id));(m.entries||[]).forEach(l=>{if(l&&l.date&&l.drink&&!ids.has(l.id))log.push(l)});save()}catch(x){}}
+    await doSync();
+    $("#auth").hidden=true;hello();drawTiles();drawList();toast(aMode==="register"?"¡Cuenta creada!":"Hola, "+me.name);
+    G.list=null;G.cur=null;G.data=null;
+    if(G.pendingJoin||!$("#v-gr").hidden)show("gr");
+  }catch(err){$("#aerr").textContent=err.message;btn.disabled=false}
+});
+$("#logoutBtn").onclick=async()=>{
+  $("#sheet").hidden=true;
+  if(!confirm("¿Cerrar sesión? Tus tragos quedan guardados en tu cuenta."))return;
+  await doSync();try{await api("logout")}catch(x){}
+  me=null;saveMe();log=[];save();G.list=null;G.cur=null;G.data=null;drawTiles();drawList();show("log");aMode="login";gate();
+};
 
 /* ---------- Arranque ---------- */
 drawTiles();drawPlaces();drawWhen();drawList();warn();hello();
 {const m=location.hash.match(/^#join-([A-Z0-9]{4,8})$/i);if(m){G.pendingJoin=m[1].toUpperCase();history.replaceState(null,"",location.pathname);show("gr")}}
+gate();
 if(me)queueSync();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||!had)return;rl=true;location.reload()})}
 }

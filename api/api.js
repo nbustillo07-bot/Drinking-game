@@ -27,11 +27,38 @@ const newCode = () => Array.from(crypto.randomBytes(6), b => ALPH[b % ALPH.lengt
 
 function fail(status, msg) { const e = new Error(msg); e.status = status; throw e; }
 
+// Sesión: token (cuentas con mail) o id+secret (cuentas viejas sin mail)
 async function auth(b) {
-  if (!/^[a-f0-9]{24}$/.test(String(b.id || ""))) fail(401, "Usuario inválido");
+  if (b.token) {
+    if (!/^[a-f0-9]{48}$/.test(String(b.token))) fail(401, "Sesión vencida, entrá de nuevo");
+    const id = await r("GET", "session:" + hash(b.token));
+    if (!id) fail(401, "Sesión vencida, entrá de nuevo");
+    b.id = id;
+  } else {
+    if (!/^[a-f0-9]{24}$/.test(String(b.id || ""))) fail(401, "Usuario inválido");
+  }
   const u = JSON.parse((await r("GET", "user:" + b.id)) || "null");
-  if (!u || u.sh !== hash(b.secret)) fail(401, "Usuario inválido");
+  if (!u) fail(401, "Usuario inválido");
+  if (!b.token && (!u.sh || u.sh !== hash(b.secret))) fail(401, "Usuario inválido");
   return u;
+}
+
+const cleanEmail = s => String(s || "").trim().toLowerCase().slice(0, 120);
+const okEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+function hashPw(pw, salt) { return crypto.scryptSync(String(pw), salt, 32).toString("hex"); }
+function checkPw(pw, u) {
+  if (!u.ph || !u.salt) return false;
+  const a = Buffer.from(hashPw(pw, u.salt), "hex"), b = Buffer.from(u.ph, "hex");
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+function validCreds(email, pw) {
+  if (!okEmail(email)) fail(400, "Ese mail no parece válido");
+  if (String(pw || "").length < 6) fail(400, "La contraseña tiene que tener al menos 6 caracteres");
+}
+async function newSession(id) {
+  const token = hex(24);
+  await r("SET", "session:" + hash(token), id);
+  return token;
 }
 
 function cleanEntries(list) {
@@ -62,11 +89,44 @@ function fullEntries(list) {
 
 const actions = {
   async register(b) {
-    const name = cleanName(b.name);
-    if (!name) fail(400, "Poné un nombre");
-    const id = hex(12), secret = hex(16);
-    await r("SET", "user:" + id, JSON.stringify({ name, sh: hash(secret) }));
-    return { id, secret, name };
+    const name = cleanName(b.name), email = cleanEmail(b.email);
+    if (!name) fail(400, "Poné tu nombre");
+    validCreds(email, b.password);
+    const id = hex(12);
+    if (!(await r("SET", "email:" + email, id, "NX"))) fail(409, "Ese mail ya tiene una cuenta. Entrá con tu contraseña.");
+    const salt = hex(16);
+    await r("SET", "user:" + id, JSON.stringify({ name, email, salt, ph: hashPw(b.password, salt) }));
+    return { id, token: await newSession(id), name, email };
+  },
+
+  async login(b) {
+    const email = cleanEmail(b.email);
+    if (!okEmail(email)) fail(400, "Ese mail no parece válido");
+    const k = "tries:" + email, n = await r("INCR", k);
+    if (n === 1) await r("EXPIRE", k, 900);
+    if (n > 10) fail(429, "Demasiados intentos. Probá de nuevo en 15 minutos.");
+    const id = await r("GET", "email:" + email);
+    const u = id ? JSON.parse((await r("GET", "user:" + id)) || "null") : null;
+    if (!u || !checkPw(b.password, u)) fail(401, "Mail o contraseña incorrectos");
+    await r("DEL", k);
+    return { id, token: await newSession(id), name: u.name, email };
+  },
+
+  // Cuentas viejas (sin mail): les agrega mail y contraseña
+  async setLogin(b) {
+    const u = await auth(b);
+    if (u.email) fail(400, "Tu cuenta ya tiene mail");
+    const email = cleanEmail(b.email);
+    validCreds(email, b.password);
+    if (!(await r("SET", "email:" + email, b.id, "NX"))) fail(409, "Ese mail ya tiene otra cuenta. Entrá con ese mail.");
+    u.email = email; u.salt = hex(16); u.ph = hashPw(b.password, u.salt); delete u.sh;
+    await r("SET", "user:" + b.id, JSON.stringify(u));
+    return { id: b.id, token: await newSession(b.id), name: u.name, email };
+  },
+
+  async logout(b) {
+    if (/^[a-f0-9]{48}$/.test(String(b.token || ""))) await r("DEL", "session:" + hash(b.token));
+    return { ok: true };
   },
 
   async rename(b) {
