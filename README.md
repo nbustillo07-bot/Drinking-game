@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35836986/README.md)
+[README.md](https://github.com/user-attachments/files/35837284/README.md)
 # Drinking Wrapped
 
 Web app (PWA) para registrar tragos, ver tu Wrapped anual y competir con grupos de amigos
@@ -19,4 +19,4 @@ La función acepta `KV_REST_API_URL`/`KV_REST_API_TOKEN` o `UPSTASH_REDIS_REST_U
 Las fotos se comprimen a JPEG y se guardan localmente junto al registro. No se sincronizan con el servidor ni se comparten con grupos. Los backups JSON incluyen las fotos. Descargar un backup antes de cerrar sesión o borrar datos del navegador. El almacenamiento local tiene un límite; si no hay espacio, se puede quitar la foto y guardar el trago.
 
 ## Administradores de grupos
-El creador registrado (`owner`) es el administrador, también en grupos existentes. Puede expulsar integrantes, permitirles volver a usar el código de invitación y transferir la administración. La expulsión bloquea nuevas entradas del mismo usuario y no borra sus registros personales. Los permisos y cambios de membresía se validan en Redis mediante operaciones atómicas. Para salir, un administrador debe transferir el rol si quedan otros integrantes; si está solo, elimina el grupo. Los grupos antiguos cuyo creador ya salió necesitan que el creador vuelva a entrar para administrar. Requiere desplegar conjuntamente el frontend y la API en Vercel.
+El propietario registrado (`owner`) puede nombrar varios administradores, quitarles el rol, expulsarlos o transferir la propiedad sin perder su rol de admin. Los demás admins pueden nombrar admins, expulsar integrantes comunes y permitirles volver; no pueden expulsar ni degradar a otros admins ni al propietario. Los permisos se validan en operaciones atómicas Redis. Al salir o ser expulsado se pierde el rol de admin. El propietario debe transferir la propiedad antes de salir si quedan integrantes. El último integrante elimina el grupo. Los grupos existentes mantienen su propietario registrado; no se requiere migración. Si el creador original ya había transferido la propiedad, se conserva el propietario actual. Desplegar frontend y API juntos.
