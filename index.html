@@ -54,6 +54,9 @@ label.l{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14p
 .when{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
 .when b{font-weight:800}
 .lnk{border:0;background:none;color:inherit;font:700 14px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0}
+.group-back{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin:0 0 16px;padding:10px 16px;border:2px solid var(--ink);border-radius:6px;background:var(--yel);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font:800 18px Archivo,system-ui,sans-serif;cursor:pointer}
+.group-back:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.group-back:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .dt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .big{display:block;width:100%;border:2px solid var(--ink);background:var(--ink);color:var(--yel);font:400 24px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:16px;border-radius:6px;cursor:pointer;margin-top:16px;box-shadow:4px 4px 0 var(--yel)}
 .big.alt{background:var(--yel);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
@@ -147,6 +150,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .aerr{color:#b3261e;font-weight:700;font-size:14px;margin-top:10px}
 @media(prefers-color-scheme:dark){.aerr{color:var(--yel)}}
 [hidden]{display:none!important}
+
+.wr-select{display:flex;gap:8px;margin-bottom:12px}.wr-select select{flex:1;min-width:0}.wr-progress{display:flex;gap:5px;margin:14px 0 8px}.wr-progress button{flex:1;border:0;border-radius:4px;height:8px;background:#51443b;cursor:pointer;padding:0}.wr-progress button.on{background:var(--yel)}.wr-story{min-height:330px;border:2px solid var(--paper);border-radius:12px;padding:22px 16px;background:#221b17;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}.wr-story .hero{margin:0 4px 12px 0}.wr-story h2{font:400 32px Anton,Impact,sans-serif;margin:0 0 16px;color:var(--yel);text-transform:uppercase}.wr-story .st b{font-size:clamp(22px,6vw,36px)}.wr-story .blk{margin:0 0 12px}.wr-nav{display:flex;gap:10px;margin-top:14px}.wr-nav button{flex:1;min-height:48px;border:2px solid var(--paper);border-radius:8px;background:var(--yel);color:var(--ink);font:800 15px Archivo,sans-serif;cursor:pointer}.wr-nav button:disabled{opacity:.35}.wr-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wr-memory{border:1px solid #65584d;background:#2a221d;color:var(--paper);border-radius:8px;overflow:hidden;padding:0;text-align:left;cursor:pointer;font:inherit}.wr-memory img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.wr-memory span{display:block;padding:8px;font-size:13px}.wr-memory small{display:block;color:#cbbfb3;margin-top:4px}.wr-kicker{color:#cbbfb3;font-size:13px;margin-bottom:12px}#photoView{z-index:12}
 </style>
 </head>
 <body>
@@ -200,7 +205,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 </div></nav>
 
 <div class="sheet" id="sheet" hidden><div role="dialog" aria-label="Menú">
-  <button class="mi" id="openWr">Mi Wrapped<span>Tu resumen del año</span></button>
+  <button class="mi" id="openWr">Mi Wrapped<span>Tus recuerdos del mes y del año</span></button>
   <button class="mi" id="exp">Descargar backup<span>Guardá tus tragos en un archivo</span></button>
   <label class="mi" for="imp" style="display:block">Cargar backup<span>Recuperá tus tragos desde un archivo</span></label>
   <input id="imp" type="file" accept=".json,application/json" hidden>
@@ -211,7 +216,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 
 <div class="over" id="wrapView" hidden><div class="in">
   <div class="top"><div class="brand" style="color:var(--yel)">Mi Wrapped</div><button class="icon" id="closeWr" aria-label="Cerrar">✕</button></div>
-  <select id="year" aria-label="Año"></select>
+  <div class="seg" id="wrMode"><button type="button" class="on" data-mode="month" aria-pressed="true">Mensual</button><button type="button" data-mode="year" aria-pressed="false">Anual</button></div>
+  <div class="wr-select"><select id="year" aria-label="Año"></select><select id="wrMonth" aria-label="Mes"></select></div>
   <div id="wr"></div>
 </div></div>
 
@@ -335,9 +341,14 @@ setInterval(()=>{if(!customWhen)drawWhen()},30000);
 $("#menuBtn").onclick=()=>{$("#sheet").hidden=false};
 $("#closeSheet").onclick=()=>{$("#sheet").hidden=true};
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("#sheet").hidden=true});
-$("#openWr").onclick=()=>{$("#sheet").hidden=true;$("#wrapView").hidden=false;document.body.style.overflow="hidden";drawYears();drawWrapped()};
+$("#openWr").onclick=()=>{$("#sheet").hidden=true;$("#wrapView").hidden=false;document.body.style.overflow="hidden";drawYears();drawWrapMonths();drawWrapped()};
 $("#closeWr").onclick=()=>{$("#wrapView").hidden=true;document.body.style.overflow=""};
-$("#year").onchange=drawWrapped;
+let wrMode="month",wrIndex=0,wrSlides=[],wrPhotos=[];
+$("#year").onchange=()=>{drawWrapMonths();drawWrapped()};
+$("#wrMonth").onchange=drawWrapped;
+$("#wrMode").onclick=e=>{const b=e.target.closest("[data-mode]");if(!b)return;wrMode=b.dataset.mode;document.querySelectorAll("#wrMode button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b))});$("#wrMonth").hidden=wrMode==="year";drawWrapped()};
+function drawWrapMonths(){const now=new Date(),max=+$("#year").value===now.getFullYear()?now.getMonth()+1:12;const prev=+$("#wrMonth").value||now.getMonth()+1;$("#wrMonth").innerHTML=MESL.slice(0,max).map((m,i)=>`<option value="${i+1}"${i+1===Math.min(prev,max)?" selected":""}>${m}</option>`).join("");}
+
 $("#renameBtn").onclick=async()=>{$("#sheet").hidden=true;const n=prompt("Tu nuevo nombre",me.name);if(n&&n.trim()){try{const r=await api("rename",{name:n});me.name=r.name;saveMe();toast("Nombre cambiado");if(G.data)loadGroup(G.cur)}catch(e){toast(e.message)}}};
 $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(log)],{type:"application/json"}));a.download="drinking-wrapped-backup-"+ds(new Date())+".json";a.click();$("#sheet").hidden=true};
 $("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;const ids=new Set(log.map(l=>l.id));let n=0;d.forEach(l=>{if(l&&l.date&&l.drink){if(!validPhoto(l.photo))delete l.photo;if(!ids.has(l.id)){log.push(l);ids.add(l.id);n++}else if(l.photo){const old=log.find(v=>v.id===l.id);if(old&&!old.photo)old.photo=l.photo}}});save();drawTiles();drawList();toast(n+" tragos recuperados")}catch(x){toast("Ese archivo no es un backup válido")}};r.readAsText(f);e.target.value="";$("#sheet").hidden=true};
@@ -347,27 +358,25 @@ function drawYears(){
   $("#year").innerHTML=[...ys].sort().reverse().map(y=>`<option${y===cur?" selected":""}>${y}</option>`).join("");
 }
 function drawWrapped(){
-  const y=$("#year").value,L=log.filter(l=>l.date.startsWith(y));
-  if(!L.length){$("#wr").innerHTML=`<div class="blk" style="margin-top:14px">No hay tragos anotados en ${y}.</div>`;return}
-  const lit=L.reduce((a,l)=>a+l.qty*(l.ml||defMl(l.drink)),0);
-  const tot=L.reduce((a,l)=>a+l.qty,0),bp={},bd={},bm=Array(12).fill(0),dw=Array(7).fill(0),bday={};
+  const y=$("#year").value,m=+$("#wrMonth").value,monthly=wrMode==="month",period=monthly?y+"-"+String(m).padStart(2,"0"):y,label=monthly?MESL[m-1]+" de "+y:y;
+  const L=log.filter(l=>l.date.slice(0,period.length)===period);wrIndex=0;wrSlides=[];wrPhotos=[];
+  if(!L.length){$("#wr").innerHTML=`<div class="blk" style="margin-top:14px">No hay tragos anotados en ${esc(label)}.</div>`;return}
+  const lit=L.reduce((a,l)=>a+l.qty*(l.ml||defMl(l.drink)),0),tot=L.reduce((a,l)=>a+l.qty,0),bp=Object.create(null),bd=Object.create(null),bm=Array(12).fill(0),dw=Array(7).fill(0),bday=Object.create(null);
   L.forEach(l=>{const p=l.place||"Sin lugar";bp[p]=(bp[p]||0)+l.qty;bd[l.drink]=(bd[l.drink]||0)+l.qty;bm[+l.date.slice(5,7)-1]+=l.qty;dw[new Date(l.date+"T12:00:00").getDay()]+=l.qty;bday[l.date]=(bday[l.date]||0)+l.qty});
-  const rank=Object.entries(bd).sort((a,b)=>b[1]-a[1]),places=Object.entries(bp).sort((a,b)=>b[1]-a[1]);
-  const days=Object.keys(bday).length,top=Object.entries(bday).sort((a,b)=>b[1]-a[1])[0];
-  const mMax=Math.max(...bm),dMax=dw.indexOf(Math.max(...dw)),maxR=rank[0][1];
-  $("#wr").innerHTML=`
-  <div class="hero"><div class="n">${tot}</div><p>vasos en ${y}, unos <b>${fmtL(lit)} litros</b>.</p><p>Tu trago: <b>${esc(rank[0][0])}</b> (${rank[0][1]}).</p></div>
-  <div class="grid">
-    <div class="st"><b>${days}</b><span>noches con tragos</span></div>
-    <div class="st"><b>${(tot/days).toFixed(1).replace(".",",")}</b><span>vasos por noche</span></div>
-    <div class="st"><b>${MES[bm.indexOf(mMax)]}</b><span>mes más movido (${mMax})</span></div>
-    <div class="st"><b>${DIA[dMax]}</b><span>tu día (${dw[dMax]})</span></div>
-    <div class="st" style="grid-column:span 2"><b>${dmy(top[0])}</b><span>tu noche más grande: ${top[1]} vasos</span></div>
-  </div>
-  <div class="blk"><b>Tus tragos</b>${rank.map(([n,c])=>`<div class="bar"><i>${esc(n)}</i><u style="width:calc((100% - 160px) * ${c/maxR})"></u><span>${c}</span></div>`).join("")}</div>
-  <div class="blk"><b>Dónde</b>${places.map(([n,c])=>`<div class="bar"><i>${esc(n)}</i><u style="width:calc((100% - 160px) * ${c/places[0][1]})"></u><span>${c}</span></div>`).join("")}</div>
-  <div class="blk"><b>Mes a mes</b><div class="months">${bm.map((c,i)=>`<div><u style="height:${mMax?c/mMax*85:0}%"></u>${MES[i][0]}</div>`).join("")}</div></div>`;
+  const rank=Object.entries(bd).sort((a,b)=>b[1]-a[1]),places=Object.entries(bp).sort((a,b)=>b[1]-a[1]),days=Object.keys(bday).length,top=Object.entries(bday).sort((a,b)=>b[1]-a[1])[0],mMax=Math.max(...bm),dMax=dw.indexOf(Math.max(...dw));
+  const bars=arr=>arr.map(([n,c])=>`<div class="bar"><i title="${esc(n)}">${esc(n)}</i><u style="width:calc((100% - 160px) * ${c/arr[0][1]})"></u><span>${c}</span></div>`).join("");
+  wrSlides=[{title:"Tu Wrapped",html:`<div class="wr-kicker">${esc(label)}</div><div class="hero"><div class="n">${tot}</div><p>vasos registrados</p><p>${fmtL(lit)} litros de bebidas</p></div><div class="grid"><div class="st"><b>${days}</b><span>días con registros</span></div><div class="st"><b>${(tot/days).toFixed(1).replace(".",",")}</b><span>vasos por día registrado</span></div></div>`},
+  {title:"Tu trago favorito",html:`<div class="st"><b>${esc(rank[0][0])}</b><span>${rank[0][1]} vasos · ${pct(rank[0][1],tot)}</span></div><div class="blk" style="margin-top:14px"><b>Tus tragos</b>${bars(rank)}</div>`},
+  {title:"Tus lugares",html:`<div class="st"><b>${esc(places[0][0])}</b><span>lugar más frecuente por vasos registrados</span></div><div class="blk" style="margin-top:14px">${bars(places)}</div>`},
+  {title:"Tu calendario",html:`<div class="grid"><div class="st"><b>${DIA[dMax]}</b><span>día de la semana más registrado (${dw[dMax]} vasos)</span></div><div class="st"><b>${dmy(top[0])}</b><span>fecha con más vasos (${top[1]})</span></div></div>`}];
+  if(!monthly)wrSlides.push({title:"Mes a mes",html:`<div class="st"><b>${MESL[bm.indexOf(mMax)]}</b><span>mes con más vasos registrados (${mMax})</span></div><div class="blk" style="margin-top:14px"><div class="months">${bm.map((c,i)=>`<div title="${MESL[i]}: ${c}"><u style="height:${mMax?c/mMax*85:0}%"></u>${MES[i]}</div>`).join("")}</div></div>`});
+  wrPhotos=L.filter(l=>validPhoto(l.photo)).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+  if(wrPhotos.length)wrSlides.push({title:monthly?"Momentos del mes":"Momentos del año",html:`<p class="wr-kicker">${wrPhotos.length} recuerdos especiales · Tocá una foto para ampliarla.</p><div class="wr-gallery">${wrPhotos.map((l,i)=>`<button type="button" class="wr-memory" data-wr-photo="${i}"><img src="${l.photo}" alt="${esc(l.drink)}" loading="lazy"><span>${esc(l.drink)}<small>${dmy(l.date)} · ${esc(l.place||"Sin lugar")}</small></span></button>`).join("")}</div>`});
+  renderWrStory();
 }
+function renderWrStory(){const slide=wrSlides[wrIndex];if(!slide)return;$("#wr").innerHTML=`<div class="wr-progress" aria-label="Historias">${wrSlides.map((_,i)=>`<button type="button" data-wr-step="${i}" class="${i<=wrIndex?"on":""}" aria-label="Historia ${i+1}" ${i===wrIndex?'aria-current="step"':''}></button>`).join("")}</div><div class="wr-kicker">${wrIndex+1} de ${wrSlides.length}</div><section class="wr-story" aria-live="polite"><h2>${slide.title}</h2>${slide.html}</section><div class="wr-nav"><button type="button" data-wr-step="${wrIndex-1}" ${wrIndex===0?"disabled":""}>← Anterior</button><button type="button" data-wr-step="${wrIndex===wrSlides.length-1?0:wrIndex+1}">${wrIndex===wrSlides.length-1?"Volver al inicio":"Siguiente →"}</button></div>`;$("#wrapView").scrollTop=0;}
+$("#wr").onclick=e=>{const ph=e.target.closest("[data-wr-photo]");if(ph){const l=wrPhotos[+ph.dataset.wrPhoto];if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-wr-step]");if(b&&!b.disabled){const i=+b.dataset.wrStep;if(i>=0&&i<wrSlides.length){wrIndex=i;renderWrStory()}}};
+let wrTouch=null;$("#wr").addEventListener("touchstart",e=>{if(e.target.closest("button")){wrTouch=null;return}const t=e.changedTouches[0];wrTouch=[t.clientX,t.clientY]},{passive:true});$("#wr").addEventListener("touchend",e=>{if(!wrTouch)return;const t=e.changedTouches[0],dx=t.clientX-wrTouch[0],dy=t.clientY-wrTouch[1];wrTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5){const i=wrIndex+(dx<0?1:-1);if(i>=0&&i<wrSlides.length){wrIndex=i;renderWrStory()}}},{passive:true});
 
 /* ---------- Vistas ---------- */
 function show(v){["log","gr"].forEach(k=>{$("#v-"+k).hidden=k!==v;$("#t-"+k).classList.toggle("on",k===v)});window.scrollTo(0,0);if(v==="gr")openGroups()}
@@ -417,9 +426,9 @@ function drawGroupList(){
   const L=G.list;
   $("#gr").innerHTML=`<div class="tk"><h2 class="h">Tus grupos</h2>
   ${L===null?'<p class="mut" style="margin:0">Cargando…</p>':L.length?L.map(g=>`<button class="gi" data-act="open" data-g="${esc(g.code)}"><span><b>${esc(g.name)}</b>${g.isAdmin?'<span class="admin-tag">ADMIN</span>':""}<small>${g.members} ${g.members===1?"integrante":"integrantes"}</small></span><span aria-hidden="true" style="font-size:22px">›</span></button>`).join(""):'<p class="mut" style="margin:0">Todavía no estás en ningún grupo. Creá uno y mandale el link a tus amigos.</p>'}</div>
-  <div class="tk"><h2 class="h">Crear grupo</h2><div class="row"><input id="gname" maxlength="30" placeholder="Ej: Los del rugby" autocomplete="off"><button data-act="create">Crear</button></div>
-  <details style="margin-top:14px"><summary class="mut" style="cursor:pointer;font-weight:700;font-size:14px">Tengo un código de invitación</summary>
-  <div class="row" style="margin-top:8px"><input id="gcode" maxlength="8" placeholder="Ej: K7MQ2P" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><button data-act="join">Unirme</button></div></details></div>`;
+  <div class="tk"><h2 class="h">CREAR GRUPO</h2><div class="row"><input id="gname" maxlength="30" placeholder="Ej: Los del rugby" autocomplete="off" aria-label="Nombre del grupo"><button data-act="create">Crear</button></div>
+  <h2 class="h" style="margin-top:20px">CÓDIGO DE INVITACIÓN</h2>
+  <div class="row"><input id="gcode" maxlength="8" placeholder="Ej: K7MQ2P" autocomplete="off" autocapitalize="characters" aria-label="Código de invitación" style="text-transform:uppercase"><button data-act="join">Unirme</button></div></div>`;
 }
 async function loadGroup(code){
   G.cur=code;setErr("");
@@ -435,16 +444,17 @@ function drawGroup(){
   const T=S.reduce((s,m)=>s+m.tot,0);
   const show=n=>L?fmtL(n):n,unit=L?"litros":"vasos";
   let pos=0,prev=null;
-  const rows=S.map((m,i)=>{if(m.tot!==prev){pos=i+1;prev=m.tot}return`<tr class="${m.id===me.id?"me":""}"><td class="pos">${pos}</td><td><span class="dot" style="background:${cOf[m.id]}"></span>${esc(m.name)}${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">ADMIN</span>':""}</td><td class="n">${show(m.tot)}</td><td class="n">${pct(m.tot,T)}</td></tr>`}).join("");
+  const rows=S.map((m,i)=>{if(m.tot!==prev){pos=i+1;prev=m.tot}return`<tr class="${m.id===me.id?"me":""}"><td class="pos">${pos}</td><td><span class="dot" style="background:${cOf[m.id]}"></span>${esc(m.name)}${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}</td><td class="n">${show(m.tot)}</td><td class="n">${pct(m.tot,T)}</td></tr>`}).join("");
   const sel=G.who==="*"?{name:"El grupo",by:S.reduce((acc,m)=>{for(const k in m.by)acc[k]=(acc[k]||0)+m.by[k];return acc},{})}:S.find(m=>m.id===G.who);
   const dr=Object.entries(sel?.by||{}).sort((x,y)=>y[1]-x[1]),DT=dr.reduce((s,x)=>s+x[1],0);
   const solo=D.members.length===1;
   $("#gr").innerHTML=`
-  <div class="tk"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><h2 class="h" style="font-size:28px;margin:0">${esc(D.name)}</h2><button class="lnk" data-act="back">‹ Grupos</button></div>
+  <button class="group-back" data-act="back" aria-label="Atrás, volver a mis grupos"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Atrás</button>
+  <div class="tk"><h2 class="h" style="font-size:28px;margin:0;overflow-wrap:anywhere">${esc(D.name)}</h2>
   <p class="mut" style="margin:4px 0 0;font-size:14px">${D.members.length} ${D.members.length===1?"integrante":"integrantes"}</p>
   ${G.fresh||solo?inviteBox(D.code,D.name):`<button class="lnk" data-act="invite">+ Invitar amigos</button>`}<div id="invSlot"></div></div>
   <div class="tk"><details ${D.isAdmin&&G.manageOpen?"open":""} id="memberDetails"><summary style="cursor:pointer;font-weight:700">${D.isAdmin?"Administrar integrantes":"Integrantes"} (${D.members.length})</summary>
-  ${D.members.map(m=>`<div class="member-admin-row"><span><b>${esc(m.name)}</b>${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">ADMIN</span>':""}</span>${D.isAdmin&&m.id!==me.id?`<span class="member-admin-actions"><button class="lnk" data-act="transfer" data-id="${esc(m.id)}">Hacer admin</button><button class="lnk kick-btn" data-act="kick" data-id="${esc(m.id)}">Expulsar</button></span>`:""}</div>`).join("")}
+  ${D.members.map(m=>`<div class="member-admin-row"><span><b>${esc(m.name)}</b>${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}</span>${D.isAdmin&&m.id!==me.id&&m.id!==D.owner?`<span class="member-admin-actions">${!m.isAdmin?`<button class="lnk" data-act="promote" data-id="${esc(m.id)}">Hacer admin</button>`:me.id===D.owner?`<button class="lnk" data-act="demote" data-id="${esc(m.id)}">Quitar admin</button>`:""}${me.id===D.owner?`<button class="lnk" data-act="transfer" data-id="${esc(m.id)}">Transferir propiedad</button>`:""}${!m.isAdmin||me.id===D.owner?`<button class="lnk kick-btn" data-act="kick" data-id="${esc(m.id)}">Expulsar</button>`:""}</span>`:""}</div>`).join("")}
   ${D.isAdmin&&(D.banned||[]).length?`<h3 style="font-size:14px;margin:16px 0 4px">Expulsados</h3>${D.banned.map(m=>`<div class="member-admin-row"><span>${esc(m.name)}</span><button class="lnk" data-act="unban" data-id="${esc(m.id)}">Permitir volver</button></div>`).join("")}`:""}</details></div>
   <div class="seg">${[["w","Semana"],["m","Mes"],["y","Año"]].map(([k,n])=>`<button data-act="per" data-p="${k}" class="${G.per===k?"on":""}">${n}</button>`).join("")}</div>
   <div class="per"><button data-act="prev" aria-label="Anterior">‹</button><b>${esc(label)}</b><button data-act="next" aria-label="Siguiente" ${G.off>=0?"disabled":""}>›</button></div>
@@ -473,15 +483,15 @@ $("#gr").addEventListener("click",async e=>{
     else if(act==="who"){G.who=bt.dataset.id;drawGroup()}
     else if(act==="invite"){bt.hidden=true;$("#invSlot").innerHTML=inviteBox(G.data.code,G.data.name)}
     else if(act==="refresh"){await loadGroup(G.cur);toast("Actualizado")}
-    else if(["kick","unban","transfer"].includes(act)){
+    else if(["kick","unban","transfer","promote","demote"].includes(act)){
       const D=G.data;if(!D?.isAdmin)return;const target=bt.dataset.id;
       const m=[...D.members,...(D.banned||[])].find(x=>x.id===target);if(!m)return;
-      const msg=act==="kick"?`¿Expulsar a ${m.name}? No podrá volver con el link hasta que lo permitas.`:act==="transfer"?`¿Hacer administrador a ${m.name}? Dejarás de ser admin.`:`¿Permitir que ${m.name} vuelva a unirse con el link?`;
+      const msg=act==="kick"?`¿Expulsar a ${m.name}? No podrá volver con el link hasta que lo permitas.`:act==="transfer"?`¿Transferir la propiedad a ${m.name}? Seguirás siendo admin.`:act==="promote"?`¿Hacer administrador a ${m.name}? Vos seguirás siendo admin.`:act==="demote"?`¿Quitar el rol de admin a ${m.name}?`:`¿Permitir que ${m.name} vuelva a unirse con el link?`;
       if(!confirm(msg))return;bt.disabled=true;G.manageOpen=true;
       await api("manageMember",{code:D.code,target,op:act});G.list=null;await loadGroup(D.code);
-      toast(act==="kick"?"Integrante expulsado":act==="transfer"?"Administrador cambiado":"Puede volver a unirse");
+      toast(act==="kick"?"Integrante expulsado":act==="transfer"?"Propiedad transferida":act==="promote"?"Administrador agregado":act==="demote"?"Rol de admin quitado":"Puede volver a unirse");
     }
-    else if(act==="leave"){if(G.data.isAdmin&&G.data.members.length>1){setErr("Antes de salir, hacé admin a otro integrante desde Administrar integrantes.");return}if(confirm(G.data.isAdmin?"¿Eliminar este grupo vacío y salir?":"¿Salir de "+G.data.name+"?")){await api("leaveGroup",{code:G.cur});G.cur=null;G.data=null;G.list=null;openGroups()}}
+    else if(act==="leave"){if(G.data.owner===me.id&&G.data.members.length>1){setErr("Antes de salir, transferí la propiedad a otro integrante.");return}if(confirm(G.data.members.length===1?"¿Eliminar este grupo vacío y salir?":"¿Salir de "+G.data.name+"?")){await api("leaveGroup",{code:G.cur});G.cur=null;G.data=null;G.list=null;openGroups()}}
     else if(act==="share"){
       const url=inviteUrl(G.data.code),text=`Sumate a "${G.data.name}" en Drinking Wrapped 🍻`;
       if(navigator.share){try{await navigator.share({title:"Drinking Wrapped",text,url})}catch(x){}}
@@ -547,7 +557,7 @@ drawTiles();drawPlaces();drawWhen();drawList();warn();hello();
 {const m=location.hash.match(/^#join-([A-Z0-9]{4,8})$/i);if(m){G.pendingJoin=m[1].toUpperCase();history.replaceState(null,"",location.pathname);show("gr")}}
 gate();
 if(me)queueSync();
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||!had)return;rl=true;location.reload()})}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||!had)return;rl=true;location.reload()})}
 }
 </script>
 </body>
