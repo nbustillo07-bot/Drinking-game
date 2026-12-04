@@ -155,6 +155,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 
 .wr-select{display:flex;gap:8px;margin-bottom:12px}.wr-select select{flex:1;min-width:0}.wr-progress{display:flex;gap:5px;margin:14px 0 8px}.wr-progress button{flex:1;border:0;border-radius:4px;height:8px;background:#51443b;cursor:pointer;padding:0}.wr-progress button.on{background:var(--yel)}.wr-story{min-height:330px;border:2px solid var(--paper);border-radius:12px;padding:22px 16px;background:#221b17;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}.wr-story .hero{margin:0 4px 12px 0}.wr-story h2{font:400 32px Anton,Impact,sans-serif;margin:0 0 16px;color:var(--yel);text-transform:uppercase}.wr-story .st b{font-size:clamp(22px,6vw,36px)}.wr-story .blk{margin:0 0 12px}.wr-nav{display:flex;gap:10px;margin-top:14px}.wr-nav button{flex:1;min-height:48px;border:2px solid var(--paper);border-radius:8px;background:var(--yel);color:var(--ink);font:800 15px Archivo,sans-serif;cursor:pointer}.wr-nav button:disabled{opacity:.35}.wr-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wr-memory{border:1px solid #65584d;background:#2a221d;color:var(--paper);border-radius:8px;overflow:hidden;padding:0;text-align:left;cursor:pointer;font:inherit}.wr-memory img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.wr-memory span{display:block;padding:8px;font-size:13px}.wr-memory small{display:block;color:#cbbfb3;margin-top:4px}.wr-kicker{color:#cbbfb3;font-size:13px;margin-bottom:12px}#photoView{z-index:12}
 .history-more{display:block;width:100%;margin-top:12px;min-height:44px;padding:10px 12px;background:var(--yel);color:var(--ink);border:2px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);font:800 15px Archivo,sans-serif;cursor:pointer}.history-more:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.share-box{margin-top:16px}.share-box .h{margin-bottom:6px}.share-box .chips{margin-top:8px;max-height:220px;overflow:auto}.share-box .chip{text-align:left}.share-box .share-info{font-size:13px;color:var(--mut);margin:0 0 8px}.share-note{font-size:12px;color:var(--mut);font-weight:700;display:block;margin-top:4px}.share-choice{margin-top:8px}.share-choice input{margin-bottom:6px}.share-choice .chip.on{background:var(--yel);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -182,6 +183,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
       <div class="qty"><button id="m" aria-label="Menos">−</button><b id="qty">1</b><button id="p" aria-label="Más">+</button></div>
       <div class="when"><span>Cuándo: <b id="whenTxt">ahora</b></span><button class="lnk" id="whenBtn">Cambiar</button></div>
       <div class="dt" id="dtBox" hidden><input id="fecha" type="date" aria-label="Fecha"><input id="hora" type="time" aria-label="Hora"></div>
+      <div class="share-box">
+        <h2 class="h">¿Con quién? <small>opcional</small></h2>
+        <p class="share-info">Elegí con quién estabas. No se suma nada a otras cuentas salvo que lo elijas.</p>
+        <button type="button" class="history-more" id="shareOpen" aria-expanded="false">Elegir acompañantes ↓</button>
+        <div class="share-choice" id="shareChoice" hidden><input id="shareSearch" placeholder="Buscar amigos…" aria-label="Buscar acompañantes" autocomplete="off"><div id="sharePeople" class="chips"></div><p class="share-info" id="shareHint" role="status"></p><button type="button" class="history-more" id="customPersonOpen">+ Otro</button><div id="customPersonBox" hidden class="row" style="margin-top:8px"><input id="customPersonName" maxlength="60" placeholder="Nombre del acompañante" aria-label="Nombre del acompañante" autocomplete="off"><button type="button" id="customPersonAdd">Agregar</button></div><div id="customPeople" class="chips"></div><div id="creditBox" hidden style="margin-top:12px"><h3 class="h" style="font-size:18px">Sumar a otras cuentas</h3><p class="share-info">Opcional · Elegí quién tomó lo mismo. Se acredita la misma cantidad y lugar, sin compartir la foto.</p><div id="creditPeople" class="chips"></div></div></div>
+      </div>
       <div class="photo-box">
         <label class="l" style="margin-top:0">Foto del trago · opcional</label>
         <label class="photo-pick" for="drinkPhoto" id="photoPick">📷 Agregar foto</label>
@@ -220,6 +227,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
     <h2 class="h" id="settingsHeading" tabindex="-1">Configuración</h2>
     <h3 class="settings-label">Mi perfil</h3>
     <button class="mi menu-link" id="renameBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><div>Cambiar mi nombre<span id="renameSub"></span></div></button>
+    <button class="mi menu-link" id="sharePref" type="button"><div>Tragos compartidos<span id="sharePrefStatus">Recibir registros automáticamente</span></div><b aria-hidden="true" id="sharePrefIcon">✓</b></button>
     <h3 class="settings-label">Mis datos</h3>
     <div class="mi menu-link settings-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-1-10 6 6 0 0 1 11-2 6 6 0 0 1 1 12H7"/><path d="m9 12 3 3 4-4"/></svg><div>Sincronización automática<span id="settingsSync" role="status">Tus registros están asociados a tu cuenta.</span></div></div>
     <button class="mi menu-link" id="exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><div>Descargar backup<span>Guardá una copia de tus recuerdos.</span></div></button>
@@ -295,7 +303,40 @@ async function accountTx(id,change){
     tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("No se pudo guardar"));
   });
 }
-function setState(state){activeState=state;log=state.entries;storageOk=true;warn()}
+function setState(state){activeState=state;log=state.entries;storageOk=true;warn();drawSharePeople();drawSharePref()}
+let creditPeople=new Set(),chosenPeople=new Set(),customPeople=new Map(),shareBusy=false;
+const customKey=n=>n.normalize("NFC").trim().replace(/\s+/g," ").toLowerCase();
+function customNames(e){return [...new Map((Array.isArray(e.customCompanions)?e.customCompanions:[]).filter(n=>typeof n==="string"&&n.trim()).map(n=>[customKey(n),n.trim().slice(0,60)])).values()].slice(0,20)}
+const validPerson=p=>p&&typeof p.id==="string"&&/^[a-f0-9]{24}$/.test(p.id)&&typeof p.name==="string";
+function companionsOf(e){return [...(Array.isArray(e.companions)?e.companions.filter(validPerson):[]),...customNames(e).map(name=>({id:"custom:"+customKey(name),name}))]}
+function shareNames(e){return companionsOf(e).map(p=>p.name).join(", ")}
+function shareCaption(e){const names=shareNames(e);return (names?`<span class="share-note">Con ${esc(names)}</span>`:"")+(validPerson(e.sharedBy)?`<span class="share-note">Registrado por ${esc(e.sharedBy.name)}</span>`:"")+(Array.isArray(e.shareTargets)&&e.shareTargets.length?`<span class="share-note">Compartido · pendiente de sincronización</span>`:"")}
+function drawSharePeople(){
+ const people=(activeState?.people||[]).filter(validPerson);const q=$("#shareSearch").value.trim().toLowerCase();
+ const shown=people.filter(p=>p.name.toLowerCase().includes(q)||chosenPeople.has(p.id));
+ $("#sharePeople").innerHTML=shown.map(p=>`<button type="button" class="chip ${chosenPeople.has(p.id)?"on":""}" data-person="${p.id}" aria-pressed="${chosenPeople.has(p.id)}">${chosenPeople.has(p.id)?"✓ ":""}${esc(p.name)}</button>`).join("");
+ $("#shareHint").textContent=people.length?(navigator.onLine?"":"Sin conexión: usando los contactos guardados."):"Podés agregar acompañantes personalizados aunque no tengan la app.";
+ $("#customPeople").innerHTML=[...customPeople.values()].map((name,i)=>`<button type="button" class="chip on" data-custom-index="${i}" aria-label="Quitar ${esc(name)}">${esc(name)} ×</button>`).join("");
+ const eligible=people.filter(p=>chosenPeople.has(p.id)&&p.canReceive!==false);
+ for(const id of creditPeople)if(!eligible.some(p=>p.id===id))creditPeople.delete(id);
+ $("#creditBox").hidden=!eligible.length;
+ $("#creditPeople").innerHTML=eligible.map(p=>`<button type="button" class="chip ${creditPeople.has(p.id)?"on":""}" data-credit="${p.id}" aria-pressed="${creditPeople.has(p.id)}">${creditPeople.has(p.id)?"✓":"+"} Sumar a ${esc(p.name)}</button>`).join("");
+ const count=chosenPeople.size+customPeople.size;
+ $("#shareOpen").textContent=count?`${count} acompañante${count===1?"":"s"} · Cambiar` : "Elegir acompañantes ↓";
+}
+function clearShare(){creditPeople.clear();chosenPeople.clear();customPeople.clear();$("#customPersonName").value="";$("#customPersonBox").hidden=true;$("#shareSearch").value="";$("#shareChoice").hidden=true;$("#shareOpen").setAttribute("aria-expanded","false");drawSharePeople()}
+function drawSharePref(){const enabled=activeState?.shareEnabled!==false;$("#sharePrefStatus").textContent=enabled?"Recibir automáticamente · Activado":"Recibir automáticamente · Desactivado";$("#sharePrefIcon").textContent=enabled?"✓":"×";$("#sharePref").setAttribute("aria-pressed",String(enabled))}
+async function refreshPeople(account=me){if(!account||!navigator.onLine||!ready)return;try{const r=await api("companions",{},account);if(!Array.isArray(r.people))return;const state=await accountTx(account.id,st=>({...st,people:r.people.filter(validPerson).sort((a,b)=>a.name.localeCompare(b.name))}));if(me?.id===account.id&&me?.token===account.token){for(const id of chosenPeople)if(!state.people.some(p=>p.id===id))chosenPeople.delete(id);setState(state)}}catch(e){}}
+$("#shareOpen").onclick=()=>{const box=$("#shareChoice");box.hidden=!box.hidden;$("#shareOpen").setAttribute("aria-expanded",String(!box.hidden));drawSharePeople();if(!box.hidden)refreshPeople()};
+$("#shareSearch").oninput=drawSharePeople;
+$("#sharePeople").onclick=e=>{const b=e.target.closest("[data-person]");if(!b)return;const id=b.dataset.person;if(chosenPeople.has(id))chosenPeople.delete(id);else if(chosenPeople.size+customPeople.size<20)chosenPeople.add(id);else return toast("Máximo 20 acompañantes");drawSharePeople()};
+$("#creditPeople").onclick=e=>{const b=e.target.closest("[data-credit]");if(!b)return;const id=b.dataset.credit;if(creditPeople.has(id))creditPeople.delete(id);else if(chosenPeople.has(id))creditPeople.add(id);drawSharePeople()};
+$("#customPersonOpen").onclick=()=>{const box=$("#customPersonBox");box.hidden=!box.hidden;if(!box.hidden)$("#customPersonName").focus()};
+function addCustomPerson(){const input=$("#customPersonName"),name=input.value.normalize("NFC").trim().replace(/\s+/g," ");if(!name)return toast("Escribí un nombre");if(customPeople.has(customKey(name)))return toast("Ya agregaste ese nombre");if(chosenPeople.size+customPeople.size>=20)return toast("Máximo 20 acompañantes");customPeople.set(customKey(name),name);input.value="";drawSharePeople()}
+$("#customPersonAdd").onclick=addCustomPerson;
+$("#customPersonName").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addCustomPerson()}};
+$("#customPeople").onclick=e=>{const b=e.target.closest("[data-custom-index]");if(b){customPeople.delete([...customPeople.keys()][Number(b.dataset.customIndex)]);drawSharePeople()}};
+$("#sharePref").onclick=async()=>{if(shareBusy||!me||!ready)return;if(!navigator.onLine)return toast("Necesitás conexión para cambiar esta preferencia");const account={...me},enabled=activeState?.shareEnabled===false;shareBusy=true;try{await api("sharePreference",{enabled},account);const st=await accountTx(account.id,x=>({...x,shareEnabled:enabled}));if(me?.id===account.id&&me?.token===account.token){setState(st);toast(enabled?"Tragos compartidos activados":"Tragos compartidos desactivados")}}catch(e){toast(e.message)}finally{shareBusy=false}};
 function refreshHistory(){drawTiles();drawList();if(!$("#wrapView").hidden){drawYears();drawWrapMonths();drawWrapped()}}
 async function openAccount(id,legacy=[]){
   const state=await accountTx(id,old=>{if(old)return old;return {entries:legacy,dirty:legacy.map(e=>Number(e.id)),deleted:[]}});
@@ -379,7 +420,7 @@ let historyExpanded=false;
 function drawList(){
   const L=[...log].sort((a,b)=>b.date.localeCompare(a.date)||String(b.time||"").localeCompare(String(a.time||""))||b.id-a.id);
   const visible=historyExpanded?L:L.slice(0,3);
-  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?visible.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small></div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="x" data-x="${esc(l.id)}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>')+(L.length>3?`<button type="button" class="history-more" data-history-toggle aria-expanded="${historyExpanded}">${historyExpanded?"Ver menos ↑":"Ver más ↓ ("+(L.length-3)+")"}</button>`:"");
+  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?visible.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small>${shareCaption(l)}</div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="x" data-x="${esc(l.id)}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>')+(L.length>3?`<button type="button" class="history-more" data-history-toggle aria-expanded="${historyExpanded}">${historyExpanded?"Ver menos ↑":"Ver más ↓ ("+(L.length-3)+")"}</button>`:"");
 }
 $("#tiles").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;size=0;if(b.dataset.d==="__otro"){otro=true;drawTiles();$("#otro").focus()}else{otro=false;sel=b.dataset.d;drawTiles()}});
 $("#sizes").addEventListener("click",e=>{const b=e.target.closest("[data-sz]");if(!b)return;size=b.dataset.sz==="o"?"o":Number(b.dataset.sz);drawSizes();if(size==="o")$("#ml-other").focus()});
@@ -400,10 +441,13 @@ $("#add").onclick=async()=>{
   drawWhen();
   const entry={id:newEntryId(),date:$("#fecha").value,time:$("#hora").value,drink,qty,place:loc,ml};
   if(pendingPhoto)entry.photo=pendingPhoto;
+  if(chosenPeople.size){entry.companions=(activeState?.people||[]).filter(p=>chosenPeople.has(p.id));}
+  if(creditPeople.size)entry.shareTargets=[...creditPeople];
+  if(customPeople.size)entry.customCompanions=[...customPeople.values()];
   const accountId=me?.id;$("#add").disabled=true;
   try{await updateLocal(st=>putEntry(st,entry))}catch(e){toast(e.message);$("#add").disabled=false;return}
   if(me?.id!==accountId)return;
-  resetPhoto();
+  resetPhoto();clearShare();
   sel=drink;otro=false;$("#otro").value="";$("#ml-other").value="";size=0;qty=1;$("#qty").textContent=1;
   drawTiles();drawList();toast("¡Anotado!");
 };
@@ -437,6 +481,7 @@ $("#imp").onchange=async e=>{
     await updateLocal(st=>{for(const l of d){if(!l||!/^\d{4}-\d{2}-\d{2}$/.test(l.date)||typeof l.drink!=="string"||!l.drink.trim()||!Number.isSafeInteger(Number(l.id))||Number(l.id)<=0||Number(l.id)>=1e14||!(Number(l.qty)>=1&&Number(l.qty)<=100))continue;
       const existing=st.entries.find(v=>Number(v.id)===Number(l.id));
       if(!validPhoto(l.photo))delete l.photo;
+      delete l.shareTargets; // restoring a backup must never send new credits
       if(!existing){putEntry(st,l);n++}else if(l.photo&&!existing.photo)putEntry(st,{...existing,photo:l.photo});
     }return st});toast(n+" tragos recuperados");
   }catch(err){toast(err.message||"Ese archivo no es un backup válido")}
@@ -459,8 +504,12 @@ function drawWrapped(){
   {title:"Tus lugares",html:`<div class="st"><b>${esc(places[0][0])}</b><span>lugar más frecuente por vasos registrados</span></div><div class="blk" style="margin-top:14px">${bars(places)}</div>`},
   {title:"Tu calendario",html:`<div class="grid"><div class="st"><b>${DIA[dMax]}</b><span>día de la semana más registrado (${dw[dMax]} vasos)</span></div><div class="st"><b>${dmy(top[0])}</b><span>fecha con más vasos (${top[1]})</span></div></div>`}];
   if(!monthly)wrSlides.push({title:"Mes a mes",html:`<div class="st"><b>${MESL[bm.indexOf(mMax)]}</b><span>mes con más vasos registrados (${mMax})</span></div><div class="blk" style="margin-top:14px"><div class="months">${bm.map((c,i)=>`<div title="${MESL[i]}: ${c}"><u style="height:${mMax?c/mMax*85:0}%"></u>${MES[i]}</div>`).join("")}</div></div>`});
+  const byPerson=new Map();let sharedTotal=0;
+  for(const l of L){const people=companionsOf(l);if(!people.length)continue;sharedTotal+=Number(l.qty);for(const p of people){const old=byPerson.get(p.id)||[p.name,0];byPerson.set(p.id,[p.name,old[1]+Number(l.qty)])}}
+  const companionsRank=[...byPerson.values()].sort((a,b)=>b[1]-a[1]);
+  if(companionsRank.length){wrSlides.push({title:"Con quién más tomaste",html:`<div class="st"><b>${esc(companionsRank[0][0])}</b><span>${companionsRank[0][1]} vasos en su compañía</span></div><div class="blk" style="margin-top:14px"><b>Tus acompañantes</b>${bars(companionsRank)}</div>`},{title:"Solo o acompañado",html:`<div class="hero"><div class="n">${pct(sharedTotal,tot)}</div><p>de tus vasos registrados fueron en compañía</p></div><div class="grid"><div class="st"><b>${sharedTotal}</b><span>Con acompañantes</span></div><div class="st"><b>${tot-sharedTotal}</b><span>Sin acompañantes registrados</span></div></div>`});}
   wrPhotos=L.filter(l=>validPhoto(l.photo)).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
-  if(wrPhotos.length)wrSlides.push({title:monthly?"Momentos del mes":"Momentos del año",html:`<p class="wr-kicker">${wrPhotos.length} recuerdos especiales · Tocá una foto para ampliarla.</p><div class="wr-gallery">${wrPhotos.map((l,i)=>`<button type="button" class="wr-memory" data-wr-photo="${i}"><img src="${l.photo}" alt="${esc(l.drink)}" loading="lazy"><span>${esc(l.drink)}<small>${dmy(l.date)} · ${esc(l.place||"Sin lugar")}</small></span></button>`).join("")}</div>`});
+  if(wrPhotos.length)wrSlides.push({title:monthly?"Momentos del mes":"Momentos del año",html:`<p class="wr-kicker">${wrPhotos.length} recuerdos especiales · Tocá una foto para ampliarla.</p><div class="wr-gallery">${wrPhotos.map((l,i)=>`<button type="button" class="wr-memory" data-wr-photo="${i}"><img src="${l.photo}" alt="${esc(l.drink)}" loading="lazy"><span>${esc(l.drink)}<small>${dmy(l.date)} · ${esc(l.place||"Sin lugar")}${shareNames(l)?" · Con "+esc(shareNames(l)):""}</small></span></button>`).join("")}</div>`});
   renderWrStory();
 }
 function renderWrStory(){const slide=wrSlides[wrIndex];if(!slide)return;$("#wr").innerHTML=`<div class="wr-progress" aria-label="Historias">${wrSlides.map((_,i)=>`<button type="button" data-wr-step="${i}" class="${i<=wrIndex?"on":""}" aria-label="Historia ${i+1}" ${i===wrIndex?'aria-current="step"':''}></button>`).join("")}</div><div class="wr-kicker">${wrIndex+1} de ${wrSlides.length}</div><section class="wr-story" aria-live="polite"><h2>${slide.title}</h2>${slide.html}</section><div class="wr-nav"><button type="button" data-wr-step="${wrIndex-1}" ${wrIndex===0?"disabled":""}>← Anterior</button><button type="button" data-wr-step="${wrIndex===wrSlides.length-1?0:wrIndex+1}">${wrIndex===wrSlides.length-1?"Volver al inicio":"Siguiente →"}</button></div>`;$("#wrapView").scrollTop=0;}
@@ -494,6 +543,7 @@ async function doSync(){
       // Read durable state, send bounded, idempotent batches, and only acknowledge sent changes.
       let state=await accountTx(id,x=>x||emptyState());
       const dirty=new Set(state.dirty),entries=state.entries.filter(e=>dirty.has(Number(e.id))),deletes=[...state.deleted];
+      const sharedRequests=entries.filter(e=>Array.isArray(e.shareTargets)&&e.shareTargets.length).map(e=>({id:e.id,count:e.shareTargets.length}));
       while(entries.length||deletes.length){
         const batch=entries.splice(0,10),removed=deletes.splice(0,100);
         if(!current())return false;
@@ -506,12 +556,13 @@ async function doSync(){
       }
       if(!current())return false;
       const remote=await api("me",{},account);
-      if(remote.schema!==2||!Array.isArray(remote.entries)||!Array.isArray(remote.deleted))throw Error("Actualizá también la API del servidor.");
+      if(remote.schema!==2||typeof remote.shareEnabled!=="boolean"||!Array.isArray(remote.entries)||!Array.isArray(remote.deleted))throw Error("Actualizá también la API del servidor.");
+      if(sharedRequests.some(x=>{const row=remote.entries.find(e=>Number(e.id)===Number(x.id));return row&&(Array.isArray(row.creditedTo)?row.creditedTo.length:0)<x.count}))toast("Algunos acompañantes no recibieron el trago");
       const applyRemote=st=>{
         st=st||emptyState();const old=new Map(st.entries.map(e=>[Number(e.id),e])),pending=new Set(st.dirty),cloudDeleted=new Set(remote.deleted.map(Number)),removed=new Set([...st.deleted,...cloudDeleted]),merged=new Map();
         for(const e of remote.entries){const k=Number(e.id);if(removed.has(k))continue;const local=old.get(k);merged.set(k,pending.has(k)&&local?local:{...e,...(validPhoto(local?.photo)?{photo:local.photo}:{})});}
         for(const e of st.entries){const k=Number(e.id);if(removed.has(k))continue;if(!merged.has(k)){merged.set(k,e);pending.add(k)}}
-        st.dirty=[...pending].filter(k=>!removed.has(k));st.entries=[...merged.values()];return st;
+        st.dirty=[...pending].filter(k=>!removed.has(k));st.entries=[...merged.values()];if(typeof remote.shareEnabled==="boolean")st.shareEnabled=remote.shareEnabled;return st;
       };
       state=await accountTx(id,applyRemote);if(!current())return false;setState(state);refreshHistory();
       const missing=state.entries.filter(e=>e.hasPhoto&&!validPhoto(e.photo)).map(e=>Number(e.id));
@@ -521,7 +572,7 @@ async function doSync(){
         if(!current())return false;setState(state);
         if(ids.some(k=>!r.photos.some(p=>Number(p.id)===k&&validPhoto(p.photo))))throw Error("Hay fotos pendientes de recuperar");
       }
-      if(current()){syncMessage="";warn();refreshHistory();if(state.dirty.length||state.deleted.length)queueSync()}
+      if(current()){syncMessage="";warn();refreshHistory();if(state.dirty.length||state.deleted.length)queueSync();refreshPeople(account)}
       return true;
     }catch(e){if(current()){syncMessage=navigator.onLine?"No se pudo sincronizar · Tus cambios siguen guardados. "+e.message:"Sin conexión · Tus cambios se sincronizarán al volver internet.";warn()}return false}
   })();
@@ -660,13 +711,13 @@ function drawAuth(){
     <form id="aform">${aMode==="register"?f("aname","Tu nombre (lo ven tus amigos)","text","nickname","Ej: Nico"):""}
     ${f("aemail","Mail","email","username","tu@gmail.com")}${f("apass","Contraseña","password",aMode==="register"?"new-password":"current-password",aMode==="register"?"Mínimo 6 caracteres":"Tu contraseña")}
     <button class="big" type="submit">${aMode==="register"?"Crear cuenta":"Entrar"}</button><div class="aerr" id="aerr"></div></form>
-    ${aMode==="register"?'<p class="mut" style="font-size:13px;margin:12px 0 0">No conectamos nada con Gmail: tu mail es solo tu usuario. Tus amigos ven qué tomaste, cuánto y cuándo, nunca dónde.</p>':""}`;
+    ${aMode==="register"?'<p class="mut" style="font-size:13px;margin:12px 0 0">No conectamos nada con Gmail: tu mail es solo tu usuario. Tus grupos ven qué tomaste, cuánto y cuándo. Si compartís un trago con alguien, también recibe el lugar.</p>':""}`;
   }
   $("#authCard").innerHTML=h;
 }
 $("#authCard").addEventListener("click",e=>{
   const t=e.target.closest("[data-am]");if(t){aMode=t.dataset.am;drawAuth();return}
-  if(e.target.id==="aother"){me=null;saveMe();activeState=null;log=[];historyExpanded=false;ready=false;aMode="login";drawAuth()}
+  if(e.target.id==="aother"){me=null;saveMe();activeState=null;log=[];clearShare();historyExpanded=false;ready=false;aMode="login";drawAuth()}
 });
 $("#authCard").addEventListener("submit",async e=>{
   e.preventDefault();const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;$("#aerr").textContent="";
@@ -693,7 +744,7 @@ $("#logoutBtn").onclick=async()=>{
   if(!confirm("¿Cerrar sesión? Los cambios pendientes quedan guardados en este dispositivo y se sincronizarán cuando vuelvas a entrar con esta cuenta. Para entrar de nuevo necesitás internet."))return;
   const account=me;ready=false;clearTimeout(syncT);
   // Do not erase local account data, including unsent photos.
-  me=null;saveMe();activeState=null;log=[];syncMessage="";warn();resetPhoto();G.list=null;G.cur=null;G.data=null;drawTiles();drawList();show("log");aMode="login";gate();
+  me=null;saveMe();activeState=null;log=[];clearShare();syncMessage="";warn();resetPhoto();G.list=null;G.cur=null;G.data=null;drawTiles();drawList();show("log");aMode="login";gate();
   if(navigator.onLine)api("logout",{},account).catch(()=>{});
 };
 
