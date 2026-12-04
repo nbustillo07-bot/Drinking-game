@@ -156,6 +156,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .wr-select{display:flex;gap:8px;margin-bottom:12px}.wr-select select{flex:1;min-width:0}.wr-progress{display:flex;gap:5px;margin:14px 0 8px}.wr-progress button{flex:1;border:0;border-radius:4px;height:8px;background:#51443b;cursor:pointer;padding:0}.wr-progress button.on{background:var(--yel)}.wr-story{min-height:330px;border:2px solid var(--paper);border-radius:12px;padding:22px 16px;background:#221b17;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}.wr-story .hero{margin:0 4px 12px 0}.wr-story h2{font:400 32px Anton,Impact,sans-serif;margin:0 0 16px;color:var(--yel);text-transform:uppercase}.wr-story .st b{font-size:clamp(22px,6vw,36px)}.wr-story .blk{margin:0 0 12px}.wr-nav{display:flex;gap:10px;margin-top:14px}.wr-nav button{flex:1;min-height:48px;border:2px solid var(--paper);border-radius:8px;background:var(--yel);color:var(--ink);font:800 15px Archivo,sans-serif;cursor:pointer}.wr-nav button:disabled{opacity:.35}.wr-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wr-memory{border:1px solid #65584d;background:#2a221d;color:var(--paper);border-radius:8px;overflow:hidden;padding:0;text-align:left;cursor:pointer;font:inherit}.wr-memory img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.wr-memory span{display:block;padding:8px;font-size:13px}.wr-memory small{display:block;color:#cbbfb3;margin-top:4px}.wr-kicker{color:#cbbfb3;font-size:13px;margin-bottom:12px}#photoView{z-index:12}
 .history-more{display:block;width:100%;margin-top:12px;min-height:44px;padding:10px 12px;background:var(--yel);color:var(--ink);border:2px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);font:800 15px Archivo,sans-serif;cursor:pointer}.history-more:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .share-box{margin-top:16px}.share-box .h{margin-bottom:6px}.share-box .chips{margin-top:8px;max-height:220px;overflow:auto}.share-box .chip{text-align:left}.share-box .share-info{font-size:13px;color:var(--mut);margin:0 0 8px}.share-note{font-size:12px;color:var(--mut);font-weight:700;display:block;margin-top:4px}.share-choice{margin-top:8px}.share-choice input{margin-bottom:6px}.share-choice .chip.on{background:var(--yel);color:var(--ink)}
+
+/* v28: three distinct tickets on the drink entry screen */
+#v-log>.tk{margin-bottom:20px}
+#v-log .drink-card .section-title,#v-log .context-card .section-title{margin-top:20px;padding-top:16px;border-top:1px dashed var(--mut)}
+#v-log .context-card .when{margin-top:0;padding-top:0;border-top:0}
+#v-log .memory-card .share-box{margin-top:0}
+#v-log .memory-card .photo-box{margin-top:20px;padding-top:16px;border-top:1px dashed var(--mut)}
+#v-log .log-submit{margin:0 0 22px}
 </style>
 </head>
 <body>
@@ -169,36 +177,41 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   <div id="warn"></div>
 
   <section id="v-log">
-    <div class="tk">
+    <div class="tk drink-card">
       <h2 class="h">¿Qué tomaste?</h2>
       <div class="tiles" id="tiles"></div>
       <div id="otroBox" hidden><label class="l" for="otro">Otro trago</label><input id="otro" placeholder="Ej: Aperol spritz" autocomplete="off" maxlength="60"></div>
       <h2 class="h section-title">¿De cuánto?</h2>
       <div class="chips" id="sizes"></div>
       <div id="mlBox" hidden><input id="ml-other" type="number" inputmode="numeric" min="10" max="5000" placeholder="Mililitros, ej: 600" style="margin-top:8px"></div>
-      <h2 class="h section-title">¿Dónde?</h2>
+      <h2 class="h section-title">¿Cuántos vasos?</h2>
+      <div class="qty"><button id="m" aria-label="Menos">−</button><b id="qty">1</b><button id="p" aria-label="Más">+</button></div>
+    </div>
+    <div class="tk context-card">
+      <h2 class="h">¿Dónde?</h2>
       <div class="chips" id="places"></div>
       <div id="placeBox" hidden><input id="place-other" placeholder="Ej: Casa de Juan" autocomplete="off" maxlength="100" style="margin-top:8px"></div>
-      <label class="l">¿Cuántos vasos?</label>
-      <div class="qty"><button id="m" aria-label="Menos">−</button><b id="qty">1</b><button id="p" aria-label="Más">+</button></div>
-      <div class="when"><span>Cuándo: <b id="whenTxt">ahora</b></span><button class="lnk" id="whenBtn">Cambiar</button></div>
+      <h2 class="h section-title">¿Cuándo?</h2>
+      <div class="when"><span> <b id="whenTxt">ahora</b></span><button class="lnk" id="whenBtn">Cambiar</button></div>
       <div class="dt" id="dtBox" hidden><input id="fecha" type="date" aria-label="Fecha"><input id="hora" type="time" aria-label="Hora"></div>
+    </div>
+    <div class="tk memory-card">
       <div class="share-box">
         <h2 class="h">¿Con quién? <small>opcional</small></h2>
-        <p class="share-info">Elegí con quién estabas. No se suma nada a otras cuentas salvo que lo elijas.</p>
+        <p class="share-info">Elegí con quién estabas.</p>
         <button type="button" class="history-more" id="shareOpen" aria-expanded="false">Elegir acompañantes ↓</button>
         <div class="share-choice" id="shareChoice" hidden><input id="shareSearch" placeholder="Buscar amigos…" aria-label="Buscar acompañantes" autocomplete="off"><div id="sharePeople" class="chips"></div><p class="share-info" id="shareHint" role="status"></p><button type="button" class="history-more" id="customPersonOpen">+ Otro</button><div id="customPersonBox" hidden class="row" style="margin-top:8px"><input id="customPersonName" maxlength="60" placeholder="Nombre del acompañante" aria-label="Nombre del acompañante" autocomplete="off"><button type="button" id="customPersonAdd">Agregar</button></div><div id="customPeople" class="chips"></div><div id="creditBox" hidden style="margin-top:12px"><h3 class="h" style="font-size:18px">Sumar a otras cuentas</h3><p class="share-info">Opcional · Elegí quién tomó lo mismo. Se acredita la misma cantidad y lugar, sin compartir la foto.</p><div id="creditPeople" class="chips"></div></div></div>
       </div>
       <div class="photo-box">
-        <label class="l" style="margin-top:0">Foto del trago · opcional</label>
+        <h2 class="h">Foto del trago <small>opcional</small></h2>
         <label class="photo-pick" for="drinkPhoto" id="photoPick">📷 Agregar foto</label>
         <input id="drinkPhoto" type="file" accept="image/*" hidden>
         <img id="photoPreview" class="photo-preview" alt="Vista previa de tu foto" hidden>
         <button type="button" class="lnk" id="removePhoto" hidden>Quitar foto</button>
         <small class="mut" style="display:block;margin-top:6px">Privada · Se sincroniza con tu cuenta.</small>
       </div>
-      <button class="big" id="add">Sumar trago</button>
     </div>
+    <button class="big log-submit" id="add">Sumar trago</button>
     <div class="tk rc" id="list"></div>
   </section>
 
