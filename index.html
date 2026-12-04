@@ -167,6 +167,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .comment-box{margin-top:20px;padding-top:16px;border-top:1px dashed var(--mut)}.comment-box textarea{display:block;width:100%;min-height:88px;resize:vertical;border:2px solid var(--line);border-radius:6px;padding:11px;background:var(--paper2);color:var(--fg);font:16px/1.4 Archivo,system-ui,sans-serif}.entry-comment{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.45 Archivo,system-ui,sans-serif;margin-top:6px}.wr-memory .entry-comment{padding:0;margin-top:6px;color:var(--paper)}.wr-note{border:1px solid #65584d;border-radius:8px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}.wr-note .entry-comment{color:var(--paper)}
 
 .history-tools{display:grid;gap:10px;margin-bottom:12px}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal-grid button{min-height:38px;border:1px solid var(--line);border-radius:5px;background:var(--paper2);color:var(--fg);font:700 13px Archivo,sans-serif}.cal-grid button.mark{border:2px solid var(--line)}.cal-grid button.on{background:var(--yel);color:var(--ink)}.cal-grid small{display:block;font-size:9px}.hist-edit{border:1px solid var(--line);border-radius:5px;background:var(--paper2);color:var(--fg);padding:7px;font-weight:700}.album-item{overflow-wrap:anywhere}.album-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}.dock button{min-width:0;font-size:11px;padding:8px 3px}.edit-form{display:grid;gap:8px}.edit-form label{font-size:13px;font-weight:700}.edit-form textarea{width:100%}
+
+.history-tools{grid-template-columns:minmax(0,1fr)}
+#histMonth{display:block;width:100%;max-width:100%;min-width:0;min-height:48px;appearance:none;-webkit-appearance:none;text-align:center;font-weight:800;color:var(--fg);background:var(--paper2);box-sizing:border-box;margin:0;padding:10px 8px}
+#histMonth::-webkit-date-and-time-value{text-align:center;margin:0;min-width:0}
+#histMonth::-webkit-datetime-edit{padding:0;display:inline-block;max-width:100%}
+#deleteAccountBtn{color:#a52525;border:2px solid currentColor;border-radius:6px;padding:12px;margin-top:8px;background:var(--paper2);text-align:center;font-weight:800}
+@media(prefers-color-scheme:dark){#deleteAccountBtn{color:#ffaaaa}}
 </style>
 </head>
 <body>
@@ -255,6 +262,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
     <button class="mi menu-link" id="exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><div>Descargar backup<span>Guardá una copia de tus recuerdos.</span></div></button>
     <button class="mi menu-link" id="importBackup" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><div>Cargar backup<span>Recuperá tus registros anteriores.</span></div></button>
     <input id="imp" type="file" accept=".json,application/json" hidden>
+    <h3 class="settings-label">Cuenta</h3>
+    <button class="mi" id="deleteAccountBtn" type="button">Eliminar cuenta definitivamente</button>
+    <form id="deleteAccountForm" hidden style="margin-top:12px"><p>Se eliminarán tu cuenta, historial, fotos y comentarios de la nube. Saldrás de tus grupos y amistades. Los registros independientes de otras personas no se eliminan. Esta acción no se puede deshacer.</p><label class="l" for="deletePassword">Confirmá tu contraseña</label><input id="deletePassword" type="password" autocomplete="current-password" required><button class="big" type="submit">Eliminar mi cuenta</button><button class="lnk" id="cancelDelete" type="button">Cancelar</button><p id="deleteError" role="status"></p></form>
   </div>
 </div></div>
 
@@ -824,6 +834,21 @@ $("#logoutBtn").onclick=async()=>{
   // Do not erase local account data, including unsent photos.
   me=null;saveMe();activeState=null;log=[];clearShare();$("#drinkComment").value="";syncMessage="";warn();resetPhoto();G.list=null;G.cur=null;G.data=null;drawTiles();drawList();show("log");aMode="login";gate();
   if(navigator.onLine)api("logout",{},account).catch(()=>{});
+};
+
+$("#deleteAccountBtn").onclick=()=>{ $("#deleteAccountForm").hidden=false;$("#deletePassword").focus() };
+$("#cancelDelete").onclick=()=>{$("#deleteAccountForm").reset();$("#deleteAccountForm").hidden=true;$("#deleteError").textContent=""};
+$("#deleteAccountForm").onsubmit=async e=>{
+  e.preventDefault();if(!me||!navigator.onLine){$("#deleteError").textContent="Necesitás internet para eliminar tu cuenta.";return}
+  if(!confirm("¿Eliminar definitivamente tu cuenta y tus recuerdos? No se puede deshacer."))return;
+  const account={...me},btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;ready=false;clearTimeout(syncT);
+  try{
+    if(syncRun)await syncRun;
+    await api("deleteAccount",{password:$("#deletePassword").value},account);
+  }catch(err){ready=true;queueSync();$("#deleteError").textContent=err.message;btn.disabled=false;return}
+  me=null;saveMe();activeState=null;log=[];clearShare();resetPhoto();$("#drinkComment").value="";syncMessage="";G.list=null;G.cur=null;G.data=null;
+  let localError=false;try{const db=await database();await new Promise((resolve,reject)=>{const tx=db.transaction("accounts","readwrite");tx.objectStore("accounts").delete(account.id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});localStorage.removeItem(K)}catch(err){localError=true}
+  $("#deleteAccountForm").reset();$("#deleteAccountForm").hidden=true;btn.disabled=false;$("#sheet").hidden=true;warn();drawList();show("log");aMode="login";gate();toast(localError?"Cuenta eliminada; no se pudo limpiar la copia local":"Cuenta eliminada");
 };
 
 /* ---------- Arranque ---------- */
