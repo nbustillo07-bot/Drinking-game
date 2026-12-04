@@ -174,6 +174,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 #histMonth::-webkit-datetime-edit{padding:0;display:inline-block;max-width:100%}
 #deleteAccountBtn{color:#a52525;border:2px solid currentColor;border-radius:6px;padding:12px;margin-top:8px;background:var(--paper2);text-align:center;font-weight:800}
 @media(prefers-color-scheme:dark){#deleteAccountBtn{color:#ffaaaa}}
+
+/* v41 — motion only; preserve layout and offline behavior */
+button,.photo-pick{transition:transform 150ms ease,background-color 150ms ease,color 150ms ease,box-shadow 150ms ease,border-color 150ms ease;}
+button:not(:disabled):active,.photo-pick:active{transform:scale(.965)}
+.wr-progress button{transition:background-color 180ms ease}
+@keyframes dwFade{from{opacity:0}to{opacity:1}}
+@keyframes dwSheet{from{transform:translateY(36px);opacity:.5}to{transform:translateY(0);opacity:1}}
+@keyframes dwZoom{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.sheet:not([hidden]){animation:dwFade 180ms ease both}
+.sheet:not([hidden])>div{animation:dwSheet 250ms cubic-bezier(.2,.75,.25,1) both}
+#wrapView:not([hidden]){animation:dwFade 200ms ease both}
+#photoView:not([hidden]) img{animation:dwZoom 240ms ease-out both}
+@media(prefers-reduced-motion:reduce){button,.photo-pick,.wr-progress button{transition:none!important}.sheet:not([hidden]),.sheet:not([hidden])>div,#wrapView:not([hidden]),#photoView:not([hidden]) img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -366,7 +379,7 @@ function drawSharePeople(){
 function clearShare(){creditPeople.clear();chosenPeople.clear();customPeople.clear();$("#customPersonName").value="";$("#customPersonBox").hidden=true;$("#shareSearch").value="";$("#shareChoice").hidden=true;$("#shareOpen").setAttribute("aria-expanded","false");drawSharePeople()}
 function drawSharePref(){const enabled=activeState?.shareEnabled!==false;$("#sharePrefStatus").textContent=enabled?"Recibir automáticamente · Activado":"Recibir automáticamente · Desactivado";$("#sharePrefIcon").textContent=enabled?"✓":"×";$("#sharePref").setAttribute("aria-pressed",String(enabled))}
 async function refreshPeople(account=me){if(!account||!navigator.onLine||!ready)return;try{const r=await api("companions",{},account);if(!Array.isArray(r.people))return;const state=await accountTx(account.id,st=>({...st,people:r.people.filter(validPerson).sort((a,b)=>a.name.localeCompare(b.name)),companionGroups:Array.isArray(r.groups)?r.groups:[]}));if(me?.id===account.id&&me?.token===account.token){for(const id of chosenPeople)if(!state.people.some(p=>p.id===id))chosenPeople.delete(id);setState(state)}}catch(e){}}
-$("#shareOpen").onclick=()=>{const box=$("#shareChoice");box.hidden=!box.hidden;$("#shareOpen").setAttribute("aria-expanded",String(!box.hidden));drawSharePeople();if(!box.hidden)refreshPeople()};
+$("#shareOpen").onclick=()=>{const box=$("#shareChoice");box.hidden=!box.hidden;$("#shareOpen").setAttribute("aria-expanded",String(!box.hidden));drawSharePeople();if(!box.hidden){enterMotion(box);refreshPeople()}};
 $("#shareSearch").oninput=drawSharePeople;
 $("#sharePeople").onclick=e=>{const b=e.target.closest("[data-person]");if(!b)return;const id=b.dataset.person;if(chosenPeople.has(id))chosenPeople.delete(id);else if(chosenPeople.size+customPeople.size<20)chosenPeople.add(id);else return toast("Máximo 20 acompañantes");drawSharePeople()};
 $("#creditPeople").onclick=e=>{const b=e.target.closest("[data-credit]");if(!b)return;const id=b.dataset.credit;if(creditPeople.has(id))creditPeople.delete(id);else if(chosenPeople.has(id))creditPeople.add(id);drawSharePeople()};
@@ -464,7 +477,7 @@ function drawList(){
 $("#tiles").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;size=0;if(b.dataset.d==="__otro"){otro=true;drawTiles();$("#otro").focus()}else{otro=false;sel=b.dataset.d;drawTiles()}});
 $("#sizes").addEventListener("click",e=>{const b=e.target.closest("[data-sz]");if(!b)return;size=b.dataset.sz==="o"?"o":Number(b.dataset.sz);drawSizes();if(size==="o")$("#ml-other").focus()});
 $("#places").addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(!b)return;place=b.dataset.pl;drawPlaces();if(place==="Otro")$("#place-other").focus()});
-$("#list").addEventListener("click",async e=>{if(e.target.closest("[data-edit]")){editEntry(Number(e.target.closest("[data-edit]").dataset.edit));return}if(e.target.closest("[data-history-toggle]")){historyExpanded=!historyExpanded;drawList();if(!historyExpanded)$("#list").scrollIntoView({block:"nearest"});return}const ph=e.target.closest("[data-photo]");if(ph){const l=log.find(l=>String(l.id)===ph.dataset.photo);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-x]");if(!b)return;const id=Number(b.dataset.x);try{await updateLocal(st=>{st.entries=st.entries.filter(l=>Number(l.id)!==id);st.dirty=st.dirty.filter(x=>x!==id);st.deleted=[...new Set([...st.deleted,id])];return st});toast("Trago borrado")}catch(err){toast(err.message)}});
+$("#list").addEventListener("click",async e=>{if(e.target.closest("[data-edit]")){editEntry(Number(e.target.closest("[data-edit]").dataset.edit));return}if(e.target.closest("[data-history-toggle]")){historyExpanded=!historyExpanded;drawList();if(historyExpanded)$("#list").querySelectorAll(".rl").forEach((el,i)=>{if(i>=3&&i<12)enterMotion(el)});if(!historyExpanded)$("#list").scrollIntoView({block:"nearest"});return}const ph=e.target.closest("[data-photo]");if(ph){const l=log.find(l=>String(l.id)===ph.dataset.photo);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-x]");if(!b)return;const id=Number(b.dataset.x);try{await updateLocal(st=>{st.entries=st.entries.filter(l=>Number(l.id)!==id);st.dirty=st.dirty.filter(x=>x!==id);st.deleted=[...new Set([...st.deleted,id])];return st});toast("Trago borrado")}catch(err){toast(err.message)}});
 $("#m").onclick=()=>{qty=Math.max(1,qty-1);$("#qty").textContent=qty};
 $("#p").onclick=()=>{qty=Math.min(50,qty+1);$("#qty").textContent=qty};
 $("#whenBtn").onclick=()=>{customWhen=!customWhen;$("#dtBox").hidden=!customWhen;$("#whenBtn").textContent=customWhen?"Usar ahora":"Cambiar";drawWhen()};
@@ -489,15 +502,27 @@ $("#add").onclick=async()=>{
   if(me?.id!==accountId)return;
   resetPhoto();clearShare();$("#drinkComment").value="";
   sel=drink;otro=false;$("#otro").value="";$("#ml-other").value="";size=0;qty=1;$("#qty").textContent=1;
-  drawTiles();drawList();toast("¡Anotado!");
+  drawTiles();drawList();motion($("#add"),[{transform:"scale(.97)"},{transform:"scale(1.02)"},{transform:"scale(1)"}],260);toast("¡Anotado!");
 };
 setInterval(()=>{if(!customWhen)drawWhen()},30000);
+
+
+const motionReduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function motion(el,frames,duration=220,delay=0){if(!el||motionReduced()||!el.animate)return;try{return el.animate(frames,{duration,delay,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'})}catch{}}
+function enterMotion(el,direction=0){motion(el,[{opacity:.35,transform:`translate(${direction*18}px,${direction?0:8}px)`},{opacity:1,transform:'translate(0,0)'}],230)}
+function animateWrapped(){const root=$('#wr .wr-story');if(!root||motionReduced())return;
+ enterMotion(root,wrMotionDirection);wrMotionDirection=0;
+ root.querySelectorAll('.bar u,.months u').forEach((el,i)=>{const vertical=el.closest('.months');el.style.transformOrigin=vertical?'bottom':'left';motion(el,[{transform:vertical?'scaleY(0)':'scaleX(0)'},{transform:'scale(1)'}],280,Math.min(i*25,150))});
+ root.querySelectorAll('.wr-memory img').forEach((el,i)=>motion(el,[{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'scale(1)'}],240,Math.min(i*25,150)));
+ root.querySelectorAll('.hero .n,.st b').forEach(el=>{const final=el.textContent;const match=final.match(/^(\d+)(,\d+)?(%?)$/);if(!match)return;const value=Number(final.replace(',','.').replace('%','')),dec=match[2]?match[2].length-1:0;const start=performance.now();function tick(now){if(!el.isConnected)return;const t=Math.min(1,(now-start)/280);el.textContent=t===1?final:(value*(1-Math.pow(1-t,3))).toFixed(dec).replace('.',',')+match[3];if(t<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)});
+}
+let wrMotionDirection=0,groupMotionDirection=0;
 
 /* ---------- Menú y Wrapped ---------- */
 function menuPage(settings=false){
   $("#menuMain").hidden=settings;$("#menuSettings").hidden=!settings;
   $("#sheet").firstElementChild.setAttribute("aria-labelledby",settings?"settingsHeading":"menuHeading");
-  $("#sheet").firstElementChild.scrollTop=0;
+  $("#sheet").firstElementChild.scrollTop=0;enterMotion(settings?$("#menuSettings"):$("#menuMain"),settings?1:-1);
 }
 $("#menuBtn").onclick=()=>{menuPage();$("#sheet").hidden=false};
 $("#openSettings").onclick=()=>{menuPage(true);$("#settingsHeading").focus()};
@@ -556,12 +581,12 @@ function drawWrapped(){invalidateStory();
   if(notes.length)wrSlides.push({title:"Recuerdos escritos",html:notes.map(l=>`<div class="wr-note"><b>${esc(l.drink)}</b><div class="wr-kicker">${dmy(l.date)} · ${esc(l.place||"Sin lugar")}</div>${commentHtml(l)}</div>`).join("")});
   renderWrStory();
 }
-function renderWrStory(){invalidateStory();const slide=wrSlides[wrIndex];if(!slide)return;$("#wr").innerHTML=`<div class="wr-progress" aria-label="Historias">${wrSlides.map((_,i)=>`<button type="button" data-wr-step="${i}" class="${i<=wrIndex?"on":""}" aria-label="Historia ${i+1}" ${i===wrIndex?'aria-current="step"':''}></button>`).join("")}</div><div class="wr-kicker">${wrIndex+1} de ${wrSlides.length}</div><section class="wr-story" aria-live="polite"><h2>${slide.title}</h2>${slide.html}</section><div class="wr-nav"><button type="button" data-wr-step="${wrIndex-1}" ${wrIndex===0?"disabled":""}>← Anterior</button><button type="button" data-wr-step="${wrIndex===wrSlides.length-1?0:wrIndex+1}">${wrIndex===wrSlides.length-1?"Volver al inicio":"Siguiente →"}</button></div>`;$("#wrapView").scrollTop=0;preloadStory();}
-$("#wr").onclick=e=>{const ph=e.target.closest("[data-wr-photo]");if(ph){const l=wrPhotos[+ph.dataset.wrPhoto];if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-wr-step]");if(b&&!b.disabled){const i=+b.dataset.wrStep;if(i>=0&&i<wrSlides.length){wrIndex=i;renderWrStory()}}};
-let wrTouch=null;$("#wr").addEventListener("touchstart",e=>{if(e.target.closest("button")){wrTouch=null;return}const t=e.changedTouches[0];wrTouch=[t.clientX,t.clientY]},{passive:true});$("#wr").addEventListener("touchend",e=>{if(!wrTouch)return;const t=e.changedTouches[0],dx=t.clientX-wrTouch[0],dy=t.clientY-wrTouch[1];wrTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5){const i=wrIndex+(dx<0?1:-1);if(i>=0&&i<wrSlides.length){wrIndex=i;renderWrStory()}}},{passive:true});
+function renderWrStory(){invalidateStory();const slide=wrSlides[wrIndex];if(!slide)return;$("#wr").innerHTML=`<div class="wr-progress" aria-label="Historias">${wrSlides.map((_,i)=>`<button type="button" data-wr-step="${i}" class="${i<=wrIndex?"on":""}" aria-label="Historia ${i+1}" ${i===wrIndex?'aria-current="step"':''}></button>`).join("")}</div><div class="wr-kicker">${wrIndex+1} de ${wrSlides.length}</div><section class="wr-story" aria-live="polite"><h2>${slide.title}</h2>${slide.html}</section><div class="wr-nav"><button type="button" data-wr-step="${wrIndex-1}" ${wrIndex===0?"disabled":""}>← Anterior</button><button type="button" data-wr-step="${wrIndex===wrSlides.length-1?0:wrIndex+1}">${wrIndex===wrSlides.length-1?"Volver al inicio":"Siguiente →"}</button></div>`;$("#wrapView").scrollTop=0;preloadStory();animateWrapped();}
+$("#wr").onclick=e=>{const ph=e.target.closest("[data-wr-photo]");if(ph){const l=wrPhotos[+ph.dataset.wrPhoto];if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-wr-step]");if(b&&!b.disabled){const i=+b.dataset.wrStep;if(i>=0&&i<wrSlides.length){wrMotionDirection=i>wrIndex?1:-1;wrIndex=i;renderWrStory()}}};
+let wrTouch=null;$("#wr").addEventListener("touchstart",e=>{if(e.target.closest("button")){wrTouch=null;return}const t=e.changedTouches[0];wrTouch=[t.clientX,t.clientY]},{passive:true});$("#wr").addEventListener("touchend",e=>{if(!wrTouch)return;const t=e.changedTouches[0],dx=t.clientX-wrTouch[0],dy=t.clientY-wrTouch[1];wrTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5){const i=wrIndex+(dx<0?1:-1);if(i>=0&&i<wrSlides.length){wrMotionDirection=i>wrIndex?1:-1;wrIndex=i;renderWrStory()}}},{passive:true});
 
 /* ---------- Vistas ---------- */
-function show(v){["log","gr","hist"].forEach(k=>{$("#v-"+k).hidden=k!==v;$("#t-"+k).classList.toggle("on",k===v)});window.scrollTo(0,0);if(v==="gr")openGroups();if(v==="hist")drawHistory()}
+function show(v){const changed=$("#v-"+v).hidden;["log","gr","hist"].forEach(k=>{$("#v-"+k).hidden=k!==v;$("#t-"+k).classList.toggle("on",k===v)});window.scrollTo(0,0);if(v==="gr")openGroups();if(v==="hist")drawHistory();if(changed)enterMotion($("#v-"+v))}
 $("#t-hist").onclick=()=>show("hist");$("#t-wr").onclick=()=>$("#openWr").click();$("#t-log").onclick=()=>show("log");$("#t-gr").onclick=()=>show("gr");
 
 
@@ -577,7 +602,7 @@ function drawHistory(){
  $("#histResults").innerHTML=`<h2 class="h">${histMode==='album'?'Álbum':histDay?dmy(histDay):'Registros del mes'}</h2>`+(filtered.length?filtered.map(l=>`<article class="rl album-item"><div class="d"><b>${esc(l.drink)} · ${l.qty}×</b><small>${dmy(l.date)} · ${esc(l.time||'')} · ${esc(l.place||'')}</small>${shareCaption(l)}${commentHtml(l)}${validPhoto(l.photo)?`<button class="photo-open" data-hphoto="${Number(l.id)}"><img ${histMode==='album'?'':'class="photo-thumb"'} src="${l.photo}" alt="Recuerdo" loading="lazy"></button>`:''}<button class="hist-edit" data-edit="${Number(l.id)}">Editar</button></div></article>`).join(''):'<p class="mut">No hay recuerdos para esta selección.</p>');
 }
 $("#histMode").onclick=e=>{const b=e.target.closest('[data-hmode]');if(!b)return;histMode=b.dataset.hmode;histDay='';document.querySelectorAll('#histMode button').forEach(x=>x.classList.toggle('on',x===b));drawHistory()};
-$("#histMonth").onchange=()=>{histDay='';drawHistory()};$("#histSearch").oninput=drawHistory;$("#histCal").onclick=e=>{const b=e.target.closest('[data-day]');if(b){histDay=histDay===b.dataset.day?"":b.dataset.day;drawHistory()}};
+$("#histMonth").onchange=()=>{histDay='';drawHistory();enterMotion($("#histCal"),1);enterMotion($("#histResults"))};$("#histSearch").oninput=drawHistory;$("#histCal").onclick=e=>{const b=e.target.closest('[data-day]');if(b){histDay=histDay===b.dataset.day?"":b.dataset.day;drawHistory()}};
 $("#histResults").onclick=e=>{const b=e.target.closest('[data-edit]'),ph=e.target.closest('[data-hphoto]');if(b)editEntry(+b.dataset.edit);if(ph){const l=log.find(l=>Number(l.id)===+ph.dataset.hphoto);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}}};
 function editEntry(id){const l=log.find(x=>Number(x.id)===id);if(!l)return;if(l.sharedBy)return toast('Este registro fue acreditado por otra cuenta. Podés eliminarlo desde La cuenta.');
  const d=document.createElement('dialog');d.className='tk';d.style.cssText='width:min(92vw,440px);max-height:85vh;overflow:auto';d.innerHTML=`<form class="edit-form"><h2 class="h">Editar registro</h2><label>Trago<input name="drink" required maxlength="60" value="${esc(l.drink)}"></label><label>Cantidad<input name="qty" type="number" min="1" max="100" required value="${Number(l.qty)}"></label><label>Mililitros<input name="ml" type="number" min="10" max="5000" required value="${Number(l.ml||defMl(l.drink))}"></label><label>Lugar<input name="place" maxlength="100" required value="${esc(l.place||'')}"></label><label>Fecha<input name="date" type="date" required value="${esc(l.date)}"></label><label>Hora<input name="time" type="time" required value="${esc(l.time||'12:00')}"></label><label>Comentario<textarea name="comment" maxlength="500" rows="3">${esc(l.comment||'')}</textarea></label><p class="mut">No modifica acreditaciones en otras cuentas. Para conservar los datos sincronizados, la foto y los acompañantes no se editan aquí.</p><button class="big" type="submit">Guardar cambios</button><button class="history-more" type="button" data-cancel>Cancelar</button></form>`;document.body.append(d);d.addEventListener('close',()=>d.remove());d.querySelector('[data-cancel]').onclick=()=>d.close();d.querySelector('form').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await updateLocal(st=>{const current=st.entries.find(x=>Number(x.id)===id);if(!current)throw Error('El registro ya no existe');const entry={...current,drink:String(f.get('drink')).trim(),qty:+f.get('qty'),ml:+f.get('ml'),place:String(f.get('place')).trim(),date:f.get('date'),time:f.get('time'),comment:cleanComment(f.get('comment'))};if(!entry.drink||!entry.place)throw Error('Completá los campos');if(!entry.comment&&current.comment)throw Error('Por ahora no se puede borrar un comentario sincronizado; podés reemplazarlo.');return putEntry(st,entry)});d.close();refreshHistory();toast('Cambios guardados')}catch(err){toast(err.message)}};d.showModal();}
@@ -703,7 +728,7 @@ async function openGroups(){
   if(!me){gate();return}
   if(G.pendingJoin){const code=G.pendingJoin;G.pendingJoin=null;try{await doSync();const r=await api("joinGroup",{code});toast("Entraste a "+r.name);G.list=null;loadGroup(code);return}catch(e){setErr(e.message)}}
   if(G.cur){loadGroup(G.cur);return}
-  drawGroupList();
+  drawGroupList();if(groupMotionDirection){enterMotion($("#gr"),groupMotionDirection);groupMotionDirection=0;}
   try{G.list=(await api("myGroups")).groups;drawGroupList()}catch(e){setErr(e.message)}
 }
 function drawGroupList(){
@@ -718,7 +743,7 @@ function drawGroupList(){
 async function loadGroup(code){
   $("#friendsPanel").hidden=true;$("#gr").hidden=false;G.cur=code;setErr("");
   if(!G.data||G.data.code!==code)$("#gr").innerHTML='<div class="tk mut">Cargando grupo…</div>';
-  try{await doSync();G.data=await api("group",{code});if(!G.who||(G.who!=="*"&&!G.data.members.some(m=>m.id===G.who)))G.who=me.id;drawGroup()}
+  try{await doSync();G.data=await api("group",{code});if(!G.who||(G.who!=="*"&&!G.data.members.some(m=>m.id===G.who)))G.who=me.id;drawGroup();if(groupMotionDirection){enterMotion($("#gr"),groupMotionDirection);groupMotionDirection=0;}}
   catch(e){setErr(e.message);G.cur=null;G.data=null;if(me){G.list=null;drawGroupList();api("myGroups").then(r=>{G.list=r.groups;drawGroupList()}).catch(()=>{})}}
 }
 async function openFriends(){
@@ -779,8 +804,8 @@ $("#gr").addEventListener("click",async e=>{
     if(act==="friends"){await openFriends()}
     else if(act==="create"){const name=$("#gname").value.trim();if(!name){$("#gname").focus();return}bt.disabled=true;const r=await api("createGroup",{name});G.list=null;G.fresh=true;G.per="w";G.off=0;loadGroup(r.code)}
     else if(act==="join"){const code=$("#gcode").value.trim().toUpperCase();if(!code){$("#gcode").focus();return}bt.disabled=true;const r=await api("joinGroup",{code});G.list=null;toast("Entraste a "+r.name);loadGroup(r.code)}
-    else if(act==="open"){G.per="w";G.off=0;loadGroup(bt.dataset.g)}
-    else if(act==="back"){G.cur=null;G.data=null;G.list=null;openGroups()}
+    else if(act==="open"){groupMotionDirection=1;G.per="w";G.off=0;loadGroup(bt.dataset.g)}
+    else if(act==="back"){groupMotionDirection=-1;G.cur=null;G.data=null;G.list=null;openGroups()}
     else if(act==="per"){G.per=bt.dataset.p;G.off=0;drawGroup()}
     else if(act==="prev"){G.off--;drawGroup()}
     else if(act==="next"){if(G.off<0)G.off++;drawGroup()}
