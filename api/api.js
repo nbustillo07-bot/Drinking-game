@@ -206,6 +206,42 @@ const actions = {
     return { id: b.id, token: await newSession(b.id,u.ph), name: u.name, email };
   },
 
+  async deleteAccount(b) {
+    const u=await auth(b);
+    if(!u.email || !checkPw(b.password,u)) fail(403,"Contraseña incorrecta");
+    const result=await r("EVAL", `
+      local id=ARGV[1]; local raw=redis.call('GET','user:'..id)
+      if not raw then return 0 end
+      local u=cjson.decode(raw); if u.ph~=ARGV[2] then return 0 end
+      for _,code in ipairs(redis.call('SMEMBERS','ug:'..id)) do
+        local graw=redis.call('GET','group:'..code)
+        redis.call('SREM','gm:'..code,id)
+        if graw then
+          local g=cjson.decode(graw); local members=redis.call('SMEMBERS','gm:'..code)
+          if #members==0 then redis.call('DEL','group:'..code,'gm:'..code,'gb:'..code)
+          else
+            if g.owner==id then
+              local best,rank=nil,nil
+              for _,m in ipairs(members) do local n=tonumber((g.joinOrder or {})[m]) or 0; if not best or n<rank or (n==rank and m<best) then best,rank=m,n end end
+              g.owner=best; if g.admins then g.admins[best]=nil end
+            end
+            if g.admins then g.admins[id]=nil end
+            if g.joinOrder then g.joinOrder[id]=nil end
+            redis.call('SET','group:'..code,cjson.encode(g))
+          end
+        end
+      end
+      for _,f in ipairs(redis.call('SMEMBERS','friends:'..id)) do redis.call('SREM','friends:'..f,id) end
+      local fc=redis.call('GET','friendCode:'..id); if fc then redis.call('DEL','friendLookup:'..fc) end
+      if redis.call('GET','email:'..u.email)==id then redis.call('DEL','email:'..u.email) end
+      redis.call('DEL','tries:'..u.email,KEYS[1],KEYS[2],KEYS[3])
+      for _,prefix in ipairs({'user:','ug:','friends:','friendCode:','mine:','entries:','photos:','deleted:','sharedSent:','shareOpt:','resetDone:'}) do redis.call('DEL',prefix..id) end
+      return 1
+    `,3,'reset:'+hash(u.email),'resetRate:'+hash(u.email),'session:'+hash(b.token||''),b.id,u.ph);
+    if(result!==1) fail(409,"No se pudo eliminar la cuenta");
+    return {ok:true};
+  },
+
   async logout(b) {
     if (/^[a-f0-9]{48}$/.test(String(b.token || ""))) await r("DEL", "session:" + hash(b.token));
     return { ok: true };
