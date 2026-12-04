@@ -165,6 +165,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 #v-log .memory-card .photo-box{margin-top:20px;padding-top:16px;border-top:1px dashed var(--mut)}
 #v-log .log-submit{margin:0 0 22px}
 .comment-box{margin-top:20px;padding-top:16px;border-top:1px dashed var(--mut)}.comment-box textarea{display:block;width:100%;min-height:88px;resize:vertical;border:2px solid var(--line);border-radius:6px;padding:11px;background:var(--paper2);color:var(--fg);font:16px/1.4 Archivo,system-ui,sans-serif}.entry-comment{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.45 Archivo,system-ui,sans-serif;margin-top:6px}.wr-memory .entry-comment{padding:0;margin-top:6px;color:var(--paper)}.wr-note{border:1px solid #65584d;border-radius:8px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}.wr-note .entry-comment{color:var(--paper)}
+
+.history-tools{display:grid;gap:10px;margin-bottom:12px}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal-grid button{min-height:38px;border:1px solid var(--line);border-radius:5px;background:var(--paper2);color:var(--fg);font:700 13px Archivo,sans-serif}.cal-grid button.mark{border:2px solid var(--line)}.cal-grid button.on{background:var(--yel);color:var(--ink)}.cal-grid small{display:block;font-size:9px}.hist-edit{border:1px solid var(--line);border-radius:5px;background:var(--paper2);color:var(--fg);padding:7px;font-weight:700}.album-item{overflow-wrap:anywhere}.album-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}.dock button{min-width:0;font-size:11px;padding:8px 3px}.edit-form{display:grid;gap:8px}.edit-form label{font-size:13px;font-weight:700}.edit-form textarea{width:100%}
 </style>
 </head>
 <body>
@@ -217,22 +219,27 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
     <div class="tk rc" id="list"></div>
   </section>
 
+  <section id="v-hist" hidden>
+    <div class="tk"><h2 class="h">Historial y recuerdos</h2><div class="seg" id="histMode"><button data-hmode="calendar" class="on">Calendario</button><button data-hmode="album">Álbum</button></div><div class="history-tools"><input type="month" id="histMonth" aria-label="Mes"><input id="histSearch" placeholder="Buscar lugar, trago o acompañante" aria-label="Buscar recuerdos"><button class="history-more" id="histAll">Ver todo el mes</button></div><div id="histCal"></div></div><div class="tk" id="histResults"></div>
+  </section>
   <section id="v-gr" hidden>
     <div id="gerr"></div>
-    <div id="gr"></div>
+    <div id="gr"></div><div id="friendsPanel" hidden></div>
   </section>
 </div>
 
 <div class="over" id="photoView" hidden role="dialog" aria-label="Foto del trago"><div class="in"><button class="lnk" id="closePhoto">← Cerrar foto</button><img id="fullPhoto" alt="Foto del trago"></div></div>
 <nav class="dock"><div>
   <button id="t-log" class="on" data-v="log"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12l-1.5 17a1 1 0 0 1-1 .9h-7a1 1 0 0 1-1-.9z"/><path d="M6.6 9h10.8"/></svg>Cargar</button>
+  <button id="t-hist" data-v="hist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>Historial</button>
   <button id="t-gr" data-v="gr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.3c2.3.2 4 1.7 4.5 4.7"/></svg>Grupos</button>
+  <button id="t-wr" data-v="wr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16V9M12 16V4M18 16v-5"/></svg>Wrapped</button>
 </div></nav>
 
 <div class="sheet" id="sheet" hidden><div role="dialog" aria-modal="true" aria-labelledby="menuHeading">
   <div id="menuMain">
     <h2 class="h" id="menuHeading">Menú principal</h2>
-    <button class="mi menu-link" id="openWr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9M12 16V4M18 16v-5"/></svg><div>Mi Wrapped<span>Tus recuerdos del mes y del año</span></div><b aria-hidden="true">›</b></button>
+    <button class="mi menu-link" id="openWr" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9M12 16V4M18 16v-5"/></svg><div>Mi Wrapped<span>Tus recuerdos del mes y del año</span></div><b aria-hidden="true">›</b></button>
     <button class="mi menu-link" id="openSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="8"/></svg><div>Configuración<span>Tu perfil y tus datos</span></div><b aria-hidden="true">›</b></button>
     <button class="mi menu-link" id="logoutBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M10 12h10m-4-4 4 4-4 4"/></svg><div>Cerrar sesión<span id="logoutSub"></span></div></button>
     <button class="mi close-action" id="closeSheet">Cerrar</button>
@@ -255,11 +262,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   <div class="top"><div class="brand" style="color:var(--yel)">Mi Wrapped</div><button class="icon" id="closeWr" aria-label="Cerrar">✕</button></div>
   <div class="seg" id="wrMode"><button type="button" class="on" data-mode="month" aria-pressed="true">Mensual</button><button type="button" data-mode="year" aria-pressed="false">Anual</button></div>
   <div class="wr-select"><select id="year" aria-label="Año"></select><select id="wrMonth" aria-label="Mes"></select></div>
-  <div id="wr"></div>
+  <div id="wr"></div><button class="history-more" id="exportStory">Compartir resumen del período</button>
 </div></div>
 
 <div class="auth" id="auth" hidden><div class="in">
-  <div class="brand" style="font-size:52px;margin:6px 0 18px">Drinking<br>Wrapped<small style="font-size:14px">Anotá lo que tomás. Competí con tus amigos.</small></div>
+  <div class="brand" style="font-size:52px;margin:6px 0 18px">Drinking<br>Wrapped<small style="font-size:14px">Anotá lo que tomás. Guardá tus recuerdos.</small></div>
   <div class="tk" id="authCard"></div>
 </div></div>
 
@@ -359,7 +366,7 @@ $("#customPersonAdd").onclick=addCustomPerson;
 $("#customPersonName").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addCustomPerson()}};
 $("#customPeople").onclick=e=>{const b=e.target.closest("[data-custom-index]");if(b){customPeople.delete([...customPeople.keys()][Number(b.dataset.customIndex)]);drawSharePeople()}};
 $("#sharePref").onclick=async()=>{if(shareBusy||!me||!ready)return;if(!navigator.onLine)return toast("Necesitás conexión para cambiar esta preferencia");const account={...me},enabled=activeState?.shareEnabled===false;shareBusy=true;try{await api("sharePreference",{enabled},account);const st=await accountTx(account.id,x=>({...x,shareEnabled:enabled}));if(me?.id===account.id&&me?.token===account.token){setState(st);toast(enabled?"Tragos compartidos activados":"Tragos compartidos desactivados")}}catch(e){toast(e.message)}finally{shareBusy=false}};
-function refreshHistory(){drawTiles();drawList();if(!$("#wrapView").hidden){drawYears();drawWrapMonths();drawWrapped()}}
+function refreshHistory(){drawTiles();drawList();if(!$("#v-hist").hidden)drawHistory();if(!$("#wrapView").hidden){drawYears();drawWrapMonths();drawWrapped()}}
 async function openAccount(id,legacy=[]){
   const state=await accountTx(id,old=>{if(old)return old;return {entries:legacy,dirty:legacy.map(e=>Number(e.id)),deleted:[]}});
   if(me?.id!==id)return;
@@ -442,12 +449,12 @@ let historyExpanded=false;
 function drawList(){
   const L=[...log].sort((a,b)=>b.date.localeCompare(a.date)||String(b.time||"").localeCompare(String(a.time||""))||b.id-a.id);
   const visible=historyExpanded?L:L.slice(0,3);
-  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?visible.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small>${shareCaption(l)}${commentHtml(l)}</div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="x" data-x="${esc(l.id)}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>')+(L.length>3?`<button type="button" class="history-more" data-history-toggle aria-expanded="${historyExpanded}">${historyExpanded?"Ver menos ↑":"Ver más ↓ ("+(L.length-3)+")"}</button>`:"");
+  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?visible.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small>${shareCaption(l)}${commentHtml(l)}</div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="hist-edit" data-edit="${Number(l.id)}" aria-label="Editar">Editar</button><button class="x" data-x="${esc(l.id)}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>')+(L.length>3?`<button type="button" class="history-more" data-history-toggle aria-expanded="${historyExpanded}">${historyExpanded?"Ver menos ↑":"Ver más ↓ ("+(L.length-3)+")"}</button>`:"");
 }
 $("#tiles").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;size=0;if(b.dataset.d==="__otro"){otro=true;drawTiles();$("#otro").focus()}else{otro=false;sel=b.dataset.d;drawTiles()}});
 $("#sizes").addEventListener("click",e=>{const b=e.target.closest("[data-sz]");if(!b)return;size=b.dataset.sz==="o"?"o":Number(b.dataset.sz);drawSizes();if(size==="o")$("#ml-other").focus()});
 $("#places").addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(!b)return;place=b.dataset.pl;drawPlaces();if(place==="Otro")$("#place-other").focus()});
-$("#list").addEventListener("click",async e=>{if(e.target.closest("[data-history-toggle]")){historyExpanded=!historyExpanded;drawList();if(!historyExpanded)$("#list").scrollIntoView({block:"nearest"});return}const ph=e.target.closest("[data-photo]");if(ph){const l=log.find(l=>String(l.id)===ph.dataset.photo);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-x]");if(!b)return;const id=Number(b.dataset.x);try{await updateLocal(st=>{st.entries=st.entries.filter(l=>Number(l.id)!==id);st.dirty=st.dirty.filter(x=>x!==id);st.deleted=[...new Set([...st.deleted,id])];return st});toast("Trago borrado")}catch(err){toast(err.message)}});
+$("#list").addEventListener("click",async e=>{if(e.target.closest("[data-edit]")){editEntry(Number(e.target.closest("[data-edit]").dataset.edit));return}if(e.target.closest("[data-history-toggle]")){historyExpanded=!historyExpanded;drawList();if(!historyExpanded)$("#list").scrollIntoView({block:"nearest"});return}const ph=e.target.closest("[data-photo]");if(ph){const l=log.find(l=>String(l.id)===ph.dataset.photo);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-x]");if(!b)return;const id=Number(b.dataset.x);try{await updateLocal(st=>{st.entries=st.entries.filter(l=>Number(l.id)!==id);st.dirty=st.dirty.filter(x=>x!==id);st.deleted=[...new Set([...st.deleted,id])];return st});toast("Trago borrado")}catch(err){toast(err.message)}});
 $("#m").onclick=()=>{qty=Math.max(1,qty-1);$("#qty").textContent=qty};
 $("#p").onclick=()=>{qty=Math.min(50,qty+1);$("#qty").textContent=qty};
 $("#whenBtn").onclick=()=>{customWhen=!customWhen;$("#dtBox").hidden=!customWhen;$("#whenBtn").textContent=customWhen?"Usar ahora":"Cambiar";drawWhen()};
@@ -532,6 +539,7 @@ function drawWrapped(){
   for(const l of L){const people=companionsOf(l);if(!people.length)continue;sharedTotal+=Number(l.qty);for(const p of people){const old=byPerson.get(p.id)||[p.name,0];byPerson.set(p.id,[p.name,old[1]+Number(l.qty)])}}
   const companionsRank=[...byPerson.values()].sort((a,b)=>b[1]-a[1]);
   if(companionsRank.length){wrSlides.push({title:"Con quién más tomaste",html:`<div class="st"><b>${esc(companionsRank[0][0])}</b><span>${companionsRank[0][1]} vasos en su compañía</span></div><div class="blk" style="margin-top:14px"><b>Tus acompañantes</b>${bars(companionsRank)}</div>`},{title:"Solo o acompañado",html:`<div class="hero"><div class="n">${pct(sharedTotal,tot)}</div><p>de tus vasos registrados fueron en compañía</p></div><div class="grid"><div class="st"><b>${sharedTotal}</b><span>Con acompañantes</span></div><div class="st"><b>${tot-sharedTotal}</b><span>Sin acompañantes registrados</span></div></div>`});}
+  wrSlides.push({title:"Tu período en lugares",html:`<div class="hero"><div class="n">${new Set(L.map(l=>l.place).filter(Boolean)).size}</div><p>lugares diferentes registrados</p></div>`},{title:"En compañía",html:`<div class="hero"><div class="n">${byPerson.size}</div><p>personas diferentes en tus recuerdos</p></div>`},{title:"Recuerdos guardados",html:`<div class="hero"><div class="n">${L.filter(l=>validPhoto(l.photo)||cleanComment(l.comment)).length}</div><p>momentos con foto o comentario</p></div>`});
   wrPhotos=L.filter(l=>validPhoto(l.photo)).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
   if(wrPhotos.length)wrSlides.push({title:monthly?"Momentos del mes":"Momentos del año",html:`<p class="wr-kicker">${wrPhotos.length} recuerdos especiales · Tocá una foto para ampliarla.</p><div class="wr-gallery">${wrPhotos.map((l,i)=>`<button type="button" class="wr-memory" data-wr-photo="${i}"><img src="${l.photo}" alt="${esc(l.drink)}" loading="lazy"><span>${esc(l.drink)}<small>${dmy(l.date)} · ${esc(l.place||"Sin lugar")}${shareNames(l)?" · Con "+esc(shareNames(l)):""}</small>${commentHtml(l)}</span></button>`).join("")}</div>`});
   const notes=L.filter(l=>cleanComment(l.comment)&&!validPhoto(l.photo)).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
@@ -543,8 +551,27 @@ $("#wr").onclick=e=>{const ph=e.target.closest("[data-wr-photo]");if(ph){const l
 let wrTouch=null;$("#wr").addEventListener("touchstart",e=>{if(e.target.closest("button")){wrTouch=null;return}const t=e.changedTouches[0];wrTouch=[t.clientX,t.clientY]},{passive:true});$("#wr").addEventListener("touchend",e=>{if(!wrTouch)return;const t=e.changedTouches[0],dx=t.clientX-wrTouch[0],dy=t.clientY-wrTouch[1];wrTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5){const i=wrIndex+(dx<0?1:-1);if(i>=0&&i<wrSlides.length){wrIndex=i;renderWrStory()}}},{passive:true});
 
 /* ---------- Vistas ---------- */
-function show(v){["log","gr"].forEach(k=>{$("#v-"+k).hidden=k!==v;$("#t-"+k).classList.toggle("on",k===v)});window.scrollTo(0,0);if(v==="gr")openGroups()}
-$("#t-log").onclick=()=>show("log");$("#t-gr").onclick=()=>show("gr");
+function show(v){["log","gr","hist"].forEach(k=>{$("#v-"+k).hidden=k!==v;$("#t-"+k).classList.toggle("on",k===v)});window.scrollTo(0,0);if(v==="gr")openGroups();if(v==="hist")drawHistory()}
+$("#t-hist").onclick=()=>show("hist");$("#t-wr").onclick=()=>$("#openWr").click();$("#t-log").onclick=()=>show("log");$("#t-gr").onclick=()=>show("gr");
+
+
+let histMode="calendar",histDay="";
+$("#histMonth").value=ds(new Date()).slice(0,7);
+function drawHistory(){
+ const month=$("#histMonth").value||ds(new Date()).slice(0,7),q=$("#histSearch").value.toLowerCase().trim();
+ const rows=log.filter(l=>l.date.startsWith(month)).sort((a,b)=>(b.date+(b.time||"")).localeCompare(a.date+(a.time||"")));
+ const [y,m]=month.split("-").map(Number),start=(new Date(y,m-1,1).getDay()+6)%7,days=new Date(y,m,0).getDate();
+ $("#histCal").hidden=histMode!=="calendar";
+ $("#histCal").innerHTML='<div class="cal-grid">'+["L","M","X","J","V","S","D"].map(x=>`<b>${x}</b>`).join("")+Array(start).fill("<span></span>").join("")+Array.from({length:days},(_,i)=>{const d=month+"-"+String(i+1).padStart(2,"0"),n=rows.filter(l=>l.date===d).length;return `<button data-day="${d}" class="${n?'mark':''} ${d===histDay?'on':''}">${i+1}${n?`<small>${n} reg.</small>`:''}</button>`}).join("")+'</div>';
+ const filtered=rows.filter(l=>(histMode!=="calendar"||!histDay||l.date===histDay)&&(!q||[l.drink,l.place,shareNames(l),l.comment].join(" ").toLowerCase().includes(q))&&(histMode!=="album"||validPhoto(l.photo)||cleanComment(l.comment)));
+ $("#histResults").innerHTML=`<h2 class="h">${histMode==='album'?'Álbum':histDay?dmy(histDay):'Registros del mes'}</h2>`+(filtered.length?filtered.map(l=>`<article class="rl album-item"><div class="d"><b>${esc(l.drink)} · ${l.qty}×</b><small>${dmy(l.date)} · ${esc(l.time||'')} · ${esc(l.place||'')}</small>${shareCaption(l)}${commentHtml(l)}${validPhoto(l.photo)?`<button class="photo-open" data-hphoto="${Number(l.id)}"><img ${histMode==='album'?'':'class="photo-thumb"'} src="${l.photo}" alt="Recuerdo" loading="lazy"></button>`:''}<button class="hist-edit" data-edit="${Number(l.id)}">Editar</button></div></article>`).join(''):'<p class="mut">No hay recuerdos para esta selección.</p>');
+}
+$("#histMode").onclick=e=>{const b=e.target.closest('[data-hmode]');if(!b)return;histMode=b.dataset.hmode;histDay='';document.querySelectorAll('#histMode button').forEach(x=>x.classList.toggle('on',x===b));drawHistory()};
+$("#histMonth").onchange=()=>{histDay='';drawHistory()};$("#histSearch").oninput=drawHistory;$("#histAll").onclick=()=>{histDay='';drawHistory()};$("#histCal").onclick=e=>{const b=e.target.closest('[data-day]');if(b){histDay=b.dataset.day;drawHistory()}};
+$("#histResults").onclick=e=>{const b=e.target.closest('[data-edit]'),ph=e.target.closest('[data-hphoto]');if(b)editEntry(+b.dataset.edit);if(ph){const l=log.find(l=>Number(l.id)===+ph.dataset.hphoto);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}}};
+function editEntry(id){const l=log.find(x=>Number(x.id)===id);if(!l)return;if(l.sharedBy)return toast('Este registro fue acreditado por otra cuenta. Podés eliminarlo desde La cuenta.');
+ const d=document.createElement('dialog');d.className='tk';d.style.cssText='width:min(92vw,440px);max-height:85vh;overflow:auto';d.innerHTML=`<form class="edit-form"><h2 class="h">Editar registro</h2><label>Trago<input name="drink" required maxlength="60" value="${esc(l.drink)}"></label><label>Cantidad<input name="qty" type="number" min="1" max="100" required value="${Number(l.qty)}"></label><label>Mililitros<input name="ml" type="number" min="10" max="5000" required value="${Number(l.ml||defMl(l.drink))}"></label><label>Lugar<input name="place" maxlength="100" required value="${esc(l.place||'')}"></label><label>Fecha<input name="date" type="date" required value="${esc(l.date)}"></label><label>Hora<input name="time" type="time" required value="${esc(l.time||'12:00')}"></label><label>Comentario<textarea name="comment" maxlength="500" rows="3">${esc(l.comment||'')}</textarea></label><p class="mut">No modifica acreditaciones en otras cuentas. Para conservar los datos sincronizados, la foto y los acompañantes no se editan aquí.</p><button class="big" type="submit">Guardar cambios</button><button class="history-more" type="button" data-cancel>Cancelar</button></form>`;document.body.append(d);d.addEventListener('close',()=>d.remove());d.querySelector('[data-cancel]').onclick=()=>d.close();d.querySelector('form').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await updateLocal(st=>{const current=st.entries.find(x=>Number(x.id)===id);if(!current)throw Error('El registro ya no existe');const entry={...current,drink:String(f.get('drink')).trim(),qty:+f.get('qty'),ml:+f.get('ml'),place:String(f.get('place')).trim(),date:f.get('date'),time:f.get('time'),comment:cleanComment(f.get('comment'))};if(!entry.drink||!entry.place)throw Error('Completá los campos');if(!entry.comment&&current.comment)throw Error('Por ahora no se puede borrar un comentario sincronizado; podés reemplazarlo.');return putEntry(st,entry)});d.close();refreshHistory();toast('Cambios guardados')}catch(err){toast(err.message)}};d.showModal();}
+$("#exportStory").onclick=async()=>{const y=$("#year").value,m=+$("#wrMonth").value,period=wrMode==='month'?y+'-'+String(m).padStart(2,'0'):y;const L=log.filter(l=>l.date.startsWith(period));if(!L.length)return toast('No hay registros');const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');x.fillStyle='#e4382a';x.fillRect(0,0,1080,1920);x.fillStyle='#16110e';x.fillRect(84,320,940,1330);x.fillStyle='#fffaf0';x.fillRect(60,296,940,1330);x.textAlign='center';x.fillStyle='#fffaf0';x.font='900 76px sans-serif';x.fillText('DRINKING WRAPPED',540,180,960);x.fillStyle='#16110e';x.font='900 65px sans-serif';x.fillText(period,530,450);x.font='900 180px sans-serif';x.fillText(String(new Set(L.map(l=>l.date)).size),530,760);x.font='700 48px sans-serif';x.fillText('Días con registros',530,850);x.font='900 140px sans-serif';x.fillText(String(L.filter(l=>validPhoto(l.photo)||cleanComment(l.comment)).length),530,1110);x.font='700 48px sans-serif';x.fillText('Recuerdos guardados',530,1200);x.font='700 38px sans-serif';x.fillText('Un período para recordar',530,1500);const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)return toast('No se pudo crear la imagen');const file=new File([blob],'wrapped-'+period+'.png',{type:'image/png'});try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 
 /* ---------- Grupos ---------- */
 async function api(action,data={},account=me){
@@ -638,19 +665,35 @@ async function openGroups(){
   try{G.list=(await api("myGroups")).groups;drawGroupList()}catch(e){setErr(e.message)}
 }
 function drawGroupList(){
+  $("#friendsPanel").hidden=true;$("#gr").hidden=false;
   const L=G.list;
-  $("#gr").innerHTML=`<div class="tk"><h2 class="h">Tus grupos</h2>
+  $("#gr").innerHTML=`<button class="group-back" data-act="friends">Mis amigos →</button><div class="tk"><h2 class="h">Tus grupos</h2>
   ${L===null?'<p class="mut" style="margin:0">Cargando…</p>':L.length?L.map(g=>`<button class="gi" data-act="open" data-g="${esc(g.code)}"><span><b>${esc(g.name)}</b>${g.isAdmin?'<span class="admin-tag">ADMIN</span>':""}<small>${g.members} ${g.members===1?"integrante":"integrantes"}</small></span><span aria-hidden="true" style="font-size:22px">›</span></button>`).join(""):'<p class="mut" style="margin:0">Todavía no estás en ningún grupo. Creá uno y mandale el link a tus amigos.</p>'}</div>
   <div class="tk"><h2 class="h">CREAR GRUPO</h2><div class="row"><input id="gname" maxlength="30" placeholder="Ej: Los del rugby" autocomplete="off" aria-label="Nombre del grupo"><button data-act="create">Crear</button></div>
   <h2 class="h" style="margin-top:20px">CÓDIGO DE INVITACIÓN</h2>
   <div class="row"><input id="gcode" maxlength="8" placeholder="Ej: K7MQ2P" autocomplete="off" autocapitalize="characters" aria-label="Código de invitación" style="text-transform:uppercase"><button data-act="join">Unirme</button></div></div>`;
 }
 async function loadGroup(code){
-  G.cur=code;setErr("");
+  $("#friendsPanel").hidden=true;$("#gr").hidden=false;G.cur=code;setErr("");
   if(!G.data||G.data.code!==code)$("#gr").innerHTML='<div class="tk mut">Cargando grupo…</div>';
   try{await doSync();G.data=await api("group",{code});if(!G.who||(G.who!=="*"&&!G.data.members.some(m=>m.id===G.who)))G.who=me.id;drawGroup()}
   catch(e){setErr(e.message);G.cur=null;G.data=null;if(me){G.list=null;drawGroupList();api("myGroups").then(r=>{G.list=r.groups;drawGroupList()}).catch(()=>{})}}
 }
+async function openFriends(){
+ const panel=$("#friendsPanel"), account=me?.id;$("#gr").hidden=true;panel.hidden=false;
+ panel.innerHTML='<button class="group-back" data-friend="back">← Atrás</button><div class="tk">Cargando amigos…</div>';
+ try{const r=await api("friends");if(me?.id!==account||panel.hidden)return;
+ panel.innerHTML=`<button class="group-back" data-friend="back">← Atrás</button><div class="tk"><h2 class="h">Mis amigos</h2><p class="mut">Agregá amigos sin necesidad de compartir un grupo.</p><h3 class="h">Mi código personal</h3><input id="myFriendCode" readonly value="${esc(r.code)}" aria-label="Mi código personal"><button class="lnk" data-friend="copy">Copiar código</button> · <button class="lnk" data-friend="rotate">Renovar código</button><h3 class="h" style="margin-top:18px">Agregar amigo</h3><div class="row"><input id="newFriendCode" placeholder="Código personal" maxlength="24" autocapitalize="off" autocomplete="off"><button data-friend="add">Agregar</button></div><p class="mut" style="font-size:13px">Compartí tu código solo con personas de confianza. Al usarlo se agrega la amistad en ambas cuentas.</p></div><div class="tk"><h2 class="h">Tus amigos (${r.friends.length})</h2>${r.friends.map(f=>`<div class="member-admin-row"><b>${esc(f.name)}</b><button class="lnk" data-friend="remove" data-id="${esc(f.id)}">Eliminar</button></div>`).join("")||'<p class="mut">Todavía no agregaste amigos.</p>'}</div>`;
+ }catch(e){if(me?.id===account&&!panel.hidden)panel.innerHTML='<button class="group-back" data-friend="back">← Atrás</button><div class="tk">'+esc(e.message)+'</div>'}
+}
+$("#friendsPanel").onclick=async e=>{const b=e.target.closest("[data-friend]");if(!b)return;const op=b.dataset.friend;
+ if(op==="back"){drawGroupList();return}b.disabled=true;
+ try{if(op==="copy"){const code=$("#myFriendCode").value;if(navigator.clipboard)await navigator.clipboard.writeText(code);else prompt("Copiá tu código",code);toast("Código listo");return}
+ if(op==="add")await api("addFriend",{code:$("#newFriendCode").value});
+ if(op==="rotate"){if(!confirm("¿Renovar código? El anterior dejará de funcionar."))return;await api("rotateFriendCode")}
+ if(op==="remove"){if(!confirm("¿Eliminar esta amistad de ambas cuentas?"))return;await api("removeFriend",{target:b.dataset.id})}
+ await refreshPeople();await openFriends();}catch(e){toast(e.message)}finally{b.disabled=false}
+};
 function drawGroup(){
   const D=G.data,{a,b,label}=range(G.per,G.off);
   const order=[...D.members].sort((x,y)=>x.id.localeCompare(y.id)),cOf={};order.forEach((m,i)=>cOf[m.id]=COL[i%COL.length]);
@@ -663,6 +706,9 @@ function drawGroup(){
   const sel=G.who==="*"?{name:"El grupo",by:S.reduce((acc,m)=>{for(const k in m.by)acc[k]=(acc[k]||0)+m.by[k];return acc},{})}:S.find(m=>m.id===G.who);
   const dr=Object.entries(sel?.by||{}).sort((x,y)=>y[1]-x[1]),DT=dr.reduce((s,x)=>s+x[1],0);
   const solo=D.members.length===1;
+  const dates=new Set(), types=new Map(); let records=0;
+  for(const m of D.members)for(const [d,dr,q] of m.entries){if(d>=a&&d<=b){dates.add(d);records++;types.set(dr,(types.get(dr)||0)+q)}}
+  const stats=`<div class="tk"><h2 class="h">Estadísticas del grupo</h2><div class="rl"><b>Días con registros</b><span style="margin-left:auto">${dates.size}</span></div><div class="rl"><b>Integrantes con registros</b><span style="margin-left:auto">${S.filter(m=>m.v>0).length}/${D.members.length}</span></div><div class="rl"><b>Tipos de bebida</b><span style="margin-left:auto">${types.size}</span></div><div class="rl"><b>Registros</b><span style="margin-left:auto">${records}</span></div><p class="mut" style="font-size:12px">Resumen de los registros de los integrantes actuales, no necesariamente de encuentros juntos.</p></div>`;
   $("#gr").innerHTML=`
   <button class="group-back" data-act="back" aria-label="Atrás, volver a mis grupos"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Atrás</button>
   <div class="tk"><h2 class="h" style="font-size:28px;margin:0;overflow-wrap:anywhere">${esc(D.name)}</h2>
@@ -674,6 +720,7 @@ function drawGroup(){
   <div class="seg">${[["w","Semana"],["m","Mes"],["y","Año"]].map(([k,n])=>`<button data-act="per" data-p="${k}" class="${G.per===k?"on":""}">${n}</button>`).join("")}</div>
   <div class="per"><button data-act="prev" aria-label="Anterior">‹</button><b>${esc(label)}</b><button data-act="next" aria-label="Siguiente" ${G.off>=0?"disabled":""}>›</button></div>
   <div class="seg" style="margin-top:-4px">${[["v","Por vasos"],["l","Por litros"]].map(([k,n])=>`<button data-act="metric" data-m="${k}" class="${(G.metric||"v")===k?"on":""}">${n}</button>`).join("")}</div>
+  ${stats}
   <div class="tk"><h2 class="h">Ranking</h2>
   <table><thead><tr><th>#</th><th>Nombre</th><th class="n">${L?"Litros":"Vasos"}</th><th class="n">%</th></tr></thead><tbody>${rows}</tbody></table>
   ${T?pie(S.filter(m=>m.tot).map(m=>({v:m.tot,c:cOf[m.id]})),show(T),unit):'<p class="mut" style="margin:12px 0 0">Nadie anotó tragos en este período.</p>'}</div>
@@ -687,7 +734,8 @@ function drawGroup(){
 $("#gr").addEventListener("click",async e=>{
   const bt=e.target.closest("button[data-act]");if(!bt)return;const act=bt.dataset.act;
   try{
-    if(act==="create"){const name=$("#gname").value.trim();if(!name){$("#gname").focus();return}bt.disabled=true;const r=await api("createGroup",{name});G.list=null;G.fresh=true;G.per="w";G.off=0;loadGroup(r.code)}
+    if(act==="friends"){await openFriends()}
+    else if(act==="create"){const name=$("#gname").value.trim();if(!name){$("#gname").focus();return}bt.disabled=true;const r=await api("createGroup",{name});G.list=null;G.fresh=true;G.per="w";G.off=0;loadGroup(r.code)}
     else if(act==="join"){const code=$("#gcode").value.trim().toUpperCase();if(!code){$("#gcode").focus();return}bt.disabled=true;const r=await api("joinGroup",{code});G.list=null;toast("Entraste a "+r.name);loadGroup(r.code)}
     else if(act==="open"){G.per="w";G.off=0;loadGroup(bt.dataset.g)}
     else if(act==="back"){G.cur=null;G.data=null;G.list=null;openGroups()}
@@ -732,12 +780,14 @@ function drawAuth(){
     <form id="aform">${f("aemail","Tu mail","email","username","tu@gmail.com")}${f("apass","Elegí una contraseña","password","new-password","Mínimo 6 caracteres")}
     <button class="big" type="submit">Guardar</button><div class="aerr" id="aerr"></div></form>
     <button class="lnk" id="aother" style="margin-top:8px">Usar otra cuenta</button>`;
+  }else if(aMode==="forgot"||aMode==="reset"){
+    h=`<h2 class="h">Recuperar contraseña</h2><p class="mut">${aMode==="forgot"?"Te enviamos un código al correo de tu cuenta.":"Si el correo está registrado, recibirás un código válido durante 15 minutos."}</p><form id="aform">${f("aemail","Mail","email","username","tu@gmail.com")}${aMode==="reset"?f("resetCode","Código recibido","text","one-time-code","Pegá el código del correo")+f("apass","Nueva contraseña","password","new-password","Mínimo 8 caracteres"):""}<button class="big" type="submit">${aMode==="forgot"?"Enviar código":"Cambiar contraseña"}</button><div class="aerr" id="aerr" role="status"></div></form><button class="lnk" data-am="login">← Volver a entrar</button>${aMode==="reset"?'<button class="lnk" data-am="forgot">Pedir otro código</button>':""}`;
   }else{
     h=`<div class="atabs"><button type="button" data-am="login" class="${aMode==="login"?"on":""}">Entrar</button><button type="button" data-am="register" class="${aMode==="register"?"on":""}">Crear cuenta</button></div>${inv}
     <form id="aform">${aMode==="register"?f("aname","Tu nombre (lo ven tus amigos)","text","nickname","Ej: Nico"):""}
     ${f("aemail","Mail","email","username","tu@gmail.com")}${f("apass","Contraseña","password",aMode==="register"?"new-password":"current-password",aMode==="register"?"Mínimo 6 caracteres":"Tu contraseña")}
     <button class="big" type="submit">${aMode==="register"?"Crear cuenta":"Entrar"}</button><div class="aerr" id="aerr"></div></form>
-    ${aMode==="register"?'<p class="mut" style="font-size:13px;margin:12px 0 0">No conectamos nada con Gmail: tu mail es solo tu usuario. Tus grupos ven qué tomaste, cuánto y cuándo. Si compartís un trago con alguien, también recibe el lugar.</p>':""}`;
+    ${aMode==="login"?'<button class="lnk" data-am="forgot">¿Olvidaste tu contraseña?</button>':""}${aMode==="register"?'<p class="mut" style="font-size:13px;margin:12px 0 0">No conectamos nada con Gmail: tu mail es solo tu usuario. Tus grupos ven qué tomaste, cuánto y cuándo. Si compartís un trago con alguien, también recibe el lugar.</p>':""}`;
   }
   $("#authCard").innerHTML=h;
 }
@@ -747,8 +797,10 @@ $("#authCard").addEventListener("click",e=>{
 });
 $("#authCard").addEventListener("submit",async e=>{
   e.preventDefault();const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;$("#aerr").textContent="";
-  const email=$("#aemail").value.trim(),password=$("#apass").value;
+  const email=$("#aemail").value.trim(),password=$("#apass")?.value||"";
   try{
+    if(aMode==="forgot"){await api("requestReset",{email},null);aMode="reset";drawAuth();$("#aemail").value=email;return}
+    if(aMode==="reset"){await api("resetPassword",{email,password,code:$("#resetCode").value},null);aMode="login";drawAuth();$("#aemail").value=email;$("#aerr").textContent="Contraseña actualizada. Ya podés entrar.";return}
     let r;
     if(aMode==="register"){const name=$("#aname").value.trim();if(!name)throw new Error("Poné tu nombre");r=await api("register",{name,email,password})}
     else if(aMode==="secure")r=await api("setLogin",{email,password});
