@@ -85,6 +85,19 @@ function fullEntries(list) {
     if (!Number.isSafeInteger(id) || id <= 0 || id >= 1e14) return [];
     const o = { id, date: e.date, time: /^\d{2}:\d{2}$/.test(String(e.time)) ? e.time : "", drink: s(e.drink, 60).trim(), qty: q, place: s(e.place, 100) };
     if (ml >= 10 && ml <= 5000) o.ml = ml;
+    if (Array.isArray(e.companions)) {
+      const ids = [...new Set(e.companions.map(p=>p?.id).filter(id=>typeof id==='string'&&/^[a-f0-9]{24}$/.test(id)))].slice(0,20);
+      if(ids.length) o.companionIds=ids;
+    }
+    if (Array.isArray(e.customCompanions)) {
+      const names = new Map();
+      for (const value of e.customCompanions.slice(0,20)) {
+        if (typeof value !== 'string') continue;
+        const name = value.normalize('NFC').trim().replace(/\s+/g,' ').slice(0,60);
+        if (name && !names.has(name.toLowerCase())) names.set(name.toLowerCase(),name);
+      }
+      if (names.size) o.customCompanions = [...names.values()];
+    }
     return [o];
   });
 }
@@ -142,6 +155,30 @@ const actions = {
 
   // Merge only explicit changes. Legacy clients sending full snapshots can add,
   // but cannot erase history or resurrect an explicitly deleted entry.
+  async companions(b) {
+    await auth(b);
+    return await r("EVAL", `
+      local seen, out = {}, {}
+      for _, code in ipairs(redis.call('SMEMBERS', KEYS[1])) do
+        if redis.call('SISMEMBER','gm:'..code,ARGV[1]) == 1 then
+          for _, id in ipairs(redis.call('SMEMBERS','gm:'..code)) do
+            if id ~= ARGV[1] and not seen[id] then
+              seen[id]=true
+              local raw=redis.call('GET','user:'..id)
+              if raw then table.insert(out,{id=id,name=cjson.decode(raw).name,canReceive=redis.call('GET','shareOpt:'..id) ~= 'off'}) end
+            end
+          end
+        end
+      end
+      return #out == 0 and '[]' or cjson.encode(out)
+    `,1,'ug:'+b.id,b.id).then(raw=>({people:JSON.parse(raw)}));
+  },
+  async sharePreference(b) {
+    await auth(b);
+    if(typeof b.enabled !== 'boolean') fail(400,'Preferencia inválida');
+    await r('SET','shareOpt:'+b.id,b.enabled?'on':'off');
+    return {enabled:b.enabled};
+  },
   async sync(b) {
     await auth(b);
     if (!Array.isArray(b.entries)) fail(400, "Registros inválidos");
@@ -149,7 +186,11 @@ const actions = {
     if (changes.length !== b.entries.length) fail(400, "Hay registros inválidos en el historial");
     const deletes = b.deleted === undefined ? [] : b.deleted;
     if (!Array.isArray(deletes) || deletes.length > 20000 || deletes.some(v => !Number.isSafeInteger(v) || v <= 0 || v >= 1e14)) fail(400, "Borrados inválidos");
-    const photos = [];
+    const photos = [], requests = {};
+    for (let i=0;i<changes.length;i++) {
+      const ids=b.entries[i].shareTargets;
+      if(Array.isArray(ids)) requests[String(changes[i].id)]=[...new Set(ids.filter(id=>typeof id==='string'&&/^[a-f0-9]{24}$/.test(id)&&id!==b.id))].slice(0,20);
+    }
     for (let i = 0; i < changes.length; i++) {
       const photo = b.entries[i].photo;
       if (photo !== undefined) {
@@ -164,11 +205,67 @@ const actions = {
       local map = {}
       for _, e in ipairs(old) do map[idkey(e.id)] = e end
       local changes = cjson.decode(ARGV[1]); local deletes = cjson.decode(ARGV[2]); local photos = cjson.decode(ARGV[3])
+      local requests=cjson.decode(ARGV[4]); local sender=ARGV[5]; local senderName=cjson.decode(redis.call('GET','user:'..sender)).name
+      local peers={}; for _,code in ipairs(redis.call('SMEMBERS','ug:'..sender)) do
+        if redis.call('SISMEMBER','gm:'..code,sender)==1 then for _,id in ipairs(redis.call('SMEMBERS','gm:'..code)) do peers[id]=true end end
+      end
+      local recipientMaps, recipientWrites = {}, {}
+      local function encodeMap(m)
+        local list,summary={},{}
+        for _,e in pairs(m) do table.insert(list,e); local row={e.date,e.drink,e.qty}; if e.ml then table.insert(row,e.ml) end; table.insert(summary,row) end
+        local a=#list==0 and '[]' or cjson.encode(list); local b=#summary==0 and '[]' or cjson.encode(summary)
+        if #list>20000 or #a>3500000 or #b>3500000 then return nil,nil end
+        return a,b
+      end
+      local function recipientMap(id)
+        if not recipientMaps[id] then local m={}; for _,e in ipairs(cjson.decode(redis.call('GET','mine:'..id) or '[]')) do m[idkey(e.id)]=e end; recipientMaps[id]=m end
+        return recipientMaps[id]
+      end
       local removed = {}; for _, id in ipairs(deletes) do removed[idkey(id)] = true; map[idkey(id)] = nil end
       for _, e in ipairs(changes) do
         local k = idkey(e.id)
         if not removed[k] and redis.call('SISMEMBER', KEYS[3], k) == 0 then
-          if map[k] and map[k].hasPhoto then e.hasPhoto = true end
+          local prior=map[k]
+          if prior and prior.hasPhoto then e.hasPhoto=true end
+          if prior and prior.customCompanions and not e.customCompanions then e.customCompanions=prior.customCompanions end
+          local selected={}; local seen={}
+          for _,id in ipairs(e.companionIds or {}) do
+            local raw=peers[id] and redis.call('GET','user:'..id)
+            if id~=sender and raw and not seen[id] then table.insert(selected,{id=id,name=cjson.decode(raw).name}); seen[id]=true end
+          end
+          e.companionIds=nil
+          if #selected>0 then e.companions=selected end
+          if prior and prior.sharedBy then
+            e=prior
+          elseif prior and prior.companions then
+            e.companions=prior.companions; e.creditedTo=prior.creditedTo
+          elseif requests[k] and #requests[k]>0 and redis.call('SISMEMBER','sharedSent:'..sender,k)==0 then
+            local accepted={}
+            for _,id in ipairs(requests[k]) do
+              local raw=peers[id] and redis.call('GET','user:'..id)
+              if id~=sender and raw and redis.call('GET','shareOpt:'..id)~='off' and redis.call('SISMEMBER','deleted:'..id,k)==0 then
+                local m=recipientMap(id)
+                if not m[k] then
+                  local copy={id=e.id,date=e.date,time=e.time,drink=e.drink,qty=e.qty,place=e.place,ml=e.ml,sharedBy={id=sender,name=senderName}}
+                  m[k]=copy
+                  local a,b=encodeMap(m)
+                  if a then table.insert(accepted,{id=id,name=cjson.decode(raw).name}); recipientWrites[id]=true else m[k]=nil end
+                end
+              end
+            end
+            if #accepted>0 then
+              e.creditedTo={}
+              for _,person in ipairs(accepted) do
+                table.insert(e.creditedTo,person.id)
+                if not seen[person.id] then table.insert(selected,person); seen[person.id]=true end
+              end
+              e.companions=selected
+              for _,person in ipairs(accepted) do
+                local copy=recipientMaps[person.id][k]; copy.companions={{id=sender,name=senderName}}
+                for _,other in ipairs(accepted) do if other.id~=person.id then table.insert(copy.companions,other) end end
+              end
+            end
+          end
           map[k] = e
         end
       end
@@ -184,11 +281,14 @@ const actions = {
       local publicJson = #summary == 0 and '[]' or cjson.encode(summary)
       -- Check limits before writes; photo values are bounded individually.
       if #privateJson > 3500000 or #publicJson > 3500000 then return 'limit' end
+      local encoded={}; for id,_ in pairs(recipientWrites) do local a,b=encodeMap(recipientMaps[id]); if not a then return 'limit' end; encoded[id]={a,b} end
+      for id,v in pairs(encoded) do redis.call('SET','mine:'..id,v[1]); redis.call('SET','entries:'..id,v[2]) end
+      for _,e in ipairs(changes) do local k=idkey(e.id); if map[k] and requests[k] and #requests[k]>0 then redis.call('SADD','sharedSent:'..sender,k) end end
       for k, _ in pairs(removed) do redis.call('SADD',KEYS[3],k); redis.call('HDEL',KEYS[4],k) end
       for _, p in ipairs(photos) do if map[p[1]] then redis.call('HSET',KEYS[4],p[1],p[2]) end end
       redis.call('SET',KEYS[1],privateJson); redis.call('SET',KEYS[2],publicJson)
       return 'ok'
-    `, 4, "mine:"+b.id, "entries:"+b.id, "deleted:"+b.id, "photos:"+b.id, JSON.stringify(changes), JSON.stringify(deletes), JSON.stringify(photos));
+    `, 4, "mine:"+b.id, "entries:"+b.id, "deleted:"+b.id, "photos:"+b.id, JSON.stringify(changes), JSON.stringify(deletes), JSON.stringify(photos), JSON.stringify(requests), b.id);
     if (result !== "ok") fail(400, "El historial llegó al límite de almacenamiento del servidor. Tus cambios siguen en el dispositivo.");
     return { ok: true };
   },
@@ -198,7 +298,7 @@ const actions = {
   async me(b) {
     const u = await auth(b);
     const [raw, deleted] = await r("EVAL", `return {redis.call('GET', KEYS[1]) or '[]', redis.call('SMEMBERS', KEYS[2])}`, 2, "mine:"+b.id, "deleted:"+b.id);
-    return { schema: 2, name: u.name, entries: JSON.parse(raw), deleted: deleted.map(Number) };
+    return { schema: 2, shareEnabled: (await r('GET','shareOpt:'+b.id)) !== 'off', name: u.name, entries: JSON.parse(raw), deleted: deleted.map(Number) };
   },
 
   async myPhotos(b) {
