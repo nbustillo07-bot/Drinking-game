@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35845661/README.md)
+ [README.md](https://github.com/user-attachments/files/35871021/README.md)
 # Drinking Wrapped
 
 Web app (PWA) para registrar tragos, ver tu Wrapped mensual y anual y competir con grupos de amigos
@@ -60,3 +60,6 @@ El selector permite seleccionar todos los integrantes de un grupo (excepto el pr
 - Recuperación: en Entrar → ¿Olvidaste tu contraseña? se pide un código de un solo uso, válido durante 15 minutos, enviado al correo registrado. La nueva contraseña requiere 8–128 caracteres. El restablecimiento invalida las sesiones anteriores del servidor, sin eliminar el historial. Las sesiones antiguas siguen funcionando hasta un restablecimiento.
 - Para activar el correo, crear una cuenta en https://resend.com, verificar un dominio remitente y generar una clave API. En Vercel → Settings → Environment Variables agregar `RESEND_API_KEY` y `RESET_FROM_EMAIL` (por ejemplo `Drinking Wrapped <cuentas@tu-dominio-verificado.com>`). No incluir secretos en GitHub. Hacer un nuevo deploy de producción. Sin estas variables la recuperación devuelve un aviso de configuración pendiente. El modo de prueba de Resend no permite enviar libremente a todos los usuarios. Verificar entrega con dos cuentas y revisar los registros de Resend si no llega el mensaje. El correo de recuperación no confirma públicamente si existe una cuenta.
 - Desplegar `index.html`, `sw.js`, `api/api.js` y `README.md` juntos. No eliminar la base de datos. Probar con dos cuentas, modo avión, reintentos, renovación del código y recuperación real por correo antes de publicar.
+
+## v35
+Selector de mes centrado. Configuración permite eliminar la cuenta previa confirmación de contraseña y conexión. Elimina historial, fotos, comentarios, amistades y membresías; transfiere propiedad al miembro más antiguo. Los registros independientes de terceros y copias locales de otros dispositivos no se eliminan remotamente. Las sesiones antiguas quedan inválidas al eliminar el usuario.
