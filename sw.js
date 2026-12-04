@@ -1,4 +1,4 @@
-const C="dw-v28", F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-180.png"];
+const C="dw-v30", F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-180.png"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(F.map(p=>new Request(p,{cache:"reload"})));await self.skipWaiting()})())});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith("dw-")&&k!==C).map(k=>caches.delete(k)));await self.clients.claim()})())});
 self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!=="GET"||u.origin!==self.location.origin||u.pathname.startsWith("/api/"))return;
