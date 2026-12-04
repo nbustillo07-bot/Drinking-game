@@ -37,6 +37,7 @@ body{background:var(--bg);color:var(--fg);font:16px/1.45 Archivo,system-ui,-appl
 .tk{background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px;box-shadow:5px 5px 0 var(--ink);position:relative}
 .tk.cut{border-bottom-style:dashed}
 .h{font:400 22px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px}
+.h.section-title{margin:18px 0 10px}
 .h small{font:600 13px Archivo,sans-serif;text-transform:none;letter-spacing:0;color:var(--mut);margin-left:6px}
 .mut{color:var(--mut)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -56,6 +57,7 @@ label.l{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14p
 .lnk{border:0;background:none;color:inherit;font:700 14px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0}
 .group-back{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin:0 0 16px;padding:10px 16px;border:2px solid var(--ink);border-radius:6px;background:var(--yel);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font:800 18px Archivo,system-ui,sans-serif;cursor:pointer}
 .group-back:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.group-rename{display:block;width:100%;min-height:44px;margin-top:12px;border:2px solid var(--ink);border-radius:6px;background:var(--paper2);color:var(--fg);font:800 14px Archivo,sans-serif;cursor:pointer}.group-rename:active{background:var(--yel);color:var(--ink)}
 .group-back:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .dt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .big{display:block;width:100%;border:2px solid var(--ink);background:var(--ink);color:var(--yel);font:400 24px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:16px;border-radius:6px;cursor:pointer;margin-top:16px;box-shadow:4px 4px 0 var(--yel)}
@@ -169,10 +171,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
       <h2 class="h">¿Qué tomaste?</h2>
       <div class="tiles" id="tiles"></div>
       <div id="otroBox" hidden><label class="l" for="otro">Otro trago</label><input id="otro" placeholder="Ej: Aperol spritz" autocomplete="off" maxlength="60"></div>
-      <label class="l">¿De cuánto?</label>
+      <h2 class="h section-title">¿De cuánto?</h2>
       <div class="chips" id="sizes"></div>
       <div id="mlBox" hidden><input id="ml-other" type="number" inputmode="numeric" min="10" max="5000" placeholder="Mililitros, ej: 600" style="margin-top:8px"></div>
-      <label class="l">¿Dónde?</label>
+      <h2 class="h section-title">¿Dónde?</h2>
       <div class="chips" id="places"></div>
       <div id="placeBox" hidden><input id="place-other" placeholder="Ej: Casa de Juan" autocomplete="off" maxlength="100" style="margin-top:8px"></div>
       <label class="l">¿Cuántos vasos?</label>
@@ -565,7 +567,7 @@ function drawGroup(){
   <button class="group-back" data-act="back" aria-label="Atrás, volver a mis grupos"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Atrás</button>
   <div class="tk"><h2 class="h" style="font-size:28px;margin:0;overflow-wrap:anywhere">${esc(D.name)}</h2>
   <p class="mut" style="margin:4px 0 0;font-size:14px">${D.members.length} ${D.members.length===1?"integrante":"integrantes"}</p>
-  ${G.fresh||solo?inviteBox(D.code,D.name):`<button class="lnk" data-act="invite">+ Invitar amigos</button>`}<div id="invSlot"></div></div>
+  ${G.fresh||solo?inviteBox(D.code,D.name):`<button class="lnk" data-act="invite">+ Invitar amigos</button>`}<div id="invSlot"></div>${D.isAdmin?`<button class="group-rename" data-act="rename-group">✎ Cambiar nombre del grupo</button>`:""}</div>
   <div class="tk"><details ${D.isAdmin&&G.manageOpen?"open":""} id="memberDetails"><summary style="cursor:pointer;font-weight:700">${D.isAdmin?"Administrar integrantes":"Integrantes"} (${D.members.length})</summary>
   ${D.members.map(m=>`<div class="member-admin-row"><span><b>${esc(m.name)}</b>${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}</span>${D.isAdmin&&m.id!==me.id&&m.id!==D.owner?`<span class="member-admin-actions">${!m.isAdmin?`<button class="lnk" data-act="promote" data-id="${esc(m.id)}">Hacer admin</button>`:me.id===D.owner?`<button class="lnk" data-act="demote" data-id="${esc(m.id)}">Quitar admin</button>`:""}${me.id===D.owner?`<button class="lnk" data-act="transfer" data-id="${esc(m.id)}">Transferir propiedad</button>`:""}${!m.isAdmin||me.id===D.owner?`<button class="lnk kick-btn" data-act="kick" data-id="${esc(m.id)}">Expulsar</button>`:""}</span>`:""}</div>`).join("")}
   ${D.isAdmin&&(D.banned||[]).length?`<h3 style="font-size:14px;margin:16px 0 4px">Expulsados</h3>${D.banned.map(m=>`<div class="member-admin-row"><span>${esc(m.name)}</span><button class="lnk" data-act="unban" data-id="${esc(m.id)}">Permitir volver</button></div>`).join("")}`:""}</details></div>
@@ -604,7 +606,8 @@ $("#gr").addEventListener("click",async e=>{
       await api("manageMember",{code:D.code,target,op:act});G.list=null;await loadGroup(D.code);
       toast(act==="kick"?"Integrante expulsado":act==="transfer"?"Propiedad transferida":act==="promote"?"Administrador agregado":act==="demote"?"Rol de admin quitado":"Puede volver a unirse");
     }
-    else if(act==="leave"){if(G.data.owner===me.id&&G.data.members.length>1){setErr("Antes de salir, transferí la propiedad a otro integrante.");return}if(confirm(G.data.members.length===1?"¿Eliminar este grupo vacío y salir?":"¿Salir de "+G.data.name+"?")){await api("leaveGroup",{code:G.cur});G.cur=null;G.data=null;G.list=null;openGroups()}}
+    else if(act==="rename-group"){const D=G.data;if(!D?.isAdmin)return;const name=prompt("Nuevo nombre del grupo (máximo 30 caracteres)",D.name);if(name===null)return;if(!name.trim()){setErr("Poné un nombre para el grupo");return}bt.disabled=true;await api("renameGroup",{code:D.code,name});G.list=null;await loadGroup(D.code);toast("Nombre del grupo cambiado")}
+    else if(act==="leave"){const D=G.data;const msg=D.members.length===1?"¿Eliminar este grupo vacío y salir?":D.owner===me.id?"¿Salir de "+D.name+"? La propiedad pasará automáticamente al integrante de mayor antigüedad registrada.":"¿Salir de "+D.name+"?";if(confirm(msg)){bt.disabled=true;await api("leaveGroup",{code:D.code});G.cur=null;G.data=null;G.list=null;openGroups()}}
     else if(act==="share"){
       const url=inviteUrl(G.data.code),text=`Sumate a "${G.data.name}" en Drinking Wrapped 🍻`;
       if(navigator.share){try{await navigator.share({title:"Drinking Wrapped",text,url})}catch(x){}}
