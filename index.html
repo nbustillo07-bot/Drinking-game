@@ -185,7 +185,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
         <input id="drinkPhoto" type="file" accept="image/*" hidden>
         <img id="photoPreview" class="photo-preview" alt="Vista previa de tu foto" hidden>
         <button type="button" class="lnk" id="removePhoto" hidden>Quitar foto</button>
-        <small class="mut" style="display:block;margin-top:6px">Solo vos la ves en este dispositivo.</small>
+        <small class="mut" style="display:block;margin-top:6px">Privada · Se sincroniza con tu cuenta.</small>
       </div>
       <button class="big" id="add">Sumar trago</button>
     </div>
@@ -263,9 +263,49 @@ try{me=JSON.parse(localStorage.getItem(MK)||"null")}catch(e){}
 const G={metric:"v",list:null,cur:null,data:null,per:"w",off:0,who:null,pendingJoin:null,fresh:false};
 
 let tT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2200)}
-function save(){try{localStorage.setItem(K,JSON.stringify(log))}catch(e){storageOk=false}warn();queueSync()}
+// Each account has its own durable offline history and outbox in IndexedDB.
+let dbPromise, syncMessage="", ready=false, activeState=null;
+function database(){
+  if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+    const req=indexedDB.open("drinking-wrapped-offline",1);
+    req.onupgradeneeded=()=>req.result.createObjectStore("accounts");
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });return dbPromise;
+}
+const emptyState=()=>({entries:[],dirty:[],deleted:[]});
+async function accountTx(id,change){
+  const db=await database();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("accounts","readwrite"),store=tx.objectStore("accounts"),req=store.get(id);let result;
+    req.onsuccess=()=>{try{result=change(req.result||null);store.put(result,id)}catch(e){tx.abort();reject(e)}};
+    tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("No se pudo guardar"));
+  });
+}
+function setState(state){activeState=state;log=state.entries;storageOk=true;warn()}
+function refreshHistory(){drawTiles();drawList();if(!$("#wrapView").hidden){drawYears();drawWrapMonths();drawWrapped()}}
+async function openAccount(id,legacy=[]){
+  const state=await accountTx(id,old=>{if(old)return old;return {entries:legacy,dirty:legacy.map(e=>Number(e.id)),deleted:[]}});
+  if(me?.id!==id)return;
+  setState(state);refreshHistory();
+}
+async function updateLocal(change){
+  const id=me?.id;if(!id||!ready)throw Error("Abrí tu cuenta primero");
+  try{const state=await accountTx(id,old=>change(old||emptyState()));if(me?.id===id){setState(state);refreshHistory();queueSync()}return state}
+  catch(e){storageOk=false;warn();throw Error("No se pudo guardar en el dispositivo. Liberá espacio y volvé a intentar.")}
+}
+function putEntry(state,entry){
+  const id=Number(entry.id);entry.id=id;
+  state.entries=state.entries.filter(e=>Number(e.id)!==id);state.entries.push(entry);
+  state.dirty=[...new Set([...state.dirty,id])];state.deleted=state.deleted.filter(x=>x!==id);return state;
+}
+function newEntryId(){const a=new Uint32Array(2);crypto.getRandomValues(a);return 2000000000000+(a[0]%1600)*4294967296+a[1]}
+
 function saveMe(){try{me?localStorage.setItem(MK,JSON.stringify(me)):localStorage.removeItem(MK)}catch(e){}hello()}
-function warn(){$("#warn").innerHTML=storageOk?"":'<div class="err">Este navegador no está guardando los datos. Descargá un backup desde el menú.</div>'}
+function warn(){
+  const pending=(activeState?.dirty.length||0)+(activeState?.deleted.length||0);
+  const msg=!storageOk?"No se pudo guardar en este dispositivo. Descargá un backup.":syncMessage||(!navigator.onLine?"Sin conexión · Podés seguir anotando tragos.":pending?`${pending} cambios pendientes de sincronizar`:"");
+  $("#warn").innerHTML=msg?`<div class="${storageOk?"mut":"err"}" style="padding:8px 0" role="status">${esc(msg)}</div>`:"";
+}
 function hello(){$("#hello").textContent=me?"Hola, "+me.name:"Anotá lo que tomás";$("#renameBtn").hidden=!me;$("#logoutBtn").hidden=!me;if(me){$("#renameSub").textContent="Ahora sos "+me.name;$("#logoutSub").textContent=me.email||""}}
 
 /* ---------- Cargar ---------- */
@@ -309,17 +349,17 @@ $("#drinkPhoto").onchange=async e=>{
 $("#closePhoto").onclick=()=>{$("#photoView").hidden=true;$("#fullPhoto").removeAttribute("src")};
 function drawList(){
   const L=[...log].sort((a,b)=>b.date.localeCompare(a.date)||String(b.time||"").localeCompare(String(a.time||""))||b.id-a.id).slice(0,25);
-  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?L.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small></div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="x" data-x="${l.id}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>');
+  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?L.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small></div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="x" data-x="${esc(l.id)}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>');
 }
 $("#tiles").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;size=0;if(b.dataset.d==="__otro"){otro=true;drawTiles();$("#otro").focus()}else{otro=false;sel=b.dataset.d;drawTiles()}});
 $("#sizes").addEventListener("click",e=>{const b=e.target.closest("[data-sz]");if(!b)return;size=b.dataset.sz==="o"?"o":Number(b.dataset.sz);drawSizes();if(size==="o")$("#ml-other").focus()});
 $("#places").addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(!b)return;place=b.dataset.pl;drawPlaces();if(place==="Otro")$("#place-other").focus()});
-$("#list").addEventListener("click",e=>{const ph=e.target.closest("[data-photo]");if(ph){const l=log.find(l=>String(l.id)===ph.dataset.photo);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-x]");if(!b)return;log=log.filter(l=>String(l.id)!==b.dataset.x);save();drawTiles();drawList();toast("Trago borrado")});
+$("#list").addEventListener("click",async e=>{const ph=e.target.closest("[data-photo]");if(ph){const l=log.find(l=>String(l.id)===ph.dataset.photo);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-x]");if(!b)return;const id=Number(b.dataset.x);try{await updateLocal(st=>{st.entries=st.entries.filter(l=>Number(l.id)!==id);st.dirty=st.dirty.filter(x=>x!==id);st.deleted=[...new Set([...st.deleted,id])];return st});toast("Trago borrado")}catch(err){toast(err.message)}});
 $("#m").onclick=()=>{qty=Math.max(1,qty-1);$("#qty").textContent=qty};
 $("#p").onclick=()=>{qty=Math.min(50,qty+1);$("#qty").textContent=qty};
 $("#whenBtn").onclick=()=>{customWhen=!customWhen;$("#dtBox").hidden=!customWhen;$("#whenBtn").textContent=customWhen?"Usar ahora":"Cambiar";drawWhen()};
 $("#fecha").oninput=drawWhen;$("#hora").oninput=drawWhen;
-$("#add").onclick=()=>{
+$("#add").onclick=async()=>{
   const drink=otro?$("#otro").value.trim():sel;
   if(!drink){toast("Escribí qué tomaste");$("#otro").focus();return}
   const loc=place==="Otro"?$("#place-other").value.trim():place;
@@ -328,12 +368,14 @@ $("#add").onclick=()=>{
   if(size==="o"){ml=Math.round(Number($("#ml-other").value));if(!(ml>=10&&ml<=5000)){toast("Poné los ml (entre 10 y 5000)");$("#ml-other").focus();return}}
   else ml=sizesOf(otro?"":sel)[size][1];
   drawWhen();
-  const entry={id:Date.now(),date:$("#fecha").value,time:$("#hora").value,drink,qty,place:loc,ml};
+  const entry={id:newEntryId(),date:$("#fecha").value,time:$("#hora").value,drink,qty,place:loc,ml};
   if(pendingPhoto)entry.photo=pendingPhoto;
-  if(pendingPhoto){try{localStorage.setItem(K,JSON.stringify([...log,entry]))}catch(e){toast("Sin espacio para la foto. Quitala o descargá un backup.");return}}
-  log.push(entry);resetPhoto();
+  const accountId=me?.id;$("#add").disabled=true;
+  try{await updateLocal(st=>putEntry(st,entry))}catch(e){toast(e.message);$("#add").disabled=false;return}
+  if(me?.id!==accountId)return;
+  resetPhoto();
   sel=drink;otro=false;$("#otro").value="";$("#ml-other").value="";size=0;qty=1;$("#qty").textContent=1;
-  save();drawTiles();drawList();toast("¡Anotado! Salud 🍻");
+  drawTiles();drawList();toast("¡Anotado!");
 };
 setInterval(()=>{if(!customWhen)drawWhen()},30000);
 
@@ -351,7 +393,16 @@ function drawWrapMonths(){const now=new Date(),max=+$("#year").value===now.getFu
 
 $("#renameBtn").onclick=async()=>{$("#sheet").hidden=true;const n=prompt("Tu nuevo nombre",me.name);if(n&&n.trim()){try{const r=await api("rename",{name:n});me.name=r.name;saveMe();toast("Nombre cambiado");if(G.data)loadGroup(G.cur)}catch(e){toast(e.message)}}};
 $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(log)],{type:"application/json"}));a.download="drinking-wrapped-backup-"+ds(new Date())+".json";a.click();$("#sheet").hidden=true};
-$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;const ids=new Set(log.map(l=>l.id));let n=0;d.forEach(l=>{if(l&&l.date&&l.drink){if(!validPhoto(l.photo))delete l.photo;if(!ids.has(l.id)){log.push(l);ids.add(l.id);n++}else if(l.photo){const old=log.find(v=>v.id===l.id);if(old&&!old.photo)old.photo=l.photo}}});save();drawTiles();drawList();toast(n+" tragos recuperados")}catch(x){toast("Ese archivo no es un backup válido")}};r.readAsText(f);e.target.value="";$("#sheet").hidden=true};
+$("#imp").onchange=async e=>{
+  const f=e.target.files[0],id=me?.id;if(!f)return;e.target.value="";$("#sheet").hidden=true;
+  try{const d=JSON.parse(await f.text());if(!Array.isArray(d)||me?.id!==id)throw Error("Backup inválido");let n=0;
+    await updateLocal(st=>{for(const l of d){if(!l||!/^\d{4}-\d{2}-\d{2}$/.test(l.date)||typeof l.drink!=="string"||!l.drink.trim()||!Number.isSafeInteger(Number(l.id))||Number(l.id)<=0||Number(l.id)>=1e14||!(Number(l.qty)>=1&&Number(l.qty)<=100))continue;
+      const existing=st.entries.find(v=>Number(v.id)===Number(l.id));
+      if(!validPhoto(l.photo))delete l.photo;
+      if(!existing){putEntry(st,l);n++}else if(l.photo&&!existing.photo)putEntry(st,{...existing,photo:l.photo});
+    }return st});toast(n+" tragos recuperados");
+  }catch(err){toast(err.message||"Ese archivo no es un backup válido")}
+};
 function drawYears(){
   const ys=new Set(log.map(l=>l.date.slice(0,4)));ys.add(String(new Date().getFullYear()));
   const cur=$("#year").value||String(new Date().getFullYear());
@@ -383,17 +434,66 @@ function show(v){["log","gr"].forEach(k=>{$("#v-"+k).hidden=k!==v;$("#t-"+k).cla
 $("#t-log").onclick=()=>show("log");$("#t-gr").onclick=()=>show("gr");
 
 /* ---------- Grupos ---------- */
-async function api(action,data={}){
-  const body={action,...data};if(me){if(me.token)body.token=me.token;else{body.id=me.id;body.secret=me.secret}}
-  let r;try{r=await fetch("/api/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}catch(e){throw new Error("Sin conexión. Los grupos necesitan internet.")}
+async function api(action,data={},account=me){
+  const body={action,...data};if(account){if(account.token)body.token=account.token;else{body.id=account.id;body.secret=account.secret}}
+  let r;try{r=await fetch("/api/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined})}catch(e){throw new Error("Sin conexión. Los grupos necesitan internet.")}
   const j=await r.json().catch(()=>({error:"El servidor respondió algo raro ("+r.status+")"}));
-  if(r.status===401&&me&&!["login","register"].includes(action)){me=null;saveMe();G.cur=null;G.list=null;G.data=null;setTimeout(gate,0)}
+  if(r.status===401&&account?.id===me?.id&&! ["login","register"].includes(action)){syncMessage="Sesión vencida · Tus registros siguen guardados. Volvé a iniciar sesión para sincronizar.";warn()}
   if(!r.ok)throw new Error(j.error||"Error "+r.status);
   return j;
 }
-let syncT=null;
-function queueSync(){if(!me)return;clearTimeout(syncT);syncT=setTimeout(doSync,800)}
-async function doSync(){if(!me)return;try{await api("sync",{entries:log.map(({photo,...entry})=>entry)})}catch(e){}}
+let syncT=null,syncRun=null;
+function queueSync(){if(!me||!ready)return;clearTimeout(syncT);syncT=setTimeout(doSync,800)}
+async function doSync(){
+  if(!me||!ready)return false;
+  if(syncRun)return syncRun;
+  const account={...me},id=account.id;
+  const current=()=>me?.id===id&&me?.token===account.token;
+  syncRun=(async()=>{
+    try{
+      if(!navigator.onLine)throw Error("Sin conexión");
+      syncMessage="Sincronizando…";warn();
+      // Read durable state, send bounded, idempotent batches, and only acknowledge sent changes.
+      let state=await accountTx(id,x=>x||emptyState());
+      const dirty=new Set(state.dirty),entries=state.entries.filter(e=>dirty.has(Number(e.id))),deletes=[...state.deleted];
+      while(entries.length||deletes.length){
+        const batch=entries.splice(0,10),removed=deletes.splice(0,100);
+        if(!current())return false;
+        await api("syncChanges",{entries:batch.map(({hasPhoto,...e})=>e),deleted:removed},account);
+        state=await accountTx(id,st=>{st=st||emptyState();
+          const sent=new Map(batch.map(e=>[Number(e.id),JSON.stringify(e)]));
+          st.dirty=st.dirty.filter(k=>!sent.has(k)||JSON.stringify(st.entries.find(e=>Number(e.id)===k))!==sent.get(k));
+          st.deleted=st.deleted.filter(k=>!removed.includes(k));return st;
+        });if(current())setState(state);
+      }
+      if(!current())return false;
+      const remote=await api("me",{},account);
+      if(remote.schema!==2||!Array.isArray(remote.entries)||!Array.isArray(remote.deleted))throw Error("Actualizá también la API del servidor.");
+      const applyRemote=st=>{
+        st=st||emptyState();const old=new Map(st.entries.map(e=>[Number(e.id),e])),pending=new Set(st.dirty),cloudDeleted=new Set(remote.deleted.map(Number)),removed=new Set([...st.deleted,...cloudDeleted]),merged=new Map();
+        for(const e of remote.entries){const k=Number(e.id);if(removed.has(k))continue;const local=old.get(k);merged.set(k,pending.has(k)&&local?local:{...e,...(validPhoto(local?.photo)?{photo:local.photo}:{})});}
+        for(const e of st.entries){const k=Number(e.id);if(removed.has(k))continue;if(!merged.has(k)){merged.set(k,e);pending.add(k)}}
+        st.dirty=[...pending].filter(k=>!removed.has(k));st.entries=[...merged.values()];return st;
+      };
+      state=await accountTx(id,applyRemote);if(!current())return false;setState(state);refreshHistory();
+      const missing=state.entries.filter(e=>e.hasPhoto&&!validPhoto(e.photo)).map(e=>Number(e.id));
+      while(missing.length){if(!current())return false;const ids=missing.splice(0,10),r=await api("myPhotos",{ids},account);
+        if(!Array.isArray(r.photos))throw Error("No se pudieron recuperar las fotos");
+        state=await accountTx(id,st=>{const photos=new Map(r.photos.filter(x=>validPhoto(x.photo)).map(x=>[Number(x.id),x.photo]));for(const e of st.entries)if(!e.photo&&photos.has(Number(e.id)))e.photo=photos.get(Number(e.id));return st});
+        if(!current())return false;setState(state);
+        if(ids.some(k=>!r.photos.some(p=>Number(p.id)===k&&validPhoto(p.photo))))throw Error("Hay fotos pendientes de recuperar");
+      }
+      if(current()){syncMessage="";warn();refreshHistory();if(state.dirty.length||state.deleted.length)queueSync()}
+      return true;
+    }catch(e){if(current()){syncMessage=navigator.onLine?"No se pudo sincronizar · Tus cambios siguen guardados. "+e.message:"Sin conexión · Tus cambios se sincronizarán al volver internet.";warn()}return false}
+  })();
+  try{return await syncRun}finally{syncRun=null}
+}
+window.addEventListener("online",()=>{syncMessage="";warn();queueSync()});
+window.addEventListener("offline",()=>{syncMessage="";warn()});
+window.addEventListener("focus",()=>queueSync());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)queueSync()});
+setInterval(()=>{if(!document.hidden&&navigator.onLine)queueSync()},30000);
 function setErr(m){$("#gerr").innerHTML=m?`<div class="err">${esc(m)}</div>`:""}
 function range(per,off){
   const d=new Date();d.setHours(12,0,0,0);let s,e,label;
@@ -527,7 +627,7 @@ function drawAuth(){
 }
 $("#authCard").addEventListener("click",e=>{
   const t=e.target.closest("[data-am]");if(t){aMode=t.dataset.am;drawAuth();return}
-  if(e.target.id==="aother"){me=null;saveMe();aMode="login";drawAuth()}
+  if(e.target.id==="aother"){me=null;saveMe();activeState=null;log=[];ready=false;aMode="login";drawAuth()}
 });
 $("#authCard").addEventListener("submit",async e=>{
   e.preventDefault();const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;$("#aerr").textContent="";
@@ -537,27 +637,41 @@ $("#authCard").addEventListener("submit",async e=>{
     if(aMode==="register"){const name=$("#aname").value.trim();if(!name)throw new Error("Poné tu nombre");r=await api("register",{name,email,password})}
     else if(aMode==="secure")r=await api("setLogin",{email,password});
     else r=await api("login",{email,password});
-    me={id:r.id,token:r.token,name:r.name,email:r.email};saveMe();
-    if(aMode==="login"){try{const m=await api("me");const ids=new Set(log.map(l=>l.id));(m.entries||[]).forEach(l=>{if(l&&l.date&&l.drink&&!ids.has(l.id))log.push(l)});save()}catch(x){}}
-    await doSync();
-    $("#auth").hidden=true;hello();drawTiles();drawList();toast(aMode==="register"?"¡Cuenta creada!":"Hola, "+me.name);
+    let unassigned=[];if(!me){try{unassigned=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}}
+    const legacy=Array.isArray(unassigned)&&unassigned.length&&confirm("Hay registros anteriores sin cuenta en este dispositivo. ¿Importarlos a esta cuenta?")?unassigned:[];
+    me={id:r.id,token:r.token,name:r.name,email:r.email};saveMe();ready=false;
+    await openAccount(me.id);ready=true;
+    if(legacy.length){await updateLocal(st=>{for(const e of legacy)if(!st.entries.some(x=>Number(x.id)===Number(e.id)))putEntry(st,e);return st});localStorage.removeItem(K)}
+    $("#auth").hidden=true;hello();refreshHistory();toast(aMode==="register"?"¡Cuenta creada!":"Hola, "+me.name);
+    queueSync();
+    if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
     G.list=null;G.cur=null;G.data=null;
     if(G.pendingJoin||!$("#v-gr").hidden)show("gr");
   }catch(err){$("#aerr").textContent=err.message;btn.disabled=false}
 });
 $("#logoutBtn").onclick=async()=>{
   $("#sheet").hidden=true;
-  if(!confirm("¿Cerrar sesión? Tus tragos quedan en tu cuenta, pero las fotos son locales y se borrarán de este dispositivo. Descargá un backup antes si querés conservarlas."))return;
-  await doSync();try{await api("logout")}catch(x){}
-  resetPhoto();me=null;saveMe();log=[];save();G.list=null;G.cur=null;G.data=null;drawTiles();drawList();show("log");aMode="login";gate();
+  if(!confirm("¿Cerrar sesión? Los cambios pendientes quedan guardados en este dispositivo y se sincronizarán cuando vuelvas a entrar con esta cuenta. Para entrar de nuevo necesitás internet."))return;
+  const account=me;ready=false;clearTimeout(syncT);
+  // Do not erase local account data, including unsent photos.
+  me=null;saveMe();activeState=null;log=[];syncMessage="";warn();resetPhoto();G.list=null;G.cur=null;G.data=null;drawTiles();drawList();show("log");aMode="login";gate();
+  if(navigator.onLine)api("logout",{},account).catch(()=>{});
 };
 
 /* ---------- Arranque ---------- */
-drawTiles();drawPlaces();drawWhen();drawList();warn();hello();
-{const m=location.hash.match(/^#join-([A-Z0-9]{4,8})$/i);if(m){G.pendingJoin=m[1].toUpperCase();history.replaceState(null,"",location.pathname);show("gr")}}
-gate();
-if(me)queueSync();
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||!had)return;rl=true;location.reload()})}
+async function boot(){
+  const legacy=log;log=[];
+  drawTiles();drawPlaces();drawWhen();drawList();warn();hello();
+  $("#add").disabled=true;
+  if(me){try{await openAccount(me.id,legacy);localStorage.removeItem(K);ready=true}catch(e){storageOk=false;warn();toast("No se pudo abrir el historial local")}}
+  else ready=false;
+  $("#add").disabled=false;
+  gate();
+  {const m=location.hash.match(/^#join-([A-Z0-9]{4,8})$/i);if(m){G.pendingJoin=m[1].toUpperCase();history.replaceState(null,"",location.pathname);show("gr")}}
+  if(me&&ready)queueSync();
+}
+boot();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||!had)return;rl=true;toast("Actualización disponible. Cerrá y abrí la app para aplicarla.")})}
 }
 </script>
 </body>
