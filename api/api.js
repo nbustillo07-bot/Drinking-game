@@ -63,6 +63,14 @@ async function newSession(id, ph) {
   return token;
 }
 
+function cleanPrefs(p){
+ const name=(v,n)=>typeof v==='string'?v.normalize('NFC').trim().replace(/\s+/g,' ').slice(0,n):'';
+ const unique=(a,n,max)=>{const seen=new Set();return (Array.isArray(a)?a:[]).map(x=>name(x,n)).filter(x=>x&&!['otro','+ otro','__otro'].includes(x.toLowerCase())&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase())).slice(0,max)};
+ const drinks=unique(p?.drinks,60,30),places=unique(p?.places,100,30);
+ const measures=(Array.isArray(p?.measures)?p.measures:[]).slice(0,30).flatMap(v=>{const d=name(v?.drink,60);const sizes=(Array.isArray(v?.sizes)?v.sizes:[]).slice(0,8).flatMap(x=>{const n=name(x?.[0],30),m=Number(x?.[1]);return n&&Number.isInteger(m)&&m>=10&&m<=5000?[[n,m]]:[]});return d&&sizes.length?[{drink:d,sizes}]:[]});
+ return {drinks,places,measures,dismissed:unique(p?.dismissed,60,100)};
+}
+
 function cleanEntries(list) {
   if (!Array.isArray(list)) fail(400, "Registros inválidos");
   return list.slice(0, 20000).flatMap(e => {
@@ -235,7 +243,7 @@ const actions = {
       local fc=redis.call('GET','friendCode:'..id); if fc then redis.call('DEL','friendLookup:'..fc) end
       if redis.call('GET','email:'..u.email)==id then redis.call('DEL','email:'..u.email) end
       redis.call('DEL','tries:'..u.email,KEYS[1],KEYS[2],KEYS[3])
-      for _,prefix in ipairs({'user:','ug:','friends:','friendCode:','mine:','entries:','photos:','deleted:','sharedSent:','shareOpt:','resetDone:'}) do redis.call('DEL',prefix..id) end
+      for _,prefix in ipairs({'user:','ug:','friends:','friendCode:','mine:','entries:','photos:','deleted:','sharedSent:','shareOpt:','resetDone:','prefs:'}) do redis.call('DEL',prefix..id) end
       return 1
     `,3,'reset:'+hash(u.email),'resetRate:'+hash(u.email),'session:'+hash(b.token||''),b.id,u.ph);
     if(result!==1) fail(409,"No se pudo eliminar la cuenta");
@@ -412,12 +420,17 @@ const actions = {
     return { ok: true };
   },
 
+  async savePreferences(b) {
+    await auth(b);if(!b.prefs||typeof b.prefs!=="object")fail(400,"Preferencias inválidas");
+    const prefs=cleanPrefs(b.prefs);await r("SET","prefs:"+b.id,JSON.stringify(prefs));return {ok:true};
+  },
   async syncChanges(b) { return actions.sync(b); },
 
   async me(b) {
     const u = await auth(b);
     const [raw, deleted] = await r("EVAL", `return {redis.call('GET', KEYS[1]) or '[]', redis.call('SMEMBERS', KEYS[2])}`, 2, "mine:"+b.id, "deleted:"+b.id);
-    return { schema: 2, shareEnabled: (await r('GET','shareOpt:'+b.id)) !== 'off', name: u.name, entries: JSON.parse(raw), deleted: deleted.map(Number) };
+    const prefRaw=await r("GET","prefs:"+b.id);
+    return { schema: 2, prefs:prefRaw?JSON.parse(prefRaw):null, shareEnabled: (await r('GET','shareOpt:'+b.id)) !== 'off', name: u.name, entries: JSON.parse(raw), deleted: deleted.map(Number) };
   },
 
   async myPhotos(b) {
