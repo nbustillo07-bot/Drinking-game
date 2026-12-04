@@ -81,7 +81,9 @@ function fullEntries(list) {
     if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))) return [];
     const q = Math.round(Number(e.qty)), ml = Math.round(Number(e.ml));
     if (!(q >= 1 && q <= 100) || !String(e.drink || "").trim()) return [];
-    const o = { id: Number(e.id) || 0, date: e.date, time: /^\d{2}:\d{2}$/.test(String(e.time)) ? e.time : "", drink: s(e.drink, 60).trim(), qty: q, place: s(e.place, 100) };
+    const id = Number(e.id);
+    if (!Number.isSafeInteger(id) || id <= 0 || id >= 1e14) return [];
+    const o = { id, date: e.date, time: /^\d{2}:\d{2}$/.test(String(e.time)) ? e.time : "", drink: s(e.drink, 60).trim(), qty: q, place: s(e.place, 100) };
     if (ml >= 10 && ml <= 5000) o.ml = ml;
     return [o];
   });
@@ -138,19 +140,73 @@ const actions = {
     return { name };
   },
 
+  // Merge only explicit changes. Legacy clients sending full snapshots can add,
+  // but cannot erase history or resurrect an explicitly deleted entry.
   async sync(b) {
     await auth(b);
-    const e = cleanEntries(b.entries);
-    await r("SET", "entries:" + b.id, JSON.stringify(e));
-    await r("SET", "mine:" + b.id, JSON.stringify(fullEntries(b.entries)));
-    return { ok: true, count: e.length };
+    if (!Array.isArray(b.entries)) fail(400, "Registros inválidos");
+    const changes = fullEntries(b.entries);
+    if (changes.length !== b.entries.length) fail(400, "Hay registros inválidos en el historial");
+    const deletes = b.deleted === undefined ? [] : b.deleted;
+    if (!Array.isArray(deletes) || deletes.length > 20000 || deletes.some(v => !Number.isSafeInteger(v) || v <= 0 || v >= 1e14)) fail(400, "Borrados inválidos");
+    const photos = [];
+    for (let i = 0; i < changes.length; i++) {
+      const photo = b.entries[i].photo;
+      if (photo !== undefined) {
+        if (typeof photo !== "string" || photo.length > 90000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(photo)) fail(400, "Foto inválida");
+        photos.push([String(changes[i].id), photo]);
+      }
+    }
+    // One Redis transaction: private history, private photos, public summaries and tombstones.
+    const result = await r("EVAL", `
+      local function idkey(x) return string.format('%.0f', tonumber(x)) end
+      local old = cjson.decode(redis.call('GET', KEYS[1]) or '[]')
+      local map = {}
+      for _, e in ipairs(old) do map[idkey(e.id)] = e end
+      local changes = cjson.decode(ARGV[1]); local deletes = cjson.decode(ARGV[2]); local photos = cjson.decode(ARGV[3])
+      local removed = {}; for _, id in ipairs(deletes) do removed[idkey(id)] = true; map[idkey(id)] = nil end
+      for _, e in ipairs(changes) do
+        local k = idkey(e.id)
+        if not removed[k] and redis.call('SISMEMBER', KEYS[3], k) == 0 then
+          if map[k] and map[k].hasPhoto then e.hasPhoto = true end
+          map[k] = e
+        end
+      end
+      for _, p in ipairs(photos) do if map[p[1]] then map[p[1]].hasPhoto = true end end
+      local list, summary = {}, {}
+      for _, e in pairs(map) do
+        table.insert(list,e)
+        local row = {e.date,e.drink,e.qty}; if e.ml then table.insert(row,e.ml) end
+        table.insert(summary,row)
+      end
+      if #list > 20000 then return 'limit' end
+      local privateJson = #list == 0 and '[]' or cjson.encode(list)
+      local publicJson = #summary == 0 and '[]' or cjson.encode(summary)
+      -- Check limits before writes; photo values are bounded individually.
+      if #privateJson > 3500000 or #publicJson > 3500000 then return 'limit' end
+      for k, _ in pairs(removed) do redis.call('SADD',KEYS[3],k); redis.call('HDEL',KEYS[4],k) end
+      for _, p in ipairs(photos) do if map[p[1]] then redis.call('HSET',KEYS[4],p[1],p[2]) end end
+      redis.call('SET',KEYS[1],privateJson); redis.call('SET',KEYS[2],publicJson)
+      return 'ok'
+    `, 4, "mine:"+b.id, "entries:"+b.id, "deleted:"+b.id, "photos:"+b.id, JSON.stringify(changes), JSON.stringify(deletes), JSON.stringify(photos));
+    if (result !== "ok") fail(400, "El historial llegó al límite de almacenamiento del servidor. Tus cambios siguen en el dispositivo.");
+    return { ok: true };
   },
 
-  // Para pasar la cuenta a otro teléfono o a la app instalada
+  async syncChanges(b) { return actions.sync(b); },
+
   async me(b) {
     const u = await auth(b);
-    const mine = JSON.parse((await r("GET", "mine:" + b.id)) || "[]");
-    return { name: u.name, entries: mine };
+    const [raw, deleted] = await r("EVAL", `return {redis.call('GET', KEYS[1]) or '[]', redis.call('SMEMBERS', KEYS[2])}`, 2, "mine:"+b.id, "deleted:"+b.id);
+    return { schema: 2, name: u.name, entries: JSON.parse(raw), deleted: deleted.map(Number) };
+  },
+
+  async myPhotos(b) {
+    await auth(b);
+    if (!Array.isArray(b.ids) || b.ids.length > 10 || b.ids.some(v => !Number.isSafeInteger(v) || v <= 0 || v >= 1e14)) fail(400, "Fotos inválidas");
+    if (!b.ids.length) return { photos: [] };
+    const values = await r("HMGET", "photos:"+b.id, ...b.ids.map(String));
+    return { photos: b.ids.map((id,i) => ({id, photo: values[i]})).filter(x => x.photo) };
   },
 
   async myGroups(b) {
