@@ -86,11 +86,11 @@ label.l{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14p
 .dock button.on{background:var(--yel);color:var(--ink)}
 .sheet,.over{position:fixed;inset:0;z-index:10}
 .sheet{background:rgba(22,17,14,.55);display:flex;align-items:flex-end;justify-content:center}
-.sheet>div{background:var(--card);color:var(--fg);width:100%;max-width:540px;border:2px solid var(--line);border-radius:14px 14px 0 0;padding:18px 16px calc(var(--bot) + 18px)}
+.sheet>div{max-height:calc(100dvh - var(--top) - 12px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--fg);width:100%;max-width:540px;border:2px solid var(--line);border-radius:14px 14px 0 0;padding:18px 16px calc(var(--bot) + 18px)}
 .mi{display:block;width:100%;border:0;border-bottom:1px dashed var(--mut);background:none;color:inherit;font:700 17px Archivo,sans-serif;padding:15px 4px;cursor:pointer;text-align:left}.mi:hover{opacity:.95}
 .mi:last-child{border-bottom:0}
 .mi span{color:var(--mut);font-weight:600;font-size:13px;display:block;margin-top:2px}.mi.close-action{margin-top:14px;border:2px solid var(--ink);border-bottom:2px solid var(--ink)!important;border-radius:8px;background:var(--yel);color:var(--ink);text-align:center;font:800 18px Archivo,sans-serif;padding:14px 16px;box-shadow:4px 4px 0 var(--ink)}.mi.close-action span{display:none}.mi.close-action:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-.over{background:var(--ink);color:var(--paper);overflow-y:auto;padding:calc(var(--top) + 14px) 14px calc(var(--bot) + 30px)}
+.menu-link{display:flex;align-items:center;gap:12px}.menu-link>div{flex:1;overflow-wrap:anywhere}.menu-link>svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.menu-link>b{font-size:26px;line-height:1}.settings-label{font:400 18px Anton,Impact,sans-serif;text-transform:uppercase;margin:18px 0 0}.settings-status{cursor:default}.settings-status:hover{opacity:1}.over{background:var(--ink);color:var(--paper);overflow-y:auto;padding:calc(var(--top) + 14px) 14px calc(var(--bot) + 30px)}
 .over .in{max-width:540px;margin:0 auto}
 .over select{background:#2a221d;color:var(--paper);border-color:#4a3d34}
 .hero{background:var(--red);border:2px solid var(--paper);border-radius:6px;padding:20px;margin:14px 0;box-shadow:5px 5px 0 var(--yel)}
@@ -154,6 +154,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 [hidden]{display:none!important}
 
 .wr-select{display:flex;gap:8px;margin-bottom:12px}.wr-select select{flex:1;min-width:0}.wr-progress{display:flex;gap:5px;margin:14px 0 8px}.wr-progress button{flex:1;border:0;border-radius:4px;height:8px;background:#51443b;cursor:pointer;padding:0}.wr-progress button.on{background:var(--yel)}.wr-story{min-height:330px;border:2px solid var(--paper);border-radius:12px;padding:22px 16px;background:#221b17;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}.wr-story .hero{margin:0 4px 12px 0}.wr-story h2{font:400 32px Anton,Impact,sans-serif;margin:0 0 16px;color:var(--yel);text-transform:uppercase}.wr-story .st b{font-size:clamp(22px,6vw,36px)}.wr-story .blk{margin:0 0 12px}.wr-nav{display:flex;gap:10px;margin-top:14px}.wr-nav button{flex:1;min-height:48px;border:2px solid var(--paper);border-radius:8px;background:var(--yel);color:var(--ink);font:800 15px Archivo,sans-serif;cursor:pointer}.wr-nav button:disabled{opacity:.35}.wr-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wr-memory{border:1px solid #65584d;background:#2a221d;color:var(--paper);border-radius:8px;overflow:hidden;padding:0;text-align:left;cursor:pointer;font:inherit}.wr-memory img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.wr-memory span{display:block;padding:8px;font-size:13px}.wr-memory small{display:block;color:#cbbfb3;margin-top:4px}.wr-kicker{color:#cbbfb3;font-size:13px;margin-bottom:12px}#photoView{z-index:12}
+.history-more{display:block;width:100%;margin-top:12px;min-height:44px;padding:10px 12px;background:var(--yel);color:var(--ink);border:2px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);font:800 15px Archivo,sans-serif;cursor:pointer}.history-more:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 </style>
 </head>
 <body>
@@ -206,14 +207,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   <button id="t-gr" data-v="gr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.3c2.3.2 4 1.7 4.5 4.7"/></svg>Grupos</button>
 </div></nav>
 
-<div class="sheet" id="sheet" hidden><div role="dialog" aria-label="Menú">
-  <button class="mi" id="openWr">Mi Wrapped<span>Tus recuerdos del mes y del año</span></button>
-  <button class="mi" id="exp">Descargar backup<span>Guardá tus tragos en un archivo</span></button>
-  <label class="mi" for="imp" style="display:block">Cargar backup<span>Recuperá tus tragos desde un archivo</span></label>
-  <input id="imp" type="file" accept=".json,application/json" hidden>
-    <button class="mi" id="renameBtn" hidden>Cambiar mi nombre<span id="renameSub"></span></button>
-  <button class="mi" id="logoutBtn" hidden>Cerrar sesión<span id="logoutSub"></span></button>
-  <button class="mi close-action" id="closeSheet">Cerrar</button>
+<div class="sheet" id="sheet" hidden><div role="dialog" aria-modal="true" aria-labelledby="menuHeading">
+  <div id="menuMain">
+    <h2 class="h" id="menuHeading">Menú principal</h2>
+    <button class="mi menu-link" id="openWr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9M12 16V4M18 16v-5"/></svg><div>Mi Wrapped<span>Tus recuerdos del mes y del año</span></div><b aria-hidden="true">›</b></button>
+    <button class="mi menu-link" id="openSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="8"/></svg><div>Configuración<span>Tu perfil y tus datos</span></div><b aria-hidden="true">›</b></button>
+    <button class="mi menu-link" id="logoutBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M10 12h10m-4-4 4 4-4 4"/></svg><div>Cerrar sesión<span id="logoutSub"></span></div></button>
+    <button class="mi close-action" id="closeSheet">Cerrar</button>
+  </div>
+  <div id="menuSettings" hidden>
+    <button type="button" class="group-back" id="settingsBack">← Atrás</button>
+    <h2 class="h" id="settingsHeading" tabindex="-1">Configuración</h2>
+    <h3 class="settings-label">Mi perfil</h3>
+    <button class="mi menu-link" id="renameBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><div>Cambiar mi nombre<span id="renameSub"></span></div></button>
+    <h3 class="settings-label">Mis datos</h3>
+    <div class="mi menu-link settings-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-1-10 6 6 0 0 1 11-2 6 6 0 0 1 1 12H7"/><path d="m9 12 3 3 4-4"/></svg><div>Sincronización automática<span id="settingsSync" role="status">Tus registros están asociados a tu cuenta.</span></div></div>
+    <button class="mi menu-link" id="exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><div>Descargar backup<span>Guardá una copia de tus recuerdos.</span></div></button>
+    <button class="mi menu-link" id="importBackup" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><div>Cargar backup<span>Recuperá tus registros anteriores.</span></div></button>
+    <input id="imp" type="file" accept=".json,application/json" hidden>
+  </div>
 </div></div>
 
 <div class="over" id="wrapView" hidden><div class="in">
@@ -319,6 +331,7 @@ function warn(){
   }else if(pending){
     tone="pending";title="Pendiente";msg=`${pending} cambio${pending===1?"":"s"} pendiente${pending===1?"":"s"} de sincronización.`;
   }
+  $("#settingsSync").textContent=msg||"Tus registros están asociados a tu cuenta.";
   $("#warn").innerHTML=msg?`<div class="notice ${tone}" role="status"><span class="dotx" aria-hidden="true"></span><div><strong>${esc(title)}</strong>${esc(msg)}</div></div>`:"";
 }
 function hello(){$("#hello").textContent=me?"Hola, "+me.name:"Anotá lo que tomás";$("#renameBtn").hidden=!me;$("#logoutBtn").hidden=!me;if(me){$("#renameSub").textContent="Ahora sos "+me.name;$("#logoutSub").textContent=me.email||""}}
@@ -362,14 +375,16 @@ $("#drinkPhoto").onchange=async e=>{
   finally{URL.revokeObjectURL(url);if(job===photoJob)$("#add").disabled=false}
 };
 $("#closePhoto").onclick=()=>{$("#photoView").hidden=true;$("#fullPhoto").removeAttribute("src")};
+let historyExpanded=false;
 function drawList(){
-  const L=[...log].sort((a,b)=>b.date.localeCompare(a.date)||String(b.time||"").localeCompare(String(a.time||""))||b.id-a.id).slice(0,25);
-  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?L.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small></div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="x" data-x="${esc(l.id)}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>');
+  const L=[...log].sort((a,b)=>b.date.localeCompare(a.date)||String(b.time||"").localeCompare(String(a.time||""))||b.id-a.id);
+  const visible=historyExpanded?L:L.slice(0,3);
+  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?visible.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small></div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="x" data-x="${esc(l.id)}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>')+(L.length>3?`<button type="button" class="history-more" data-history-toggle aria-expanded="${historyExpanded}">${historyExpanded?"Ver menos ↑":"Ver más ↓ ("+(L.length-3)+")"}</button>`:"");
 }
 $("#tiles").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;size=0;if(b.dataset.d==="__otro"){otro=true;drawTiles();$("#otro").focus()}else{otro=false;sel=b.dataset.d;drawTiles()}});
 $("#sizes").addEventListener("click",e=>{const b=e.target.closest("[data-sz]");if(!b)return;size=b.dataset.sz==="o"?"o":Number(b.dataset.sz);drawSizes();if(size==="o")$("#ml-other").focus()});
 $("#places").addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(!b)return;place=b.dataset.pl;drawPlaces();if(place==="Otro")$("#place-other").focus()});
-$("#list").addEventListener("click",async e=>{const ph=e.target.closest("[data-photo]");if(ph){const l=log.find(l=>String(l.id)===ph.dataset.photo);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-x]");if(!b)return;const id=Number(b.dataset.x);try{await updateLocal(st=>{st.entries=st.entries.filter(l=>Number(l.id)!==id);st.dirty=st.dirty.filter(x=>x!==id);st.deleted=[...new Set([...st.deleted,id])];return st});toast("Trago borrado")}catch(err){toast(err.message)}});
+$("#list").addEventListener("click",async e=>{if(e.target.closest("[data-history-toggle]")){historyExpanded=!historyExpanded;drawList();if(!historyExpanded)$("#list").scrollIntoView({block:"nearest"});return}const ph=e.target.closest("[data-photo]");if(ph){const l=log.find(l=>String(l.id)===ph.dataset.photo);if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-x]");if(!b)return;const id=Number(b.dataset.x);try{await updateLocal(st=>{st.entries=st.entries.filter(l=>Number(l.id)!==id);st.dirty=st.dirty.filter(x=>x!==id);st.deleted=[...new Set([...st.deleted,id])];return st});toast("Trago borrado")}catch(err){toast(err.message)}});
 $("#m").onclick=()=>{qty=Math.max(1,qty-1);$("#qty").textContent=qty};
 $("#p").onclick=()=>{qty=Math.min(50,qty+1);$("#qty").textContent=qty};
 $("#whenBtn").onclick=()=>{customWhen=!customWhen;$("#dtBox").hidden=!customWhen;$("#whenBtn").textContent=customWhen?"Usar ahora":"Cambiar";drawWhen()};
@@ -395,7 +410,15 @@ $("#add").onclick=async()=>{
 setInterval(()=>{if(!customWhen)drawWhen()},30000);
 
 /* ---------- Menú y Wrapped ---------- */
-$("#menuBtn").onclick=()=>{$("#sheet").hidden=false};
+function menuPage(settings=false){
+  $("#menuMain").hidden=settings;$("#menuSettings").hidden=!settings;
+  $("#sheet").firstElementChild.setAttribute("aria-labelledby",settings?"settingsHeading":"menuHeading");
+  $("#sheet").firstElementChild.scrollTop=0;
+}
+$("#menuBtn").onclick=()=>{menuPage();$("#sheet").hidden=false};
+$("#openSettings").onclick=()=>{menuPage(true);$("#settingsHeading").focus()};
+$("#settingsBack").onclick=()=>{menuPage();$("#openSettings").focus()};
+$("#importBackup").onclick=()=>$("#imp").click();
 $("#closeSheet").onclick=()=>{$("#sheet").hidden=true};
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("#sheet").hidden=true});
 $("#openWr").onclick=()=>{$("#sheet").hidden=true;$("#wrapView").hidden=false;document.body.style.overflow="hidden";drawYears();drawWrapMonths();drawWrapped()};
@@ -643,7 +666,7 @@ function drawAuth(){
 }
 $("#authCard").addEventListener("click",e=>{
   const t=e.target.closest("[data-am]");if(t){aMode=t.dataset.am;drawAuth();return}
-  if(e.target.id==="aother"){me=null;saveMe();activeState=null;log=[];ready=false;aMode="login";drawAuth()}
+  if(e.target.id==="aother"){me=null;saveMe();activeState=null;log=[];historyExpanded=false;ready=false;aMode="login";drawAuth()}
 });
 $("#authCard").addEventListener("submit",async e=>{
   e.preventDefault();const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;$("#aerr").textContent="";
