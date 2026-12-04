@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35843869/README.md)
+[README.md](https://github.com/user-attachments/files/35844409/README.md)
 # Drinking Wrapped
 
 Web app (PWA) para registrar tragos, ver tu Wrapped mensual y anual y competir con grupos de amigos
@@ -37,3 +37,12 @@ Desde Mi Wrapped se elige año y mes o resumen anual. Las historias se navegan c
 - Si el propietario sale, el integrante con mayor antigüedad registrada hereda la propiedad, aunque no sea admin. Los demás roles se conservan. Si queda vacío, se elimina el grupo.
 - Los ingresos nuevos guardan un orden de ingreso en el servidor; los miembros anteriores a v22 no tenían ese dato y tienen prioridad sobre los nuevos, con desempate estable por ID. Salir o ser expulsado elimina la antigüedad.
 - Propietario y admins pueden renombrar el grupo (hasta 30 caracteres); el código de invitación no cambia.
+
+### v25 — Tragos compartidos
+Seleccioná hasta 20 acompañantes de grupos en común. La API verifica pertenencia y preferencia de recepción al sincronizar; acredita una sola vez por ID de registro, sin aceptación individual. Cada usuario puede borrar su copia sin modificar las demás. Se comparte fecha, hora, bebida, cantidad, tamaño y lugar; las fotos siguen privadas. La lista de compañeros se guarda localmente para usar offline. Si alguien abandona el grupo o desactiva la recepción antes de sincronizar, no recibe el registro. La opción de recepción se cambia con conexión. Las cargas independientes de dos usuarios no se deduplican automáticamente: pueden corresponder a consumos distintos.
+
+### v26 — Acompañantes personalizados
+En ¿Con quién? → + Otro se pueden ingresar nombres sin cuenta. Se guardan en el historial privado y cuentan en ambos Wrapped; no se acreditan a terceros ni se envían a otros acompañantes. Funcionan offline y se sincronizan con la cuenta. Los nombres personalizados se agrupan sin distinguir mayúsculas; no se vinculan automáticamente con cuentas reales.
+
+### v27 — Compañía sin acreditación automática
+Elegir acompañantes solo registra compañía. Los botones individuales «Sumar a» están desactivados al comenzar cada registro y son opcionales. El servidor valida pertenencia y recepción antes de acreditar. Los nombres personalizados nunca reciben créditos. Los registros anteriores no se modifican; las solicitudes pendientes de versiones anteriores mantienen su comportamiento. Desplegar API y frontend juntos.
