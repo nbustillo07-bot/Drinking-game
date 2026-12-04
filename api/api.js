@@ -31,14 +31,16 @@ function fail(status, msg) { const e = new Error(msg); e.status = status; throw 
 async function auth(b) {
   if (b.token) {
     if (!/^[a-f0-9]{48}$/.test(String(b.token))) fail(401, "Sesión vencida, entrá de nuevo");
-    const id = await r("GET", "session:" + hash(b.token));
-    if (!id) fail(401, "Sesión vencida, entrá de nuevo");
-    b.id = id;
+    const session = await r("GET", "session:" + hash(b.token));
+    if (!session) fail(401, "Sesión vencida, entrá de nuevo");
+    const [id, fingerprint] = String(session).split(":");
+    b.id = id; b.fingerprint = fingerprint;
   } else {
     if (!/^[a-f0-9]{24}$/.test(String(b.id || ""))) fail(401, "Usuario inválido");
   }
   const u = JSON.parse((await r("GET", "user:" + b.id)) || "null");
   if (!u) fail(401, "Usuario inválido");
+  if (b.token && (b.fingerprint ? b.fingerprint !== hash(u.ph) : await r("GET", "resetDone:"+b.id))) fail(401,"Sesión vencida, entrá de nuevo");
   if (!b.token && (!u.sh || u.sh !== hash(b.secret))) fail(401, "Usuario inválido");
   return u;
 }
@@ -55,9 +57,9 @@ function validCreds(email, pw) {
   if (!okEmail(email)) fail(400, "Ese mail no parece válido");
   if (String(pw || "").length < 6) fail(400, "La contraseña tiene que tener al menos 6 caracteres");
 }
-async function newSession(id) {
+async function newSession(id, ph) {
   const token = hex(24);
-  await r("SET", "session:" + hash(token), id);
+  await r("SET", "session:" + hash(token), id+":"+hash(ph));
   return token;
 }
 
@@ -112,7 +114,7 @@ const actions = {
     if (!(await r("SET", "email:" + email, id, "NX"))) fail(409, "Ese mail ya tiene una cuenta. Entrá con tu contraseña.");
     const salt = hex(16);
     await r("SET", "user:" + id, JSON.stringify({ name, email, salt, ph: hashPw(b.password, salt) }));
-    return { id, token: await newSession(id), name, email };
+    return { id, token: await newSession(id, hashPw(b.password,salt)), name, email };
   },
 
   async login(b) {
@@ -125,7 +127,71 @@ const actions = {
     const u = id ? JSON.parse((await r("GET", "user:" + id)) || "null") : null;
     if (!u || !checkPw(b.password, u)) fail(401, "Mail o contraseña incorrectos");
     await r("DEL", k);
-    return { id, token: await newSession(id), name: u.name, email };
+    return { id, token: await newSession(id,u.ph), name: u.name, email };
+  },
+
+  async requestReset(b) {
+    const email=cleanEmail(b.email);
+    if(!okEmail(email)) fail(400,"Ese mail no parece válido");
+    if(!process.env.RESEND_API_KEY || !process.env.RESET_FROM_EMAIL) fail(503,"La recuperación por correo todavía no está configurada");
+    const result={ok:true};
+    if(!await r("SET","resetRate:"+hash(email),"1","NX","EX",120)) return result;
+    const count=await r("EVAL",`local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],3600) end; return n`,1,"resetGlobal");
+    if(count>100) return result;
+    const id=await r("GET","email:"+email); if(!id) return result;
+    const token=hex(16);
+    const key="reset:"+hash(email);
+    await r("SET",key,JSON.stringify({id,hash:hash(token)}),"EX",900);
+    try {
+      const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+process.env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:process.env.RESET_FROM_EMAIL,to:[email],subject:"Recuperá tu cuenta de Drinking Wrapped",text:"Tu código de recuperación es: "+token+". Vence en 15 minutos. Si no lo pediste, ignorá este correo."}),signal:AbortSignal.timeout(10000)});
+      if(!response.ok) throw Error("email delivery");
+    }catch(e){console.error("Password reset email delivery failed");}
+    return result;
+  },
+  async resetPassword(b) {
+    const email=cleanEmail(b.email),token=String(b.code||"").trim().toLowerCase(),pw=String(b.password||"");
+    if(!okEmail(email)||! /^[a-f0-9]{32}$/.test(token)||pw.length<8||pw.length>128) fail(400,"Revisá el correo, código y contraseña (8 a 128 caracteres)");
+    const salt=hex(16),ph=hashPw(pw,salt);
+    const result=await r("EVAL",`
+      local raw=redis.call('GET',KEYS[1]); if not raw then return 0 end
+      local reset=cjson.decode(raw); if reset.hash~=ARGV[1] then return 0 end
+      local uRaw=redis.call('GET','user:'..reset.id); if not uRaw then return 0 end
+      local u=cjson.decode(uRaw); if u.email~=ARGV[4] then return 0 end
+      u.salt=ARGV[2]; u.ph=ARGV[3]; u.sh=nil
+      redis.call('SET','user:'..reset.id,cjson.encode(u)); redis.call('SET','resetDone:'..reset.id,'1'); redis.call('DEL',KEYS[1],'tries:'..ARGV[4]); return 1
+    `,1,"reset:"+hash(email),hash(token),salt,ph,email);
+    if(result!==1) fail(400,"Código incorrecto o vencido"); return {ok:true};
+  },
+
+  async friends(b) {
+    await auth(b);
+    let code=await r("GET","friendCode:"+b.id);
+    if(!code){const candidate=hex(12); await r("SET","friendCode:"+b.id,candidate,"NX"); code=await r("GET","friendCode:"+b.id);}
+    await r("SET","friendLookup:"+code,b.id,"NX");
+    const friends=[];
+    for(const id of await r("SMEMBERS","friends:"+b.id)){
+      const u=JSON.parse(await r("GET","user:"+id)||"null"); if(u) friends.push({id,name:u.name});
+    }
+    return {code,friends:friends.sort((a,b)=>a.name.localeCompare(b.name))};
+  },
+  async addFriend(b) {
+    await auth(b); const code=String(b.code||"").trim().toLowerCase();
+    if(!/^[a-f0-9]{24}$/.test(code)) fail(400,"Código de amigo inválido");
+    const id=await r("GET","friendLookup:"+code);
+    if(!id||id===b.id) fail(400,"Código de amigo inválido");
+    const result=await r("EVAL",`if redis.call('GET',KEYS[3])~=ARGV[2] or redis.call('GET','friendCode:'..ARGV[2])~=ARGV[3] then return 'invalid' end
+      if redis.call('SISMEMBER',KEYS[1],ARGV[2])==1 then return 'ok' end
+      if redis.call('SCARD',KEYS[1])>=200 or redis.call('SCARD',KEYS[2])>=200 then return 'limit' end
+      redis.call('SADD',KEYS[1],ARGV[2]); redis.call('SADD',KEYS[2],ARGV[1]); return 'ok'`,3,"friends:"+b.id,"friends:"+id,"friendLookup:"+code,b.id,id,code);
+    if(result!=="ok") fail(400,"No se pudo agregar al amigo (código inválido o límite alcanzado)"); return {ok:true};
+  },
+  async removeFriend(b) {
+    await auth(b); const id=String(b.target||""); if(!/^[a-f0-9]{24}$/.test(id)) fail(400,"Usuario inválido");
+    await r("EVAL",`redis.call('SREM',KEYS[1],ARGV[2]); redis.call('SREM',KEYS[2],ARGV[1]); return 1`,2,"friends:"+b.id,"friends:"+id,b.id,id);return {ok:true};
+  },
+  async rotateFriendCode(b) {
+    await auth(b); const code=hex(12);
+    await r("EVAL",`local old=redis.call('GET',KEYS[1]); if old then redis.call('DEL','friendLookup:'..old) end; redis.call('SET',KEYS[1],ARGV[1]); redis.call('SET','friendLookup:'..ARGV[1],ARGV[2]); return 1`,1,"friendCode:"+b.id,code,b.id);return {code};
   },
 
   // Cuentas viejas (sin mail): les agrega mail y contraseña
@@ -137,7 +203,7 @@ const actions = {
     if (!(await r("SET", "email:" + email, b.id, "NX"))) fail(409, "Ese mail ya tiene otra cuenta. Entrá con ese mail.");
     u.email = email; u.salt = hex(16); u.ph = hashPw(b.password, u.salt); delete u.sh;
     await r("SET", "user:" + b.id, JSON.stringify(u));
-    return { id: b.id, token: await newSession(b.id), name: u.name, email };
+    return { id: b.id, token: await newSession(b.id,u.ph), name: u.name, email };
   },
 
   async logout(b) {
@@ -179,7 +245,13 @@ const actions = {
           if rawGroup and #members>0 then table.insert(groups,{code=code,name=cjson.decode(rawGroup).name,members=members}) end
         end
       end
-      return '{"people":'..(#out == 0 and '[]' or cjson.encode(out))..',"groups":'..(#groups == 0 and '[]' or cjson.encode(groups))..'}'
+      for _,id in ipairs(redis.call('SMEMBERS','friends:'..ARGV[1])) do
+        if not seen[id] and id~=ARGV[1] then
+          local raw=redis.call('GET','user:'..id)
+          if raw then seen[id]=true; table.insert(out,{id=id,name=cjson.decode(raw).name,canReceive=redis.call('GET','shareOpt:'..id)~='off'}) end
+        end
+      end
+      return '{"people":' ..(#out == 0 and '[]' or cjson.encode(out))..',"groups":'..(#groups == 0 and '[]' or cjson.encode(groups))..'}'
     `,1,'ug:'+b.id,b.id).then(raw=>JSON.parse(raw));
   },
   async sharePreference(b) {
@@ -218,6 +290,7 @@ const actions = {
       local peers={}; for _,code in ipairs(redis.call('SMEMBERS','ug:'..sender)) do
         if redis.call('SISMEMBER','gm:'..code,sender)==1 then for _,id in ipairs(redis.call('SMEMBERS','gm:'..code)) do peers[id]=true end end
       end
+      for _,id in ipairs(redis.call('SMEMBERS','friends:'..sender)) do peers[id]=true end
       local recipientMaps, recipientWrites = {}, {}
       local function encodeMap(m)
         local list,summary={},{}
