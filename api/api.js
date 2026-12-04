@@ -85,6 +85,7 @@ function fullEntries(list) {
     if (!Number.isSafeInteger(id) || id <= 0 || id >= 1e14) return [];
     const o = { id, date: e.date, time: /^\d{2}:\d{2}$/.test(String(e.time)) ? e.time : "", drink: s(e.drink, 60).trim(), qty: q, place: s(e.place, 100) };
     if (ml >= 10 && ml <= 5000) o.ml = ml;
+    if (typeof e.comment === "string" && e.comment.trim()) o.comment = e.comment.trim().slice(0,500);
     if (Array.isArray(e.companions)) {
       const ids = [...new Set(e.companions.map(p=>p?.id).filter(id=>typeof id==='string'&&/^[a-f0-9]{24}$/.test(id)))].slice(0,20);
       if(ids.length) o.companionIds=ids;
@@ -227,6 +228,7 @@ const actions = {
         if not removed[k] and redis.call('SISMEMBER', KEYS[3], k) == 0 then
           local prior=map[k]
           if prior and prior.hasPhoto then e.hasPhoto=true end
+          if prior and prior.comment and not e.comment then e.comment=prior.comment end
           if prior and prior.customCompanions and not e.customCompanions then e.customCompanions=prior.customCompanions end
           local selected={}; local seen={}
           for _,id in ipairs(e.companionIds or {}) do
