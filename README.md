@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35844796/README.md)
+[README.md](https://github.com/user-attachments/files/35845248/README.md)
 # Drinking Wrapped
 
 Web app (PWA) para registrar tragos, ver tu Wrapped mensual y anual y competir con grupos de amigos
@@ -50,3 +50,6 @@ Elegir acompañantes solo registra compañía. Los botones individuales «Sumar 
 
 ### v31 — Comentarios
 Campo opcional privado de hasta 500 caracteres por registro, disponible offline, en historial, backups y Wrapped. No se copia a cuentas de acompañantes ni a rankings grupales.
+
+### v32 — Grupos como acompañantes
+El selector permite seleccionar todos los integrantes de un grupo (excepto el propio usuario), sin duplicados y sin acreditar tragos automáticamente. Se conserva el límite de 20 acompañantes por registro; los grupos mayores se seleccionan individualmente. La lista se guarda localmente para uso offline tras sincronizar.
