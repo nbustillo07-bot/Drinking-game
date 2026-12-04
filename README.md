@@ -1,4 +1,4 @@
- [README.md](https://github.com/user-attachments/files/35871021/README.md)
+[README.md](https://github.com/user-attachments/files/35872968/README.md)
 # Drinking Wrapped
 
 Web app (PWA) para registrar tragos, ver tu Wrapped mensual y anual y competir con grupos de amigos
@@ -63,3 +63,6 @@ El selector permite seleccionar todos los integrantes de un grupo (excepto el pr
 
 ## v35
 Selector de mes centrado. Configuración permite eliminar la cuenta previa confirmación de contraseña y conexión. Elimina historial, fotos, comentarios, amistades y membresías; transfiere propiedad al miembro más antiguo. Los registros independientes de terceros y copias locales de otros dispositivos no se eliminan remotamente. Las sesiones antiguas quedan inválidas al eliminar el usuario.
+
+### v42 — Personalización
+Editar tragos y lugares desde sus títulos; ordenar, quitar, restaurar y agregar. Editar medidas para el trago seleccionado; sugerencias por bebida y por tres registros de un trago no incluido. Preferencias privadas en IndexedDB y Redis (`prefs:<id>`), con cola offline y sincronización de la última escritura recibida. No modifica registros históricos. Desplegar index.html, api/api.js y sw.js juntos.
