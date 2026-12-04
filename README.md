@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35843365/README.md)
+[README.md](https://github.com/user-attachments/files/35843869/README.md)
 # Drinking Wrapped
 
 Web app (PWA) para registrar tragos, ver tu Wrapped mensual y anual y competir con grupos de amigos
@@ -31,3 +31,9 @@ Desde Mi Wrapped se elige año y mes o resumen anual. Las historias se navegan c
 - Redis combina altas por ID y procesa borrados explícitos con marcas persistentes. Las fotos se guardan por separado y se entregan solo al dueño autenticado; los grupos siguen viendo únicamente sus resúmenes. Las versiones antiguas del cliente no pueden borrar registros por omisión, pero deben actualizarse para que sus borrados se sincronicen.
 - El cierre de sesión conserva el historial privado local de la cuenta y los cambios pendientes. Para recuperarlos, volver a entrar con la misma cuenta en ese dispositivo. No borrar datos del navegador antes de sincronizar o exportar un backup. Un borrado confirmado en la nube prevalece sobre una copia antigua.
 - La primera actualización debe probarse en dos dispositivos y con modo avión. Si el servidor antiguo ya sobrescribió datos, solo pueden recuperarse desde un dispositivo que aún los conserve o un backup. Revisar cuotas de almacenamiento y transferencia de Upstash por las fotos.
+
+
+### v22 — Grupos
+- Si el propietario sale, el integrante con mayor antigüedad registrada hereda la propiedad, aunque no sea admin. Los demás roles se conservan. Si queda vacío, se elimina el grupo.
+- Los ingresos nuevos guardan un orden de ingreso en el servidor; los miembros anteriores a v22 no tenían ese dato y tienen prioridad sobre los nuevos, con desempate estable por ID. Salir o ser expulsado elimina la antigüedad.
+- Propietario y admins pueden renombrar el grupo (hasta 30 caracteres); el código de invitación no cambia.
