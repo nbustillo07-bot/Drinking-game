@@ -85,9 +85,9 @@ label.l{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14p
 .sheet,.over{position:fixed;inset:0;z-index:10}
 .sheet{background:rgba(22,17,14,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet>div{background:var(--card);color:var(--fg);width:100%;max-width:540px;border:2px solid var(--line);border-radius:14px 14px 0 0;padding:18px 16px calc(var(--bot) + 18px)}
-.mi{display:block;width:100%;border:0;border-bottom:1px dashed var(--mut);background:none;color:inherit;font:700 17px Archivo,sans-serif;padding:15px 4px;cursor:pointer;text-align:left}
+.mi{display:block;width:100%;border:0;border-bottom:1px dashed var(--mut);background:none;color:inherit;font:700 17px Archivo,sans-serif;padding:15px 4px;cursor:pointer;text-align:left}.mi:hover{opacity:.95}
 .mi:last-child{border-bottom:0}
-.mi span{color:var(--mut);font-weight:600;font-size:13px;display:block;margin-top:2px}
+.mi span{color:var(--mut);font-weight:600;font-size:13px;display:block;margin-top:2px}.mi.close-action{margin-top:14px;border:2px solid var(--ink);border-bottom:2px solid var(--ink)!important;border-radius:8px;background:var(--yel);color:var(--ink);text-align:center;font:800 18px Archivo,sans-serif;padding:14px 16px;box-shadow:4px 4px 0 var(--ink)}.mi.close-action span{display:none}.mi.close-action:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .over{background:var(--ink);color:var(--paper);overflow-y:auto;padding:calc(var(--top) + 14px) 14px calc(var(--bot) + 30px)}
 .over .in{max-width:540px;margin:0 auto}
 .over select{background:#2a221d;color:var(--paper);border-color:#4a3d34}
@@ -137,7 +137,7 @@ tr.me td{font-weight:800}
 .inv a,.inv button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border:2px solid var(--ink);border-radius:6px;font:800 15px Archivo,sans-serif;text-decoration:none;cursor:pointer}
 .inv a{background:#1f9d55;color:#fff}
 .inv button{background:var(--paper);color:var(--ink)}
-.err{background:var(--yel);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-weight:700;font-size:14px}
+.notice{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--paper2);color:var(--fg);box-shadow:4px 4px 0 var(--ink);font-size:14px;line-height:1.35;font-weight:700}.notice strong{display:block;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}.notice .dotx{flex:none;width:12px;height:12px;border-radius:99px;border:2px solid var(--ink);margin-top:3px;background:var(--yel)}.notice.offline .dotx{background:var(--yel)}.notice.pending .dotx,.notice.sync .dotx{background:#79d983}.notice.warn .dotx{background:#ff9b54}.notice.error{background:var(--yel);color:var(--ink)}.notice.error .dotx{background:#ff6b57}.err{background:var(--yel);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-weight:700;font-size:14px}
 #toast{position:fixed;left:50%;bottom:calc(var(--bot) + 92px);transform:translateX(-50%) translateY(20px);background:var(--yel);color:var(--ink);border:2px solid var(--ink);font-weight:800;padding:10px 16px;border-radius:8px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
@@ -211,7 +211,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   <input id="imp" type="file" accept=".json,application/json" hidden>
     <button class="mi" id="renameBtn" hidden>Cambiar mi nombre<span id="renameSub"></span></button>
   <button class="mi" id="logoutBtn" hidden>Cerrar sesión<span id="logoutSub"></span></button>
-  <button class="mi" id="closeSheet">Cerrar<span>Versión 10</span></button>
+  <button class="mi close-action" id="closeSheet">Cerrar</button>
 </div></div>
 
 <div class="over" id="wrapView" hidden><div class="in">
@@ -303,8 +303,21 @@ function newEntryId(){const a=new Uint32Array(2);crypto.getRandomValues(a);retur
 function saveMe(){try{me?localStorage.setItem(MK,JSON.stringify(me)):localStorage.removeItem(MK)}catch(e){}hello()}
 function warn(){
   const pending=(activeState?.dirty.length||0)+(activeState?.deleted.length||0);
-  const msg=!storageOk?"No se pudo guardar en este dispositivo. Descargá un backup.":syncMessage||(!navigator.onLine?"Sin conexión · Podés seguir anotando tragos.":pending?`${pending} cambios pendientes de sincronizar`:"");
-  $("#warn").innerHTML=msg?`<div class="${storageOk?"mut":"err"}" style="padding:8px 0" role="status">${esc(msg)}</div>`:"";
+  let msg="", tone="", title="";
+  if(!storageOk){
+    tone="error";title="Guardado local";msg="No se pudo guardar en este dispositivo. Descargá un backup.";
+  }else if(syncMessage){
+    if(/^Sincronizando/.test(syncMessage)){tone="sync";title="Sincronizando";msg="Estamos subiendo tus cambios a tu cuenta.";}
+    else if(/^Sin conexión/.test(syncMessage)){tone="offline";title="Modo offline";msg="Podés seguir cargando tragos. Se sincronizan cuando vuelva internet.";}
+    else if(/^No se pudo sincronizar/.test(syncMessage)){tone="warn";title="Pendiente";msg="Tus cambios siguen guardados. Se van a sincronizar apenas vuelva a funcionar internet.";}
+    else if(/^Sesión vencida/.test(syncMessage)){tone="warn";title="Sesión vencida";msg="Tus tragos siguen guardados en este dispositivo. Volvé a iniciar sesión para sincronizarlos.";}
+    else {tone="pending";title="Estado";msg=syncMessage;}
+  }else if(!navigator.onLine){
+    tone="offline";title="Modo offline";msg="Podés seguir cargando tragos. Se sincronizan cuando vuelva internet.";
+  }else if(pending){
+    tone="pending";title="Pendiente";msg=`${pending} cambio${pending===1?"":"s"} pendiente${pending===1?"":"s"} de sincronización.`;
+  }
+  $("#warn").innerHTML=msg?`<div class="notice ${tone}" role="status"><span class="dotx" aria-hidden="true"></span><div><strong>${esc(title)}</strong>${esc(msg)}</div></div>`:"";
 }
 function hello(){$("#hello").textContent=me?"Hola, "+me.name:"Anotá lo que tomás";$("#renameBtn").hidden=!me;$("#logoutBtn").hidden=!me;if(me){$("#renameSub").textContent="Ahora sos "+me.name;$("#logoutSub").textContent=me.email||""}}
 
