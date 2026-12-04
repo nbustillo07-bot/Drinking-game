@@ -159,20 +159,28 @@ const actions = {
   async companions(b) {
     await auth(b);
     return await r("EVAL", `
-      local seen, out = {}, {}
+      local seen, out, groups = {}, {}, {}
       for _, code in ipairs(redis.call('SMEMBERS', KEYS[1])) do
         if redis.call('SISMEMBER','gm:'..code,ARGV[1]) == 1 then
+          local rawGroup=redis.call('GET','group:'..code)
+          local members={}
           for _, id in ipairs(redis.call('SMEMBERS','gm:'..code)) do
-            if id ~= ARGV[1] and not seen[id] then
-              seen[id]=true
+            if id ~= ARGV[1] then
               local raw=redis.call('GET','user:'..id)
-              if raw then table.insert(out,{id=id,name=cjson.decode(raw).name,canReceive=redis.call('GET','shareOpt:'..id) ~= 'off'}) end
+              if raw then
+                table.insert(members,id)
+                if not seen[id] then
+                  seen[id]=true
+                  table.insert(out,{id=id,name=cjson.decode(raw).name,canReceive=redis.call('GET','shareOpt:'..id) ~= 'off'})
+                end
+              end
             end
           end
+          if rawGroup and #members>0 then table.insert(groups,{code=code,name=cjson.decode(rawGroup).name,members=members}) end
         end
       end
-      return #out == 0 and '[]' or cjson.encode(out)
-    `,1,'ug:'+b.id,b.id).then(raw=>({people:JSON.parse(raw)}));
+      return '{"people":'..(#out == 0 and '[]' or cjson.encode(out))..',"groups":'..(#groups == 0 and '[]' or cjson.encode(groups))..'}'
+    `,1,'ug:'+b.id,b.id).then(raw=>JSON.parse(raw));
   },
   async sharePreference(b) {
     await auth(b);
