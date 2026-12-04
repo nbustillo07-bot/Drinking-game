@@ -164,6 +164,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 #v-log .memory-card .share-box{margin-top:0}
 #v-log .memory-card .photo-box{margin-top:20px;padding-top:16px;border-top:1px dashed var(--mut)}
 #v-log .log-submit{margin:0 0 22px}
+.comment-box{margin-top:20px;padding-top:16px;border-top:1px dashed var(--mut)}.comment-box textarea{display:block;width:100%;min-height:88px;resize:vertical;border:2px solid var(--line);border-radius:6px;padding:11px;background:var(--paper2);color:var(--fg);font:16px/1.4 Archivo,system-ui,sans-serif}.entry-comment{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.45 Archivo,system-ui,sans-serif;margin-top:6px}.wr-memory .entry-comment{padding:0;margin-top:6px;color:var(--paper)}.wr-note{border:1px solid #65584d;border-radius:8px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}.wr-note .entry-comment{color:var(--paper)}
 </style>
 </head>
 <body>
@@ -210,6 +211,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
         <button type="button" class="lnk" id="removePhoto" hidden>Quitar foto</button>
         <small class="mut" style="display:block;margin-top:6px">Privada · Se sincroniza con tu cuenta.</small>
       </div>
+      <div class="comment-box"><h2 class="h"><label for="drinkComment">Comentario</label> <small>opcional</small></h2><textarea id="drinkComment" maxlength="500" rows="3" placeholder="¿Algo para recordar de este momento?"></textarea><small class="mut">Privado · Se guarda con tu trago.</small></div>
     </div>
     <button class="big log-submit" id="add">Sumar trago</button>
     <div class="tk rc" id="list"></div>
@@ -323,6 +325,8 @@ function customNames(e){return [...new Map((Array.isArray(e.customCompanions)?e.
 const validPerson=p=>p&&typeof p.id==="string"&&/^[a-f0-9]{24}$/.test(p.id)&&typeof p.name==="string";
 function companionsOf(e){return [...(Array.isArray(e.companions)?e.companions.filter(validPerson):[]),...customNames(e).map(name=>({id:"custom:"+customKey(name),name}))]}
 function shareNames(e){return companionsOf(e).map(p=>p.name).join(", ")}
+function cleanComment(v){return typeof v==="string"?v.trim().slice(0,500):""}
+function commentHtml(e){const c=cleanComment(e.comment);return c?`<span class="entry-comment">${esc(c)}</span>`:""}
 function shareCaption(e){const names=shareNames(e);return (names?`<span class="share-note">Con ${esc(names)}</span>`:"")+(validPerson(e.sharedBy)?`<span class="share-note">Registrado por ${esc(e.sharedBy.name)}</span>`:"")+(Array.isArray(e.shareTargets)&&e.shareTargets.length?`<span class="share-note">Compartido · pendiente de sincronización</span>`:"")}
 function drawSharePeople(){
  const people=(activeState?.people||[]).filter(validPerson);const q=$("#shareSearch").value.trim().toLowerCase();
@@ -433,7 +437,7 @@ let historyExpanded=false;
 function drawList(){
   const L=[...log].sort((a,b)=>b.date.localeCompare(a.date)||String(b.time||"").localeCompare(String(a.time||""))||b.id-a.id);
   const visible=historyExpanded?L:L.slice(0,3);
-  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?visible.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small>${shareCaption(l)}</div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="x" data-x="${esc(l.id)}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>')+(L.length>3?`<button type="button" class="history-more" data-history-toggle aria-expanded="${historyExpanded}">${historyExpanded?"Ver menos ↑":"Ver más ↓ ("+(L.length-3)+")"}</button>`:"");
+  $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?visible.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small>${shareCaption(l)}${commentHtml(l)}</div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="x" data-x="${esc(l.id)}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>')+(L.length>3?`<button type="button" class="history-more" data-history-toggle aria-expanded="${historyExpanded}">${historyExpanded?"Ver menos ↑":"Ver más ↓ ("+(L.length-3)+")"}</button>`:"");
 }
 $("#tiles").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;size=0;if(b.dataset.d==="__otro"){otro=true;drawTiles();$("#otro").focus()}else{otro=false;sel=b.dataset.d;drawTiles()}});
 $("#sizes").addEventListener("click",e=>{const b=e.target.closest("[data-sz]");if(!b)return;size=b.dataset.sz==="o"?"o":Number(b.dataset.sz);drawSizes();if(size==="o")$("#ml-other").focus()});
@@ -454,13 +458,14 @@ $("#add").onclick=async()=>{
   drawWhen();
   const entry={id:newEntryId(),date:$("#fecha").value,time:$("#hora").value,drink,qty,place:loc,ml};
   if(pendingPhoto)entry.photo=pendingPhoto;
+  const comment=cleanComment($("#drinkComment").value);if(comment)entry.comment=comment;
   if(chosenPeople.size){entry.companions=(activeState?.people||[]).filter(p=>chosenPeople.has(p.id));}
   if(creditPeople.size)entry.shareTargets=[...creditPeople];
   if(customPeople.size)entry.customCompanions=[...customPeople.values()];
   const accountId=me?.id;$("#add").disabled=true;
   try{await updateLocal(st=>putEntry(st,entry))}catch(e){toast(e.message);$("#add").disabled=false;return}
   if(me?.id!==accountId)return;
-  resetPhoto();clearShare();
+  resetPhoto();clearShare();$("#drinkComment").value="";
   sel=drink;otro=false;$("#otro").value="";$("#ml-other").value="";size=0;qty=1;$("#qty").textContent=1;
   drawTiles();drawList();toast("¡Anotado!");
 };
@@ -494,8 +499,9 @@ $("#imp").onchange=async e=>{
     await updateLocal(st=>{for(const l of d){if(!l||!/^\d{4}-\d{2}-\d{2}$/.test(l.date)||typeof l.drink!=="string"||!l.drink.trim()||!Number.isSafeInteger(Number(l.id))||Number(l.id)<=0||Number(l.id)>=1e14||!(Number(l.qty)>=1&&Number(l.qty)<=100))continue;
       const existing=st.entries.find(v=>Number(v.id)===Number(l.id));
       if(!validPhoto(l.photo))delete l.photo;
+      l.comment=cleanComment(l.comment);if(!l.comment)delete l.comment;
       delete l.shareTargets; // restoring a backup must never send new credits
-      if(!existing){putEntry(st,l);n++}else if(l.photo&&!existing.photo)putEntry(st,{...existing,photo:l.photo});
+      if(!existing){putEntry(st,l);n++}else if((l.photo&&!existing.photo)||(l.comment&&!existing.comment))putEntry(st,{...existing,...(l.photo&&!existing.photo?{photo:l.photo}:{}),...(l.comment&&!existing.comment?{comment:l.comment}:{})});
     }return st});toast(n+" tragos recuperados");
   }catch(err){toast(err.message||"Ese archivo no es un backup válido")}
 };
@@ -522,7 +528,9 @@ function drawWrapped(){
   const companionsRank=[...byPerson.values()].sort((a,b)=>b[1]-a[1]);
   if(companionsRank.length){wrSlides.push({title:"Con quién más tomaste",html:`<div class="st"><b>${esc(companionsRank[0][0])}</b><span>${companionsRank[0][1]} vasos en su compañía</span></div><div class="blk" style="margin-top:14px"><b>Tus acompañantes</b>${bars(companionsRank)}</div>`},{title:"Solo o acompañado",html:`<div class="hero"><div class="n">${pct(sharedTotal,tot)}</div><p>de tus vasos registrados fueron en compañía</p></div><div class="grid"><div class="st"><b>${sharedTotal}</b><span>Con acompañantes</span></div><div class="st"><b>${tot-sharedTotal}</b><span>Sin acompañantes registrados</span></div></div>`});}
   wrPhotos=L.filter(l=>validPhoto(l.photo)).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
-  if(wrPhotos.length)wrSlides.push({title:monthly?"Momentos del mes":"Momentos del año",html:`<p class="wr-kicker">${wrPhotos.length} recuerdos especiales · Tocá una foto para ampliarla.</p><div class="wr-gallery">${wrPhotos.map((l,i)=>`<button type="button" class="wr-memory" data-wr-photo="${i}"><img src="${l.photo}" alt="${esc(l.drink)}" loading="lazy"><span>${esc(l.drink)}<small>${dmy(l.date)} · ${esc(l.place||"Sin lugar")}${shareNames(l)?" · Con "+esc(shareNames(l)):""}</small></span></button>`).join("")}</div>`});
+  if(wrPhotos.length)wrSlides.push({title:monthly?"Momentos del mes":"Momentos del año",html:`<p class="wr-kicker">${wrPhotos.length} recuerdos especiales · Tocá una foto para ampliarla.</p><div class="wr-gallery">${wrPhotos.map((l,i)=>`<button type="button" class="wr-memory" data-wr-photo="${i}"><img src="${l.photo}" alt="${esc(l.drink)}" loading="lazy"><span>${esc(l.drink)}<small>${dmy(l.date)} · ${esc(l.place||"Sin lugar")}${shareNames(l)?" · Con "+esc(shareNames(l)):""}</small>${commentHtml(l)}</span></button>`).join("")}</div>`});
+  const notes=L.filter(l=>cleanComment(l.comment)&&!validPhoto(l.photo)).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+  if(notes.length)wrSlides.push({title:"Recuerdos escritos",html:notes.map(l=>`<div class="wr-note"><b>${esc(l.drink)}</b><div class="wr-kicker">${dmy(l.date)} · ${esc(l.place||"Sin lugar")}</div>${commentHtml(l)}</div>`).join("")});
   renderWrStory();
 }
 function renderWrStory(){const slide=wrSlides[wrIndex];if(!slide)return;$("#wr").innerHTML=`<div class="wr-progress" aria-label="Historias">${wrSlides.map((_,i)=>`<button type="button" data-wr-step="${i}" class="${i<=wrIndex?"on":""}" aria-label="Historia ${i+1}" ${i===wrIndex?'aria-current="step"':''}></button>`).join("")}</div><div class="wr-kicker">${wrIndex+1} de ${wrSlides.length}</div><section class="wr-story" aria-live="polite"><h2>${slide.title}</h2>${slide.html}</section><div class="wr-nav"><button type="button" data-wr-step="${wrIndex-1}" ${wrIndex===0?"disabled":""}>← Anterior</button><button type="button" data-wr-step="${wrIndex===wrSlides.length-1?0:wrIndex+1}">${wrIndex===wrSlides.length-1?"Volver al inicio":"Siguiente →"}</button></div>`;$("#wrapView").scrollTop=0;}
@@ -757,7 +765,7 @@ $("#logoutBtn").onclick=async()=>{
   if(!confirm("¿Cerrar sesión? Los cambios pendientes quedan guardados en este dispositivo y se sincronizarán cuando vuelvas a entrar con esta cuenta. Para entrar de nuevo necesitás internet."))return;
   const account=me;ready=false;clearTimeout(syncT);
   // Do not erase local account data, including unsent photos.
-  me=null;saveMe();activeState=null;log=[];clearShare();syncMessage="";warn();resetPhoto();G.list=null;G.cur=null;G.data=null;drawTiles();drawList();show("log");aMode="login";gate();
+  me=null;saveMe();activeState=null;log=[];clearShare();$("#drinkComment").value="";syncMessage="";warn();resetPhoto();G.list=null;G.cur=null;G.data=null;drawTiles();drawList();show("log");aMode="login";gate();
   if(navigator.onLine)api("logout",{},account).catch(()=>{});
 };
 
