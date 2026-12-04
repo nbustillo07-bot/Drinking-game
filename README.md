@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35845248/README.md)
+[README.md](https://github.com/user-attachments/files/35845661/README.md)
 # Drinking Wrapped
 
 Web app (PWA) para registrar tragos, ver tu Wrapped mensual y anual y competir con grupos de amigos
@@ -53,3 +53,10 @@ Campo opcional privado de hasta 500 caracteres por registro, disponible offline,
 
 ### v32 — Grupos como acompañantes
 El selector permite seleccionar todos los integrantes de un grupo (excepto el propio usuario), sin duplicados y sin acreditar tragos automáticamente. Se conserva el límite de 20 acompañantes por registro; los grupos mayores se seleccionan individualmente. La lista se guarda localmente para uso offline tras sincronizar.
+
+### v34 — Amigos, estadísticas y recuperación de contraseña
+- Grupos → Mis amigos: cada usuario tiene un código personal aleatorio de 24 caracteres. Compartirlo permite agregar una amistad bilateral sin solicitud. Se puede eliminar la amistad o renovar el código. Renovarlo no borra amistades existentes. Los amigos independientes aparecen junto a los compañeros de grupos en el selector de acompañantes y se guardan para uso offline. Agregar/eliminar amistades requiere internet. La acreditación de tragos continúa siendo explícita y respeta la preferencia de recepción del destinatario.
+- En cada grupo: resumen por semana, mes o año de días con registros, miembros activos, bebidas distintas y registros totales. Se refiere a los miembros actuales y sus registros personales, no a encuentros necesariamente compartidos.
+- Recuperación: en Entrar → ¿Olvidaste tu contraseña? se pide un código de un solo uso, válido durante 15 minutos, enviado al correo registrado. La nueva contraseña requiere 8–128 caracteres. El restablecimiento invalida las sesiones anteriores del servidor, sin eliminar el historial. Las sesiones antiguas siguen funcionando hasta un restablecimiento.
+- Para activar el correo, crear una cuenta en https://resend.com, verificar un dominio remitente y generar una clave API. En Vercel → Settings → Environment Variables agregar `RESEND_API_KEY` y `RESET_FROM_EMAIL` (por ejemplo `Drinking Wrapped <cuentas@tu-dominio-verificado.com>`). No incluir secretos en GitHub. Hacer un nuevo deploy de producción. Sin estas variables la recuperación devuelve un aviso de configuración pendiente. El modo de prueba de Resend no permite enviar libremente a todos los usuarios. Verificar entrega con dos cuentas y revisar los registros de Resend si no llega el mensaje. El correo de recuperación no confirma públicamente si existe una cuenta.
+- Desplegar `index.html`, `sw.js`, `api/api.js` y `README.md` juntos. No eliminar la base de datos. Probar con dos cuentas, modo avión, reintentos, renovación del código y recuperación real por correo antes de publicar.
