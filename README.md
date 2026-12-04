@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35844409/README.md)
+[README.md](https://github.com/user-attachments/files/35844796/README.md)
 # Drinking Wrapped
 
 Web app (PWA) para registrar tragos, ver tu Wrapped mensual y anual y competir con grupos de amigos
@@ -46,3 +46,7 @@ En ¿Con quién? → + Otro se pueden ingresar nombres sin cuenta. Se guardan en
 
 ### v27 — Compañía sin acreditación automática
 Elegir acompañantes solo registra compañía. Los botones individuales «Sumar a» están desactivados al comenzar cada registro y son opcionales. El servidor valida pertenencia y recepción antes de acreditar. Los nombres personalizados nunca reciben créditos. Los registros anteriores no se modifican; las solicitudes pendientes de versiones anteriores mantienen su comportamiento. Desplegar API y frontend juntos.
+
+
+### v31 — Comentarios
+Campo opcional privado de hasta 500 caracteres por registro, disponible offline, en historial, backups y Wrapped. No se copia a cuentas de acompañantes ni a rankings grupales.
