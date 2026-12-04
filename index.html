@@ -187,7 +187,7 @@ button:not(:disabled):active,.photo-pick:active{transform:scale(.965)}
 #wrapView:not([hidden]){animation:dwFade 200ms ease both}
 #photoView:not([hidden]) img{animation:dwZoom 240ms ease-out both}
 @media(prefers-reduced-motion:reduce){button,.photo-pick,.wr-progress button{transition:none!important}.sheet:not([hidden]),.sheet:not([hidden])>div,#wrapView:not([hidden]),#photoView:not([hidden]) img{animation:none!important}}
-</style>
+.pref-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.pref-head .h{margin:0}.pref-edit,.pref-actions button{border:2px solid var(--line);background:var(--paper2);color:var(--fg);border-radius:6px;padding:8px;font:700 13px Archivo,sans-serif;cursor:pointer}.pref-row{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px dashed var(--mut)}.pref-row b{flex:1;overflow-wrap:anywhere}.pref-actions{display:flex;gap:5px;flex-wrap:wrap}.pref-dialog{margin:auto;max-height:85dvh;overflow:auto;width:min(92vw,440px)}.pref-dialog::backdrop{background:#0009}.pref-measure{display:grid;grid-template-columns:1fr 90px 40px;gap:6px;margin:8px 0}.pref-measure button{border:2px solid var(--line);border-radius:6px;background:var(--paper2);color:var(--fg)}#drinkSuggestion{margin-top:12px;padding:10px;border:2px dashed var(--line);border-radius:6px} </style>
 </head>
 <body>
 <div class="wrap">
@@ -201,17 +201,17 @@ button:not(:disabled):active,.photo-pick:active{transform:scale(.965)}
 
   <section id="v-log">
     <div class="tk drink-card">
-      <h2 class="h">¿Qué tomaste?</h2>
-      <div class="tiles" id="tiles"></div>
+      <div class="pref-head"><h2 class="h">¿Qué tomaste?</h2><button class="pref-edit" id="editDrinks" type="button">Editar ✎</button></div>
+      <div class="tiles" id="tiles"></div><div id="drinkSuggestion" hidden></div>
       <div id="otroBox" hidden><label class="l" for="otro">Otro trago</label><input id="otro" placeholder="Ej: Aperol spritz" autocomplete="off" maxlength="60"></div>
-      <h2 class="h section-title">¿De cuánto?</h2>
+      <div class="pref-head section-title"><h2 class="h">¿De cuánto?</h2><button class="pref-edit" id="editMeasures" type="button">Editar ✎</button></div>
       <div class="chips" id="sizes"></div>
       <div id="mlBox" hidden><input id="ml-other" type="number" inputmode="numeric" min="10" max="5000" placeholder="Mililitros, ej: 600" style="margin-top:8px"></div>
       <h2 class="h section-title">¿Cuántos vasos?</h2>
       <div class="qty"><button id="m" aria-label="Menos">−</button><b id="qty">1</b><button id="p" aria-label="Más">+</button></div>
     </div>
     <div class="tk context-card">
-      <h2 class="h">¿Dónde?</h2>
+      <div class="pref-head"><h2 class="h">¿Dónde?</h2><button class="pref-edit" id="editPlaces" type="button">Editar ✎</button></div>
       <div class="chips" id="places"></div>
       <div id="placeBox" hidden><input id="place-other" placeholder="Ej: Casa de Juan" autocomplete="off" maxlength="100" style="margin-top:8px"></div>
       <h2 class="h section-title">¿Cuándo?</h2>
@@ -313,7 +313,18 @@ const SIZES={
   "Shot":[["Shot",40],["Doble",80]],
   "_":[["Vaso",300],["Vaso grande",500],["Jarra",1000]]
 };
-const sizesOf=d=>SIZES[d]||SIZES._;
+function cleanPrefs(p){
+ const name=(v,n)=>typeof v==='string'?v.normalize('NFC').trim().replace(/\s+/g,' ').slice(0,n):'';
+ const unique=(a,n,max)=>{const seen=new Set();return (Array.isArray(a)?a:[]).map(x=>name(x,n)).filter(x=>x&&!['otro','+ otro','__otro'].includes(x.toLowerCase())&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase())).slice(0,max)};
+ const drinks=unique(p?.drinks,60,30),places=unique(p?.places,100,30);
+ const measures=(Array.isArray(p?.measures)?p.measures:[]).slice(0,30).flatMap(v=>{const d=name(v?.drink,60);const sizes=(Array.isArray(v?.sizes)?v.sizes:[]).slice(0,8).flatMap(x=>{const n=name(x?.[0],30),m=Number(x?.[1]);return n&&Number.isInteger(m)&&m>=10&&m<=5000?[[n,m]]:[]});return d&&sizes.length?[{drink:d,sizes}]:[]});
+ return {drinks,places,measures,dismissed:unique(p?.dismissed,60,100)};
+}
+const suggestedSizes={"aperol spritz":[["Copa",250],["Vaso",350]],mojito:[["Vaso",300],["Vaso grande",500]],gancia:[["Vaso",350],["Vaso grande",500]],champagne:[["Copa",150],["Copa grande",200]],tequila:[["Shot",40],["Doble",80]],margarita:[["Copa",200],["Vaso",300]],"vodka con jugo":[["Vaso",350],["Vaso grande",500]],negroni:[["Vaso",100],["Vaso grande",150]]};
+const defaultPrefs=()=>({drinks:[...DEF],places:[...PLACES],measures:[],dismissed:[]});
+const prefs=()=>activeState?.prefs||defaultPrefs();
+const baseSizes=d=>Object.hasOwn(SIZES,d)?SIZES[d]:Object.hasOwn(suggestedSizes,d.toLowerCase())?suggestedSizes[d.toLowerCase()]:SIZES._;
+const sizesOf=d=>prefs().measures.find(x=>x.drink.toLowerCase()===d.toLowerCase())?.sizes||baseSizes(d);
 const defMl=d=>sizesOf(d)[0][1];
 const fmtMl=ml=>ml>=1000?(ml/1000).toString().replace(".",",")+" L":ml+" ml";
 const fmtL=ml=>(Math.round(ml/100)/10).toFixed(1).replace(".",",");
@@ -389,7 +400,7 @@ $("#customPersonAdd").onclick=addCustomPerson;
 $("#customPersonName").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addCustomPerson()}};
 $("#customPeople").onclick=e=>{const b=e.target.closest("[data-custom-index]");if(b){customPeople.delete([...customPeople.keys()][Number(b.dataset.customIndex)]);drawSharePeople()}};
 $("#sharePref").onclick=async()=>{if(shareBusy||!me||!ready)return;if(!navigator.onLine)return toast("Necesitás conexión para cambiar esta preferencia");const account={...me},enabled=activeState?.shareEnabled===false;shareBusy=true;try{await api("sharePreference",{enabled},account);const st=await accountTx(account.id,x=>({...x,shareEnabled:enabled}));if(me?.id===account.id&&me?.token===account.token){setState(st);toast(enabled?"Tragos compartidos activados":"Tragos compartidos desactivados")}}catch(e){toast(e.message)}finally{shareBusy=false}};
-function refreshHistory(){drawTiles();drawList();if(!$("#v-hist").hidden)drawHistory();if(!$("#wrapView").hidden){drawYears();drawWrapMonths();drawWrapped()}}
+function refreshHistory(){drawTiles();drawPlaces();drawList();if(!$("#v-hist").hidden)drawHistory();if(!$("#wrapView").hidden){drawYears();drawWrapMonths();drawWrapped()}}
 async function openAccount(id,legacy=[]){
   const state=await accountTx(id,old=>{if(old)return old;return {entries:legacy,dirty:legacy.map(e=>Number(e.id)),deleted:[]}});
   if(me?.id!==id)return;
@@ -409,7 +420,7 @@ function newEntryId(){const a=new Uint32Array(2);crypto.getRandomValues(a);retur
 
 function saveMe(){try{me?localStorage.setItem(MK,JSON.stringify(me)):localStorage.removeItem(MK)}catch(e){}hello()}
 function warn(){
-  const pending=(activeState?.dirty.length||0)+(activeState?.deleted.length||0);
+  const pending=(activeState?.dirty.length||0)+(activeState?.deleted.length||0)+(activeState?.prefsPending?1:0);
   let msg="", tone="", title="";
   if(!storageOk){
     tone="error";title="Guardado local";msg="No se pudo guardar en este dispositivo. Descargá un backup.";
@@ -431,21 +442,29 @@ function hello(){$("#hello").textContent=me?"Hola, "+me.name:"Anotá lo que tom�
 
 /* ---------- Cargar ---------- */
 function drawTiles(){
-  const names=[...new Set([...DEF,...log.map(l=>l.drink)])].slice(0,14);
+  const names=prefs().drinks; if(!otro&&!names.includes(sel)){sel=names[0]||"";otro=!sel;size=0;}
   $("#tiles").innerHTML=names.map(n=>`<button class="tile${!otro&&n===sel?" on":""}" data-d="${esc(n)}">${esc(n)}</button>`).join("")+`<button class="tile${otro?" on":""}" data-d="__otro">+ Otro</button>`;
   $("#otroBox").hidden=!otro;
-  drawSizes();
+  drawSizes();drawSuggestion();
 }
 function curDrink(){return otro?$("#otro").value.trim():sel}
 function drawSizes(){
-  const S=sizesOf(otro?"":sel);
-  $("#sizes").innerHTML=S.map(([n,ml],i)=>`<button class="chip${size===i?" on":""}" data-sz="${i}">${n}<small>${fmtMl(ml)}</small></button>`).join("")+`<button class="chip${size==="o"?" on":""}" data-sz="o">Otro</button>`;
+  const S=sizesOf(curDrink());if(size!=="o"&&!S[size])size=0;
+  $("#sizes").innerHTML=S.map(([n,ml],i)=>`<button class="chip${size===i?" on":""}" data-sz="${i}">${esc(n)}<small>${fmtMl(ml)}</small></button>`).join("")+`<button class="chip${size==="o"?" on":""}" data-sz="o">Otro</button>`;
   $("#mlBox").hidden=size!=="o";
 }
 function drawPlaces(){
-  $("#places").innerHTML=[...PLACES,"Otro"].map(n=>`<button class="chip${place===n?" on":""}" data-pl="${esc(n)}">${n}</button>`).join("");
+  if(place!=="Otro"&&!prefs().places.includes(place))place="";
+  $("#places").innerHTML=[...prefs().places,"Otro"].map(n=>`<button class="chip${place===n?" on":""}" data-pl="${esc(n)}">${esc(n)}</button>`).join("");
   $("#placeBox").hidden=place!=="Otro";
 }
+function clonePrefs(){return JSON.parse(JSON.stringify(prefs()))}
+async function savePrefs(p){await updateLocal(st=>({...st,prefs:cleanPrefs(p),prefsPending:newEntryId()}));}
+function drawSuggestion(){const box=$("#drinkSuggestion"),p=prefs(),known=new Set([...p.drinks,...p.dismissed].map(n=>n.toLowerCase())),counts=new Map();for(const l of log){const k=l.drink.toLowerCase();if(!known.has(k)){const v=counts.get(k)||{name:l.drink,count:0};v.count++;counts.set(k,v)}}const candidate=[...counts.values()].sort((a,b)=>b.count-a.count).find(x=>x.count>=3);box.hidden=!candidate||p.drinks.length>=30;if(box.hidden)return;box.innerHTML=`<b>Personalizá tu selección</b><p class="mut">Registraste ${esc(candidate.name)} varias veces. ¿Agregarlo?</p><div class="pref-actions"><button data-yes>Agregar</button><button data-no>Ahora no</button></div>`;box.querySelector('[data-yes]').onclick=()=>measureEditor(candidate.name,true);box.querySelector('[data-no]').onclick=async()=>{try{const next=clonePrefs();next.dismissed.push(candidate.name);await savePrefs(next)}catch(e){toast(e.message)}}}
+function prefDialog(title){const d=document.createElement('dialog');d.className='tk pref-dialog';d.innerHTML=`<h2 class="h">${esc(title)}</h2><div data-body></div><button class="history-more" type="button" data-close>Cerrar</button>`;document.body.append(d);d.onclose=()=>d.remove();d.querySelector('[data-close]').onclick=()=>d.close();d.showModal();return d}
+function listEditor(kind){const isDrink=kind==='drinks',d=prefDialog(isDrink?'Mis tragos':'Mis lugares'),body=d.querySelector('[data-body]'),draft=clonePrefs();function render(){body.innerHTML=`<p class="mut">Ordená o quitá opciones. Tu historial no cambia.</p>${draft[kind].map((n,i)=>`<div class="pref-row"><b>${esc(n)}</b><div class="pref-actions"><button data-up="${i}" ${i===0?'disabled':''} aria-label="Subir">↑</button><button data-down="${i}" ${i===draft[kind].length-1?'disabled':''} aria-label="Bajar">↓</button><button data-remove="${i}" aria-label="Quitar">×</button></div></div>`).join('')}<div class="row" style="margin-top:12px"><input data-name maxlength="${isDrink?60:100}" placeholder="${isDrink?'Nuevo trago':'Nuevo lugar'}"><button data-add>Agregar</button></div><button class="history-more" data-reset>Restablecer originales</button><button class="big" data-save>Guardar selección</button>`;body.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const a=draft[kind];if(b.hasAttribute('data-up')||b.hasAttribute('data-down')){const i=+(b.dataset.up??b.dataset.down),j=i+(b.hasAttribute('data-up')?-1:1);if(j>=0&&j<a.length)[a[i],a[j]]=[a[j],a[i]];render()}else if(b.hasAttribute('data-remove')){a.splice(+b.dataset.remove,1);render()}else if(b.hasAttribute('data-add')){const n=body.querySelector('[data-name]').value.trim();if(!n||cleanPrefs({...draft,[kind]:[...a,n]})[kind].length===a.length)return toast('Nombre inválido, repetido o límite alcanzado');a.push(n);render()}else if(b.hasAttribute('data-reset')){draft[kind]=[...(isDrink?DEF:PLACES)];render()}else if(b.hasAttribute('data-save')){try{await savePrefs(draft);d.close();toast('Selección guardada')}catch(err){toast(err.message)}}}}render()}
+function measureEditor(drink,add=false){if(!drink)return toast('Primero elegí o escribí un trago');const d=prefDialog(add?'Nuevo trago':'Medidas de '+drink),body=d.querySelector('[data-body]');let rows=sizesOf(drink).map(x=>[...x]);function collect(){rows=[...body.querySelectorAll('.pref-measure')].map(el=>[el.querySelector('[data-label]').value,el.querySelector('[data-ml]').value])}function render(){body.innerHTML=`<p class="mut">Medidas orientativas de la bebida completa. Podés modificarlas.</p>${rows.map(([n,m],i)=>`<div class="pref-measure"><input data-label maxlength="30" aria-label="Nombre de medida" value="${esc(n)}"><input data-ml type="number" min="10" max="5000" aria-label="Mililitros" value="${esc(m)}"><button data-remove="${i}" aria-label="Quitar medida">×</button></div>`).join('')}<button class="history-more" data-add>+ Agregar medida</button><button class="history-more" data-reset>Usar medidas sugeridas</button><button class="big" data-save>Guardar medidas</button>`;body.onclick=async e=>{const b=e.target.closest('button');if(!b)return;collect();if(b.hasAttribute('data-remove')){rows.splice(+b.dataset.remove,1);render()}else if(b.hasAttribute('data-add')){if(rows.length>=8)return toast('Máximo 8 medidas');rows.push(['',300]);render()}else if(b.hasAttribute('data-reset')){rows=baseSizes(drink).map(x=>[...x]);render()}else if(b.hasAttribute('data-save')){if(!rows.length||rows.some(([n,m])=>!n.trim()||!Number.isInteger(+m)||+m<10||+m>5000))return toast('Completá medidas entre 10 y 5000 ml');const p=clonePrefs();if(add&&!p.drinks.some(n=>n.toLowerCase()===drink.toLowerCase())){if(p.drinks.length>=30)return toast('Máximo 30 tragos');p.drinks.push(drink)}p.measures=p.measures.filter(x=>x.drink.toLowerCase()!==drink.toLowerCase());if(p.measures.length>=30)return toast('Máximo 30 tragos con medidas personalizadas');p.measures.push({drink,sizes:rows.map(([n,m])=>[n,+m])});try{size=0;await savePrefs(p);d.close();toast('Medidas guardadas')}catch(err){toast(err.message)}}}}render()}
+$("#editDrinks").onclick=()=>listEditor('drinks');$("#editPlaces").onclick=()=>listEditor('places');$("#editMeasures").onclick=()=>measureEditor(curDrink());$("#otro").addEventListener('input',()=>{size=0;drawSizes()});
 function drawWhen(){
   if(!customWhen){const d=new Date();$("#fecha").value=ds(d);$("#hora").value=hm(d);$("#whenTxt").textContent="ahora · "+hm(d)}
   else $("#whenTxt").textContent=dmy($("#fecha").value||ds(new Date()))+" · "+($("#hora").value||"--:--");
@@ -489,7 +508,7 @@ $("#add").onclick=async()=>{
   if(!loc){toast("Elegí dónde");return}
   let ml;
   if(size==="o"){ml=Math.round(Number($("#ml-other").value));if(!(ml>=10&&ml<=5000)){toast("Poné los ml (entre 10 y 5000)");$("#ml-other").focus();return}}
-  else ml=sizesOf(otro?"":sel)[size][1];
+  else ml=(sizesOf(curDrink())[size]||sizesOf(curDrink())[0])[1];
   drawWhen();
   const entry={id:newEntryId(),date:$("#fecha").value,time:$("#hora").value,drink,qty,place:loc,ml};
   if(pendingPhoto)entry.photo=pendingPhoto;
@@ -501,7 +520,7 @@ $("#add").onclick=async()=>{
   try{await updateLocal(st=>putEntry(st,entry))}catch(e){toast(e.message);$("#add").disabled=false;return}
   if(me?.id!==accountId)return;
   resetPhoto();clearShare();$("#drinkComment").value="";
-  sel=drink;otro=false;$("#otro").value="";$("#ml-other").value="";size=0;qty=1;$("#qty").textContent=1;
+  sel=drink;otro=!prefs().drinks.includes(drink);$("#otro").value=otro?drink:"";$("#ml-other").value="";size=0;qty=1;$("#qty").textContent=1;
   drawTiles();drawList();motion($("#add"),[{transform:"scale(.97)"},{transform:"scale(1.02)"},{transform:"scale(1)"}],260);toast("¡Anotado!");
 };
 setInterval(()=>{if(!customWhen)drawWhen()},30000);
@@ -675,6 +694,7 @@ async function doSync(){
         });if(current())setState(state);
       }
       if(!current())return false;
+      if(state.prefsPending){const sent=state.prefsPending;await api("savePreferences",{prefs:state.prefs},account);state=await accountTx(id,st=>{if(st.prefsPending===sent)delete st.prefsPending;return st});if(!current())return false;}
       const remote=await api("me",{},account);
       if(remote.schema!==2||typeof remote.shareEnabled!=="boolean"||!Array.isArray(remote.entries)||!Array.isArray(remote.deleted))throw Error("Actualizá también la API del servidor.");
       if(sharedRequests.some(x=>{const row=remote.entries.find(e=>Number(e.id)===Number(x.id));return row&&(Array.isArray(row.creditedTo)?row.creditedTo.length:0)<x.count}))toast("Algunos acompañantes no recibieron el trago");
@@ -682,7 +702,7 @@ async function doSync(){
         st=st||emptyState();const old=new Map(st.entries.map(e=>[Number(e.id),e])),pending=new Set(st.dirty),cloudDeleted=new Set(remote.deleted.map(Number)),removed=new Set([...st.deleted,...cloudDeleted]),merged=new Map();
         for(const e of remote.entries){const k=Number(e.id);if(removed.has(k))continue;const local=old.get(k);merged.set(k,pending.has(k)&&local?local:{...e,...(validPhoto(local?.photo)?{photo:local.photo}:{})});}
         for(const e of st.entries){const k=Number(e.id);if(removed.has(k))continue;if(!merged.has(k)){merged.set(k,e);pending.add(k)}}
-        st.dirty=[...pending].filter(k=>!removed.has(k));st.entries=[...merged.values()];if(typeof remote.shareEnabled==="boolean")st.shareEnabled=remote.shareEnabled;return st;
+        st.dirty=[...pending].filter(k=>!removed.has(k));st.entries=[...merged.values()];if(typeof remote.shareEnabled==="boolean")st.shareEnabled=remote.shareEnabled;if(!st.prefsPending&&remote.prefs)st.prefs=cleanPrefs(remote.prefs);return st;
       };
       state=await accountTx(id,applyRemote);if(!current())return false;setState(state);refreshHistory();
       const missing=state.entries.filter(e=>e.hasPhoto&&!validPhoto(e.photo)).map(e=>Number(e.id));
@@ -692,7 +712,7 @@ async function doSync(){
         if(!current())return false;setState(state);
         if(ids.some(k=>!r.photos.some(p=>Number(p.id)===k&&validPhoto(p.photo))))throw Error("Hay fotos pendientes de recuperar");
       }
-      if(current()){syncMessage="";warn();refreshHistory();if(state.dirty.length||state.deleted.length)queueSync();refreshPeople(account)}
+      if(current()){syncMessage="";warn();refreshHistory();if(state.dirty.length||state.deleted.length||state.prefsPending)queueSync();refreshPeople(account)}
       return true;
     }catch(e){if(current()){syncMessage=navigator.onLine?"No se pudo sincronizar · Tus cambios siguen guardados. "+e.message:"Sin conexión · Tus cambios se sincronizarán al volver internet.";warn()}return false}
   })();
