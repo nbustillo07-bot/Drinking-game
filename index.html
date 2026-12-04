@@ -506,7 +506,7 @@ $("#importBackup").onclick=()=>$("#imp").click();
 $("#closeSheet").onclick=()=>{$("#sheet").hidden=true};
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("#sheet").hidden=true});
 $("#openWr").onclick=()=>{$("#sheet").hidden=true;$("#wrapView").hidden=false;document.body.style.overflow="hidden";drawYears();drawWrapMonths();drawWrapped()};
-$("#closeWr").onclick=()=>{$("#wrapView").hidden=true;document.body.style.overflow=""};
+$("#closeWr").onclick=()=>{invalidateStory();$("#wrapView").hidden=true;document.body.style.overflow=""};
 let wrMode="month",wrIndex=0,wrSlides=[],wrPhotos=[];
 $("#year").onchange=()=>{drawWrapMonths();drawWrapped()};
 $("#wrMonth").onchange=drawWrapped;
@@ -532,7 +532,7 @@ function drawYears(){
   const cur=$("#year").value||String(new Date().getFullYear());
   $("#year").innerHTML=[...ys].sort().reverse().map(y=>`<option${y===cur?" selected":""}>${y}</option>`).join("");
 }
-function drawWrapped(){storyFile=null;$("#exportStory").textContent="Compartir esta historia";
+function drawWrapped(){invalidateStory();
   const y=$("#year").value,m=+$("#wrMonth").value,monthly=wrMode==="month",period=monthly?y+"-"+String(m).padStart(2,"0"):y,label=monthly?MESL[m-1]+" de "+y:y;
   const L=log.filter(l=>l.date.slice(0,period.length)===period);wrIndex=0;wrSlides=[];wrPhotos=[];
   if(!L.length){$("#wr").innerHTML=`<div class="blk" style="margin-top:14px">No hay tragos anotados en ${esc(label)}.</div>`;return}
@@ -556,7 +556,7 @@ function drawWrapped(){storyFile=null;$("#exportStory").textContent="Compartir e
   if(notes.length)wrSlides.push({title:"Recuerdos escritos",html:notes.map(l=>`<div class="wr-note"><b>${esc(l.drink)}</b><div class="wr-kicker">${dmy(l.date)} · ${esc(l.place||"Sin lugar")}</div>${commentHtml(l)}</div>`).join("")});
   renderWrStory();
 }
-function renderWrStory(){storyFile=null;$("#exportStory").textContent="Compartir esta historia";const slide=wrSlides[wrIndex];if(!slide)return;$("#wr").innerHTML=`<div class="wr-progress" aria-label="Historias">${wrSlides.map((_,i)=>`<button type="button" data-wr-step="${i}" class="${i<=wrIndex?"on":""}" aria-label="Historia ${i+1}" ${i===wrIndex?'aria-current="step"':''}></button>`).join("")}</div><div class="wr-kicker">${wrIndex+1} de ${wrSlides.length}</div><section class="wr-story" aria-live="polite"><h2>${slide.title}</h2>${slide.html}</section><div class="wr-nav"><button type="button" data-wr-step="${wrIndex-1}" ${wrIndex===0?"disabled":""}>← Anterior</button><button type="button" data-wr-step="${wrIndex===wrSlides.length-1?0:wrIndex+1}">${wrIndex===wrSlides.length-1?"Volver al inicio":"Siguiente →"}</button></div>`;$("#wrapView").scrollTop=0;}
+function renderWrStory(){invalidateStory();const slide=wrSlides[wrIndex];if(!slide)return;$("#wr").innerHTML=`<div class="wr-progress" aria-label="Historias">${wrSlides.map((_,i)=>`<button type="button" data-wr-step="${i}" class="${i<=wrIndex?"on":""}" aria-label="Historia ${i+1}" ${i===wrIndex?'aria-current="step"':''}></button>`).join("")}</div><div class="wr-kicker">${wrIndex+1} de ${wrSlides.length}</div><section class="wr-story" aria-live="polite"><h2>${slide.title}</h2>${slide.html}</section><div class="wr-nav"><button type="button" data-wr-step="${wrIndex-1}" ${wrIndex===0?"disabled":""}>← Anterior</button><button type="button" data-wr-step="${wrIndex===wrSlides.length-1?0:wrIndex+1}">${wrIndex===wrSlides.length-1?"Volver al inicio":"Siguiente →"}</button></div>`;$("#wrapView").scrollTop=0;preloadStory();}
 $("#wr").onclick=e=>{const ph=e.target.closest("[data-wr-photo]");if(ph){const l=wrPhotos[+ph.dataset.wrPhoto];if(l&&validPhoto(l.photo)){$("#fullPhoto").src=l.photo;$("#photoView").hidden=false}return}const b=e.target.closest("[data-wr-step]");if(b&&!b.disabled){const i=+b.dataset.wrStep;if(i>=0&&i<wrSlides.length){wrIndex=i;renderWrStory()}}};
 let wrTouch=null;$("#wr").addEventListener("touchstart",e=>{if(e.target.closest("button")){wrTouch=null;return}const t=e.changedTouches[0];wrTouch=[t.clientX,t.clientY]},{passive:true});$("#wr").addEventListener("touchend",e=>{if(!wrTouch)return;const t=e.changedTouches[0],dx=t.clientX-wrTouch[0],dy=t.clientY-wrTouch[1];wrTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5){const i=wrIndex+(dx<0?1:-1);if(i>=0&&i<wrSlides.length){wrIndex=i;renderWrStory()}}},{passive:true});
 
@@ -610,8 +610,10 @@ async function prepareStoryPNG(){
  let logo;try{logo=new Image();await new Promise((ok,no)=>{logo.onload=ok;logo.onerror=no;logo.src='icon-512.png'});x.drawImage(logo,906,1685,100,100);}catch{txt('DRINKING WRAPPED',790,1720,230,24,yellow,true,true)}
  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('No se pudo crear la imagen');return new File([blob],`wrapped-${$('#year').value}-${index}.png`,{type:'image/png'});
 }
-let storyFile=null;
-$('#exportStory').onclick=async()=>{const b=$('#exportStory');if(storyFile){const file=storyFile;try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);return}b.disabled=true;b.textContent='Preparando imagen…';try{const f=await prepareStoryPNG();storyFile=f;b.textContent='Compartir / guardar PNG';toast('Imagen lista · Tocá para compartir')}catch(e){b.textContent='Compartir esta historia';toast(e.message||'No se pudo crear la imagen')}finally{b.disabled=false}};
+let storyFile=null,storyGeneration=0;
+function invalidateStory(){storyGeneration++;storyFile=null;const b=$('#exportStory');b.disabled=true;b.textContent='Compartir esta historia';}
+async function preloadStory(){const generation=storyGeneration,b=$('#exportStory');b.disabled=true;b.textContent='Preparando historia…';try{const file=await prepareStoryPNG();if(generation!==storyGeneration)return;storyFile=file;b.textContent='Compartir esta historia';b.disabled=false;}catch(e){if(generation!==storyGeneration)return;b.textContent='Reintentar preparación';b.disabled=false;}}
+$('#exportStory').onclick=async()=>{if(!storyFile){preloadStory();return}const file=storyFile;try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 
 /* ---------- Grupos ---------- */
 async function api(action,data={},account=me){
