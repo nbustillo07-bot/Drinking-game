@@ -230,7 +230,7 @@ const actions = {
     let code;
     for (let i = 0; i < 8; i++) {
       code = newCode();
-      if (await r("SET", "group:" + code, JSON.stringify({ name, owner: b.id, created: Date.now() }), "NX")) break;
+      if (await r("SET", "group:" + code, JSON.stringify({ name, owner: b.id, created: Date.now(), joinOrder: { [b.id]: 1 }, nextJoinOrder: 1 }), "NX")) break;
       code = null;
     }
     if (!code) fail(500, "No se pudo crear el grupo, probá de nuevo");
@@ -251,6 +251,11 @@ const actions = {
       if redis.call('SISMEMBER', KEYS[2], ARGV[1]) == 0 then
         if redis.call('SCARD', KEYS[2]) >= tonumber(ARGV[3]) then return 'full' end
         if redis.call('SCARD', KEYS[3]) >= tonumber(ARGV[4]) then return 'limit' end
+        local g = cjson.decode(redis.call('GET', KEYS[1]))
+        g.joinOrder = g.joinOrder or {}
+        g.nextJoinOrder = (g.nextJoinOrder or 0) + 1
+        g.joinOrder[ARGV[1]] = g.nextJoinOrder
+        redis.call('SET', KEYS[1], cjson.encode(g))
       end
       redis.call('SADD', KEYS[2], ARGV[1])
       redis.call('SADD', KEYS[3], ARGV[2])
@@ -274,7 +279,20 @@ const actions = {
       if redis.call('SCARD', KEYS[2]) == 1 then
         redis.call('DEL', KEYS[1], KEYS[2], KEYS[4])
       else
-        if g.owner == ARGV[1] then return 'admin' end
+        if g.owner == ARGV[1] then
+          local best, bestRank = nil, nil
+          for _, id in ipairs(redis.call('SMEMBERS', KEYS[2])) do
+            if id ~= ARGV[1] then
+              local rank = tonumber((g.joinOrder or {})[id]) or 0
+              if not best or rank < bestRank or (rank == bestRank and id < best) then
+                best, bestRank = id, rank
+              end
+            end
+          end
+          g.owner = best
+          if g.admins then g.admins[best] = nil end
+        end
+        if g.joinOrder then g.joinOrder[ARGV[1]] = nil end
         if g.admins then g.admins[ARGV[1]] = nil end
         redis.call('SET', KEYS[1], cjson.encode(g))
         redis.call('SREM', KEYS[2], ARGV[1])
@@ -282,9 +300,26 @@ const actions = {
       redis.call('SREM', KEYS[3], ARGV[2])
       return 'ok'
     `, 4, "group:"+code, "gm:"+code, "ug:"+b.id, "gb:"+code, b.id, code);
-    if (result === "admin") fail(400, "Antes de salir, transferí la propiedad a otro integrante");
     if (result === "missing") fail(404, "No sos parte de este grupo");
     return { ok: true };
+  },
+
+  async renameGroup(b) {
+    await auth(b);
+    const code = String(b.code || ""), name = cleanName(b.name);
+    if (!name) fail(400, "Poné un nombre para el grupo");
+    const result = await r("EVAL", `
+      local raw = redis.call('GET', KEYS[1])
+      if not raw then return 'missing' end
+      local g = cjson.decode(raw)
+      if redis.call('SISMEMBER', KEYS[2], ARGV[1]) == 0 or (g.owner ~= ARGV[1] and (g.admins or {})[ARGV[1]] ~= true) then return 'forbidden' end
+      g.name = ARGV[2]
+      redis.call('SET', KEYS[1], cjson.encode(g))
+      return 'ok'
+    `, 2, "group:"+code, "gm:"+code, b.id, name);
+    if (result === "missing") fail(404, "El grupo ya no existe");
+    if (result === "forbidden") fail(403, "Solo los administradores pueden cambiar el nombre");
+    return { name };
   },
 
   async manageMember(b) {
@@ -317,6 +352,7 @@ const actions = {
       else
         if g.admins[ARGV[2]] and not owner then return 'protected' end
         g.admins[ARGV[2]] = nil
+        if g.joinOrder then g.joinOrder[ARGV[2]] = nil end
         redis.call('SADD', KEYS[4], ARGV[2])
         redis.call('SREM', KEYS[2], ARGV[2])
         redis.call('SREM', KEYS[3], ARGV[3])
