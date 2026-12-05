@@ -125,6 +125,27 @@ function fullEntries(list) {
   });
 }
 
+// Charla de grupo: mensajes cortos, sin chats individuales. Se borran solos a los 7 días.
+const CHAT_TTL = 60 * 60 * 24 * 7, CHAT_MAX = 100, CHAT_LEN = 280;
+const BAD = ["trolo","trola","maricon","maricón","puto","puta","putita","mogolico","mogólico","retrasado","retrasada","sidoso","bolita","paragua","perucho","negro de mierda","judio de mierda","judío de mierda"];
+const BAD_RE = new RegExp("(^|[^\\p{L}])(" + BAD.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?=$|[^\\p{L}])", "giu");
+const cleanMsg = t => String(t || "").normalize("NFC").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, CHAT_LEN).replace(BAD_RE, (m, pre, w) => pre + "*".repeat([...w].length));
+async function requireMember(b) {
+  const code = String(b.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!code || !(await r("SISMEMBER", "gm:" + code, b.id))) fail(403, "No sos parte de este grupo");
+  return code;
+}
+async function chatList(code, viewer) {
+  const raw = (await r("LRANGE", "gmsg:" + code, 0, 49)) || [];
+  const now = Date.now(), msgs = raw.map(x => { try { return JSON.parse(x) } catch { return null } }).filter(m => m && now - m.at < CHAT_TTL * 1000);
+  const ids = [...new Set(msgs.map(m => m.uid))];
+  const [users, blocked] = await Promise.all([ids.length ? r("MGET", ...ids.map(id => "user:" + id)) : [], r("SMEMBERS", "blocks:" + viewer)]);
+  const names = {}; ids.forEach((id, i) => { if (users[i]) names[id] = JSON.parse(users[i]).name; });
+  const hide = new Set(blocked || []);
+  // Cuentas eliminadas o bloqueadas no se muestran.
+  return msgs.filter(m => names[m.uid] && !hide.has(m.uid)).reverse().map(m => ({ id: m.id, uid: m.uid, name: names[m.uid], text: m.text, at: m.at }));
+}
+
 const actions = {
   async register(b) {
     const name = cleanName(b.name), email = cleanEmail(b.email);
@@ -241,9 +262,9 @@ const actions = {
   async report(b) {
     await auth(b); const id=String(b.target||""); if(!/^[a-f0-9]{24}$/.test(id)||id===b.id) fail(400,"Usuario inválido");
     await limitIp(b,"report",20,3600,"Ya mandaste varios reportes. Probá más tarde.");
-    const reason=String(b.reason||"").normalize("NFC").trim().slice(0,500);
+    const reason=String(b.reason||"").normalize("NFC").trim().slice(0,500), message=String(b.message||"").slice(0,CHAT_LEN);
     const u=JSON.parse(await r("GET","user:"+id)||"null");
-    await r("LPUSH","reports",JSON.stringify({at:new Date().toISOString(),by:b.id,target:id,targetName:u?u.name:"",group:String(b.code||"").slice(0,12),reason}));
+    await r("LPUSH","reports",JSON.stringify({at:new Date().toISOString(),by:b.id,target:id,targetName:u?u.name:"",group:String(b.code||"").slice(0,12),reason,message}));
     await r("LTRIM","reports",0,999);
     return {ok:true};
   },
@@ -656,6 +677,29 @@ const actions = {
     if (result === "protected") fail(403, "No tenés permiso para modificar ese rol");
     if (result === "notmember") fail(404, "Esa persona ya no está en el grupo");
     return { ok: true };
+  },
+
+  async groupChat(b) {
+    await auth(b); const code = await requireMember(b);
+    const g = JSON.parse((await r("GET", "group:" + code)) || "null"); if (!g) fail(404, "El grupo ya no existe");
+    return { messages: await chatList(code, b.id), canModerate: g.owner === b.id || (g.admins || {})[b.id] === true };
+  },
+  async sendGroupMessage(b) {
+    await auth(b); const code = await requireMember(b);
+    const text = cleanMsg(b.text); if (!text) fail(400, "Escribí un mensaje");
+    if (await overLimit("msg:" + b.id, 20, 600)) fail(429, "Mandaste muchos mensajes seguidos. Esperá unos minutos.");
+    await r("EVAL", `redis.call('LPUSH',KEYS[1],ARGV[1]); redis.call('LTRIM',KEYS[1],0,${CHAT_MAX - 1}); redis.call('EXPIRE',KEYS[1],${CHAT_TTL}); return 1`, 1, "gmsg:" + code, JSON.stringify({ id: hex(6), uid: b.id, text, at: Date.now() }));
+    return { messages: await chatList(code, b.id) };
+  },
+  async deleteGroupMessage(b) {
+    await auth(b); const code = await requireMember(b); const mid = String(b.mid || "");
+    if (!/^[a-f0-9]{12}$/.test(mid)) fail(400, "Mensaje inválido");
+    const res = await r("EVAL", `local g=cjson.decode(redis.call('GET',KEYS[2]) or '{}'); local mod=g.owner==ARGV[2] or (type(g.admins)=='table' and g.admins[ARGV[2]]==true)
+      for _,raw in ipairs(redis.call('LRANGE',KEYS[1],0,-1)) do local ok,m=pcall(cjson.decode,raw)
+        if ok and m.id==ARGV[1] then if m.uid~=ARGV[2] and not mod then return 'forbidden' end; redis.call('LREM',KEYS[1],1,raw); return 'ok' end end
+      return 'ok'`, 2, "gmsg:" + code, "group:" + code, mid, b.id);
+    if (res === "forbidden") fail(403, "Solo podés borrar tus mensajes");
+    return { messages: await chatList(code, b.id) };
   },
 
   async group(b) {
