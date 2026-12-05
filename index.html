@@ -205,6 +205,10 @@ a.mi{text-decoration:none;color:inherit}
 .welcome-card{text-align:center}.welcome-card p{font-size:17px}.welcome-icon{font-size:56px;line-height:1;margin:6px 0 10px}
 .welcome-dots{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}.welcome-dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:transparent}.welcome-dots i.on{background:var(--fg)}
 .welcome-card .lnk{display:block;width:100%;text-align:center}
+#modal{z-index:30;background:rgba(22,17,14,.6)}#modal .in{margin-top:12vh}#adminView{z-index:25}
+.report-kinds{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.report-kinds .chip{cursor:pointer}.report-kinds input{margin:0 4px 0 0}
+.admin-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.admin-top small{color:var(--mut)}
+.admin-msg{background:var(--paper2);border-left:4px solid var(--line);padding:6px 10px;margin:6px 0;overflow-wrap:anywhere}.admin-acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -280,6 +284,7 @@ a.mi{text-decoration:none;color:inherit}
     <h2 class="h" id="menuHeading">Menú principal</h2>
     <button class="mi menu-link" id="openWr" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9M12 16V4M18 16v-5"/></svg><div>Mi Wrapped<span>Tus recuerdos del mes y del año</span></div><b aria-hidden="true">›</b></button>
     <button class="mi menu-link" id="openSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="8"/></svg><div>Configuración<span>Tu perfil y tus datos</span></div><b aria-hidden="true">›</b></button>
+    <button class="mi menu-link" id="openAdmin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><div>Panel de admin<span>Reportes y cuentas</span></div><b aria-hidden="true">›</b></button>
     <a class="mi menu-link" href="legal.html#cuidarte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg><div>Cuidarte<span>Ayuda, línea 141 y consejos</span></div><b aria-hidden="true">›</b></a>
     <a class="mi menu-link" href="legal.html#privacidad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Privacidad y términos<span>Qué guardamos y cómo borrarlo</span></div><b aria-hidden="true">›</b></a>
     <button class="mi menu-link" id="logoutBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M10 12h10m-4-4 4 4-4 4"/></svg><div>Cerrar sesión<span id="logoutSub"></span></div></button>
@@ -308,6 +313,9 @@ a.mi{text-decoration:none;color:inherit}
   <div class="wr-select"><select id="year" aria-label="Año"></select><select id="wrMonth" aria-label="Mes"></select></div>
   <div id="wr"></div><button class="history-more" id="exportStory">Compartir esta historia</button>
 </div></div>
+
+<div class="auth" id="modal" hidden><div class="in"><div class="tk" id="modalCard" role="dialog" aria-modal="true"></div></div></div>
+<div class="auth" id="adminView" hidden><div class="in"><button class="group-back" id="closeAdmin">← Volver</button><div id="adminBody"></div></div></div>
 
 <div class="auth" id="welcome" hidden><div class="in">
   <div class="brand" style="font-size:52px;margin:6px 0 18px">Drinking<br>Wrapped</div>
@@ -726,6 +734,7 @@ async function api(action,data={},account=me){
   let r;try{r=await fetch(API_BASE+"/api/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined})}catch(e){throw new Error("Sin conexión. Los grupos necesitan internet.")}
   const j=await r.json().catch(()=>({error:"El servidor respondió algo raro ("+r.status+")"}));
   if(r.status===401&&account?.id===me?.id&&! ["login","register"].includes(action)){syncMessage="Sesión vencida · Tus registros siguen guardados. Volvé a iniciar sesión para sincronizar.";warn()}
+  if(account?.id===me?.id&&(j.code==="suspended"||j.code==="ageCheck"))setTimeout(()=>j.code==="suspended"?showSuspended(j.error):showAgeCheck(),0);
   if(!r.ok)throw new Error(j.error||"Error "+r.status);
   return j;
 }
@@ -757,6 +766,7 @@ async function doSync(){
       if(!current())return false;
       if(state.prefsPending){const sent=state.prefsPending;await api("savePreferences",{prefs:state.prefs},account);state=await accountTx(id,st=>{if(st.prefsPending===sent)delete st.prefsPending;return st});if(!current())return false;}
       const remote=await api("me",{},account);
+      if(current()){if(remote.suspended)showSuspended();else if(remote.ageCheck)showAgeCheck();$("#openAdmin").hidden=!remote.isAdmin}
       if(remote.schema!==2||typeof remote.shareEnabled!=="boolean"||!Array.isArray(remote.entries)||!Array.isArray(remote.deleted))throw Error("Actualizá también la API del servidor.");
       if(sharedRequests.some(x=>{const row=remote.entries.find(e=>Number(e.id)===Number(x.id));return row&&(Array.isArray(row.creditedTo)?row.creditedTo.length:0)<x.count}))toast("Algunos acompañantes no recibieron el trago");
       const applyRemote=st=>{
@@ -836,8 +846,53 @@ async function openFriends(){
  }catch(e){if(me?.id===account&&!panel.hidden)panel.innerHTML='<button class="group-back" data-friend="back">← Atrás</button><div class="tk">'+esc(e.message)+'</div>'}
 }
 function blockedHtml(r){const L=r.blocked||[];return L.length?`<div class="tk"><h2 class="h">Bloqueados (${L.length})</h2>${L.map(u=>`<div class="member-admin-row"><b>${esc(u.name)}</b><button class="lnk" data-friend="unblock" data-id="${esc(u.id)}">Desbloquear</button></div>`).join("")}<p class="mut" style="font-size:12px">Las personas bloqueadas no pueden sumarte tragos ni agregarte de amigo.</p></div>`:""}
+/* ---------- Moderación: motivo del reporte, edad, suspensión ---------- */
+function modal(html){$("#sheet").hidden=true;$("#modalCard").innerHTML=html;$("#modal").hidden=false;return $("#modalCard")}
+function closeModal(){$("#modal").hidden=true;$("#modalCard").innerHTML=""}
+function askReport(name,isMsg){return new Promise(done=>{
+  const card=modal(`<h2 class="h">Reportar${isMsg?" mensaje":""}</h2><p class="mut">¿Qué pasa con ${esc(name)}? Lo revisamos nosotros; un solo reporte no borra ninguna cuenta.</p>
+  <div class="report-kinds">${[["minor","Es menor de 18"],["abuse","Insultos o acoso"],["spam","Spam"],["other","Otro"]].map(([k,n])=>`<label class="chip"><input type="radio" name="rk" value="${k}"> ${n}</label>`).join("")}</div>
+  <label class="l" for="reportText">Contanos un poco más (opcional)</label><input id="reportText" maxlength="500" autocomplete="off">
+  <button class="big" data-r="send">Enviar reporte</button><button class="lnk" data-r="cancel" style="display:block;margin:12px auto 0">Cancelar</button>`);
+  card.onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;if(b.dataset.r==="cancel"){closeModal();return done(null)}
+    const k=card.querySelector('input[name="rk"]:checked');if(!k)return toast("Elegí un motivo");const v={kind:k.value,reason:$("#reportText").value.trim()};closeModal();done(v)}})}
+let ageShown=false;
+function showAgeCheck(){if(ageShown||!me)return;ageShown=true;
+  const card=modal(`<h2 class="h">Confirmá tu edad</h2><p>Algunas personas indicaron que podrías ser menor de 18. Drinking Wrapped es solo para mayores. Poné tu fecha de nacimiento para seguir usando la app.</p>
+  <label class="l" for="birthInput">Fecha de nacimiento</label><input id="birthInput" type="date" max="${ds(new Date())}" required>
+  <p class="mut" style="font-size:13px">Si sos menor de 18, tu cuenta y tus datos se eliminan.</p><button class="big" data-a="ok">Confirmar</button><button class="lnk" data-a="out" style="display:block;margin:12px auto 0">Cerrar sesión</button><p class="aerr" id="ageErr"></p>`);
+  card.onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;
+    if(b.dataset.a==="out"){closeModal();ageShown=false;localSignOut();return}
+    const birth=$("#birthInput").value;if(!birth)return $("#ageErr").textContent="Poné tu fecha de nacimiento";b.disabled=true;
+    try{const r=await api("confirmAge",{birth});closeModal();ageShown=false;if(r.deleted){localSignOut();toast("Tu cuenta se eliminó porque la app es solo para mayores de 18",5000)}else{toast("Gracias, listo");queueSync()}}catch(x){$("#ageErr").textContent=x.message;b.disabled=false}}}
+let suspShown=false;
+function showSuspended(msg){if(suspShown||!me)return;suspShown=true;
+  const card=modal(`<h2 class="h">Cuenta suspendida</h2><p>${esc(msg||"Tu cuenta está suspendida por reportes de otras personas.")}</p><p class="mut" style="font-size:14px">Tus tragos siguen guardados en este dispositivo. Si creés que es un error, escribinos a <a href="mailto:drinkingapp3@gmail.com">drinkingapp3@gmail.com</a>.</p>
+  <button class="big" data-s="out">Cerrar sesión</button><button class="lnk" data-s="del" style="display:block;margin:12px auto 0">Eliminar mi cuenta</button>`);
+  card.onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;closeModal();suspShown=false;
+    if(b.dataset.s==="out")localSignOut();else{$("#sheet").hidden=false;menuPage(true);$("#deleteAccountForm").hidden=false}}}
+function localSignOut(){const account=me;ready=false;clearTimeout(syncT);me=null;saveMe();activeState=null;log=[];clearShare();$("#drinkComment").value="";syncMessage="";warn();resetPhoto();G.list=null;G.cur=null;G.data=null;$("#openAdmin").hidden=true;drawTiles();drawList();show("log");aMode="login";gate();if(navigator.onLine&&account)api("logout",{},account).catch(()=>{})}
+
+/* ---------- Panel de admin ---------- */
+let adminData=null;
+async function openAdmin(){$("#sheet").hidden=true;$("#adminView").hidden=false;document.body.style.overflow="hidden";$("#adminBody").innerHTML='<div class="tk">Cargando reportes…</div>';
+  try{adminData=await api("adminReports");drawAdmin()}catch(e){$("#adminBody").innerHTML='<div class="tk">'+esc(e.message)+'</div>'}}
+function drawAdmin(){const {reports,people,reasons}=adminData;const P=id=>people[id]||{name:"?"};
+  const status=p=>p.gone?'<span class="admin-tag">BORRADA</span>':p.suspended?'<span class="admin-tag">SUSPENDIDA</span>':p.ageCheck?'<span class="admin-tag">CONFIRMANDO EDAD</span>':p.ageVerified?'<span class="admin-tag">EDAD CONFIRMADA</span>':"";
+  $("#adminBody").innerHTML=`<div class="tk"><h2 class="h">Panel de admin</h2><p class="mut" style="margin:0">Reglas automáticas: 2 personas distintas que digan "menor" → la cuenta tiene que confirmar su edad (si es menor, se borra sola). Si ya confirmó y la reportan 4 → se suspende. 3 por insultos o spam → se suspende. 2 reportes a un mensaje → se oculta. Cuando algo se suspende te llega un mail.</p></div>
+  ${reports.length?reports.map(x=>{const t=P(x.target);return`<div class="tk admin-report"><div class="admin-top"><b>${esc(reasons[x.kind]||x.reason||"Reporte")}</b><small>${(d=>dmy(ds(d))+" "+hm(d))(new Date(x.at))}</small></div>
+    <p style="margin:6px 0"><b>${esc(t.name||x.targetName)}</b> ${status(t)}<br><span class="mut">reportado por ${esc(P(x.by).name)}${x.group?" · grupo "+esc(x.group):""} · ${x.count||1} ${x.count>1?"personas":"persona"}</span></p>
+    ${x.message?`<p class="admin-msg">“${esc(x.message)}”</p>`:""}${x.reason&&x.kind?`<p class="mut" style="margin:4px 0">${esc(x.reason)}</p>`:""}${x.action?`<p class="mut" style="margin:4px 0">Automático: ${esc(x.action)}</p>`:""}
+    <div class="admin-acts"><button class="lnk" data-adm="dismiss" data-rid="${esc(x.rid||"")}">Descartar</button>${t.gone?"":`${t.suspended?`<button class="lnk" data-adm="unsuspend" data-id="${esc(x.target)}">Reactivar</button>`:`<button class="lnk" data-adm="suspend" data-id="${esc(x.target)}">Suspender</button>`}<button class="lnk" data-adm="askAge" data-id="${esc(x.target)}">Pedir edad</button><button class="lnk kick-btn" data-adm="delete" data-id="${esc(x.target)}" data-name="${esc(t.name)}">Borrar cuenta</button>`}</div></div>`}).join(""):'<div class="tk mut">No hay reportes. 🎉</div>'}`}
+$("#openAdmin").onclick=openAdmin;
+$("#closeAdmin").onclick=()=>{$("#adminView").hidden=true;document.body.style.overflow=""};
+$("#adminBody").addEventListener("click",async e=>{const b=e.target.closest("[data-adm]");if(!b)return;const op=b.dataset.adm;
+  if(op==="delete"&&!confirm(`¿Borrar definitivamente la cuenta de ${b.dataset.name}? No se puede deshacer.`))return;
+  if(op==="suspend"&&!confirm("¿Suspender esta cuenta? Vas a poder reactivarla."))return;
+  b.disabled=true;try{await api("adminAction",{op,target:b.dataset.id,rid:b.dataset.rid});toast("Listo");await openAdmin()}catch(x){toast(x.message);b.disabled=false}});
+
 async function safetyAction(act,m,code){
-  if(act==="report"){const reason=prompt(`¿Por qué querés reportar a ${m.name}? (opcional)`,"");if(reason===null)return;await api("report",{target:m.id,reason,code});toast("Gracias. Revisamos los reportes a la brevedad.",3500);return}
+  if(act==="report"){const v=await askReport(m.name,false);if(!v)return;await api("report",{target:m.id,...v,code});toast("Gracias. Revisamos los reportes a la brevedad.",3500);return}
   if(!confirm(`¿Bloquear a ${m.name}? No va a poder sumarte tragos ni agregarte de amigo. Si son amigos, se elimina la amistad.`))return;
   await api("block",{target:m.id});await refreshPeople();toast(m.name+" bloqueado");
 }
@@ -880,7 +935,7 @@ async function chatAction(act,bt){const C=G.chat,m=C?.messages.find(x=>x.id===bt
   if(act==="chat-quick"){const inp=$("#chatInput");inp.value=bt.dataset.t;inp.focus();if(bt.dataset.t.endsWith(" "))return;$("#chatForm").requestSubmit();return}
   if(!m)return;
   if(act==="chat-del"){if(!confirm("¿Borrar este mensaje?"))return;const r=await api("deleteGroupMessage",{code:G.data.code,mid:m.id});G.chat={...C,messages:r.messages};drawChat();return}
-  if(act==="chat-report"){const reason=prompt(`¿Por qué reportás este mensaje de ${m.name}? (opcional)`,"");if(reason===null)return;await api("report",{target:m.uid,reason,code:G.data.code,message:m.text});toast("Gracias. Revisamos los reportes a la brevedad.",3500)}
+  if(act==="chat-report"){const v=await askReport(m.name,true);if(!v)return;await api("report",{target:m.uid,...v,code:G.data.code,message:m.text,mid:m.id});toast("Gracias. Revisamos los reportes a la brevedad.",3500);loadChat()}
 }
 function drawGroup(){
   const D=G.data,{a,b,label}=range(G.per,G.off);
