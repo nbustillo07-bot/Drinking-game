@@ -60,6 +60,10 @@ async function auth(b) {
   if (!u) fail(401, "Usuario inválido");
   if (b.token && (b.fingerprint ? b.fingerprint !== hash(u.ph) : await r("GET", "resetDone:"+b.id))) fail(401,"Sesión vencida, entrá de nuevo");
   if (!b.token && (!u.sh || u.sh !== hash(b.secret))) fail(401, "Usuario inválido");
+  // Cuenta suspendida o con edad a confirmar: solo puede ver su estado, confirmar edad, salir o borrar la cuenta.
+  const free = ["me", "confirmAge", "deleteAccount", "logout"].includes(b.action);
+  if (u.suspended && !free) { const e = new Error("Tu cuenta está suspendida. Si creés que es un error, escribinos a " + NOTIFY_TO); e.status = 403; e.code = "suspended"; throw e; }
+  if (u.ageCheck && !free) { const e = new Error("Antes de seguir, confirmá tu edad"); e.status = 403; e.code = "ageCheck"; throw e; }
   return u;
 }
 
@@ -132,6 +136,24 @@ function fullEntries(list) {
   });
 }
 
+// ---------- Moderación ----------
+// Reglas automáticas: un solo reporte nunca alcanza; cada persona cuenta una vez por motivo.
+const REASONS = { minor: "Es menor de 18", abuse: "Insultos o acoso", spam: "Spam", other: "Otro" };
+const ADMIN_EMAILS = String(process.env.ADMIN_EMAILS || "").toLowerCase().split(",").map(x => x.trim()).filter(Boolean);
+const NOTIFY_TO = process.env.ADMIN_NOTIFY_EMAIL || "drinkingapp3@gmail.com";
+const isAdmin = u => !!(u && u.email && ADMIN_EMAILS.includes(u.email));
+async function notifyAdmin(subject, text) {
+  if (!process.env.RESEND_API_KEY) return;
+  try {
+    await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: process.env.REPORT_FROM_EMAIL || "Drinking Wrapped <onboarding@resend.dev>", to: [NOTIFY_TO], subject, text }), signal: AbortSignal.timeout(8000) });
+  } catch { console.error("No se pudo mandar el aviso al admin"); }
+}
+async function setUserFlags(id, fn) {
+  const u = JSON.parse((await r("GET", "user:" + id)) || "null"); if (!u) return null;
+  fn(u); await r("SET", "user:" + id, JSON.stringify(u)); return u;
+}
+
 // Charla de grupo: mensajes cortos, sin chats individuales. Se borran solos a los 7 días.
 const CHAT_TTL = 60 * 60 * 24 * 7, CHAT_MAX = 100, CHAT_LEN = 280;
 const BAD = ["trolo","trola","maricon","maricón","puto","puta","putita","mogolico","mogólico","retrasado","retrasada","sidoso","bolita","paragua","perucho","negro de mierda","judio de mierda","judío de mierda"];
@@ -147,7 +169,7 @@ async function chatList(code, viewer) {
   const now = Date.now(), msgs = raw.map(x => { try { return JSON.parse(x) } catch { return null } }).filter(m => m && now - m.at < CHAT_TTL * 1000);
   const ids = [...new Set(msgs.map(m => m.uid))];
   const [users, blocked] = await Promise.all([ids.length ? r("MGET", ...ids.map(id => "user:" + id)) : [], r("SMEMBERS", "blocks:" + viewer)]);
-  const names = {}; ids.forEach((id, i) => { if (users[i]) names[id] = JSON.parse(users[i]).name; });
+  const names = {}; ids.forEach((id, i) => { if (users[i]) { const u = JSON.parse(users[i]); if (!u.suspended) names[id] = u.name; } });
   const hide = new Set(blocked || []);
   // Cuentas eliminadas o bloqueadas no se muestran.
   return msgs.filter(m => names[m.uid] && !hide.has(m.uid)).reverse().map(m => m.type === "drink" ? { id: m.id, uid: m.uid, name: names[m.uid], type: "drink", drink: m.drink, qty: m.qty, at: m.at } : { id: m.id, uid: m.uid, name: names[m.uid], text: m.text, at: m.at });
@@ -169,6 +191,48 @@ async function postDrinkActivity(id, added) {
         for i=3,#ARGV do redis.call('LPUSH',k,ARGV[i]) end
         redis.call('LTRIM',k,0,${CHAT_MAX - 1}); redis.call('EXPIRE',k,${CHAT_TTL}) end end
     return 1`, 0, id, JSON.stringify(codes), ...msgs);
+}
+
+// Borra todos los datos de una cuenta (lo usan "Eliminar cuenta", la verificación de edad y el panel de admin).
+async function deleteUserData(id, u, token) {
+    const check=u.ph||u.sh||"";
+    const result=await r("EVAL", `
+      local id=ARGV[1]; local raw=redis.call('GET','user:'..id)
+      if not raw then return 0 end
+      local u=cjson.decode(raw); if (u.ph or u.sh or '')~=ARGV[2] then return 0 end
+      for _,code in ipairs(redis.call('SMEMBERS','ug:'..id)) do
+        local graw=redis.call('GET','group:'..code)
+        redis.call('SREM','gm:'..code,id)
+        if graw then
+          local g=cjson.decode(graw); local members=redis.call('SMEMBERS','gm:'..code)
+          if #members==0 then redis.call('DEL','group:'..code,'gm:'..code,'gb:'..code)
+          else
+            if g.owner==id then
+              local best,rank=nil,nil
+              for _,m in ipairs(members) do local n=tonumber((g.joinOrder or {})[m]) or 0; if not best or n<rank or (n==rank and m<best) then best,rank=m,n end end
+              g.owner=best; if g.admins then g.admins[best]=nil end
+            end
+            if g.admins then g.admins[id]=nil end
+            if g.joinOrder then g.joinOrder[id]=nil end
+            redis.call('SET','group:'..code,cjson.encode(g))
+          end
+        end
+      end
+      for _,f in ipairs(redis.call('SMEMBERS','friends:'..id)) do redis.call('SREM','friends:'..f,id) end
+      local fc=redis.call('GET','friendCode:'..id); if fc then redis.call('DEL','friendLookup:'..fc) end
+      if type(u.email)=='string' then
+        if redis.call('GET','email:'..u.email)==id then redis.call('DEL','email:'..u.email) end
+        redis.call('DEL','tries:'..u.email)
+      end
+      redis.call('DEL',KEYS[1],KEYS[2],KEYS[3])
+      for _,blocker in ipairs(redis.call('SMEMBERS','blockedBy:'..id)) do redis.call('SREM','blocks:'..blocker,id) end
+      for _,target in ipairs(redis.call('SMEMBERS','blocks:'..id)) do redis.call('SREM','blockedBy:'..target,id) end
+      for _,prefix in ipairs({'user:','ug:','friends:','friendCode:','mine:','entries:','photos:','deleted:','sharedSent:','shareOpt:','resetDone:','prefs:','blocks:','blockedBy:'}) do redis.call('DEL',prefix..id) end
+      return 1
+    `,3,'reset:'+hash(u.email||''),'resetRate:'+hash(u.email||''),'session:'+hash(token||''),id,check);
+    if(result!==1) fail(409,"No se pudo eliminar la cuenta");
+    await r("DEL", ...Object.keys(REASONS).map(k => "rep:" + id + ":" + k));
+    if (blob) { try { let cursor; do { const l = await blob.list({ prefix: "photos/" + id + "/", cursor, limit: 1000 }); if (l.blobs.length) await blob.del(l.blobs.map(x => x.url)); cursor = l.hasMore ? l.cursor : null; } while (cursor); } catch (e) { console.error("No se pudieron borrar las fotos de Blob"); } }
 }
 
 const actions = {
@@ -287,12 +351,61 @@ const actions = {
   async report(b) {
     await auth(b); const id=String(b.target||""); if(!/^[a-f0-9]{24}$/.test(id)||id===b.id) fail(400,"Usuario inválido");
     await limitIp(b,"report",20,3600,"Ya mandaste varios reportes. Probá más tarde.");
-    const reason=String(b.reason||"").normalize("NFC").trim().slice(0,500), message=String(b.message||"").slice(0,CHAT_LEN);
-    const u=JSON.parse(await r("GET","user:"+id)||"null");
-    await r("LPUSH","reports",JSON.stringify({at:new Date().toISOString(),by:b.id,target:id,targetName:u?u.name:"",group:String(b.code||"").slice(0,12),reason,message}));
+    const kind=Object.hasOwn(REASONS,b.kind)?b.kind:"other";
+    const reason=(typeof b.reason==="string"?b.reason:"").normalize("NFC").trim().slice(0,500), message=(typeof b.message==="string"?b.message:"").slice(0,CHAT_LEN);
+    const code=String(b.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12), mid=/^[a-f0-9]{12}$/.test(String(b.mid||""))?String(b.mid):"";
+    const target=JSON.parse(await r("GET","user:"+id)||"null"); if(!target) fail(404,"Esa cuenta ya no existe");
+    // Cada persona cuenta una sola vez por motivo.
+    const fresh=await r("SADD","rep:"+id+":"+kind,b.id); await r("EXPIRE","rep:"+id+":"+kind,60*60*24*90);
+    const count=await r("SCARD","rep:"+id+":"+kind);
+    let action="";
+    // Mensaje de la charla reportado por 2 personas distintas: se oculta para todos.
+    if(mid&&code&&await r("SISMEMBER","gm:"+code,b.id)){
+      await r("SADD","mrep:"+code+":"+mid,b.id); await r("EXPIRE","mrep:"+code+":"+mid,60*60*24*8);
+      if(await r("SCARD","mrep:"+code+":"+mid)>=2){
+        await r("EVAL",`for _,raw in ipairs(redis.call('LRANGE',KEYS[1],0,-1)) do local ok,m=pcall(cjson.decode,raw) if ok and m.id==ARGV[1] then redis.call('LREM',KEYS[1],1,raw) return 1 end end return 0`,1,"gmsg:"+code,mid);
+        action="mensaje oculto";
+      }
+    }
+    if(fresh&&!target.suspended){
+      if(kind==="minor"&&!target.ageVerifiedAt&&count>=2&&!target.ageCheck){await setUserFlags(id,u=>{u.ageCheck=Date.now()});action="debe confirmar su edad";}
+      else if(kind==="minor"&&target.ageVerifiedAt&&count>=4){await setUserFlags(id,u=>{u.suspended={at:Date.now(),why:"Reportada como menor por "+count+" personas después de confirmar su edad"}});action="suspendida";}
+      else if((kind==="abuse"||kind==="spam")&&count>=3){await setUserFlags(id,u=>{u.suspended={at:Date.now(),why:REASONS[kind]+" ("+count+" personas)"}});action="suspendida";}
+    }
+    await r("LPUSH","reports",JSON.stringify({rid:hex(6),at:new Date().toISOString(),by:b.id,target:id,targetName:target.name,group:code,kind,reason,message,count,action}));
     await r("LTRIM","reports",0,999);
+    if(action==="suspendida") await notifyAdmin("Cuenta suspendida: "+target.name,`La cuenta "${target.name}" (${id}) quedó suspendida automáticamente.\nMotivo: ${REASONS[kind]} — ${count} personas distintas.\nÚltimo comentario: ${reason||"(sin comentario)"}\n\nRevisala en el Panel de admin de la app: podés reactivarla o borrarla.`);
     return {ok:true};
   },
+  async confirmAge(b) {
+    const u=await auth(b);
+    const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(b.birth||"")); if(!m) fail(400,"Poné tu fecha de nacimiento");
+    const birth=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])); if(isNaN(birth)||+m[1]<1900) fail(400,"Fecha inválida");
+    const now=new Date(); let age=now.getUTCFullYear()-birth.getUTCFullYear(); if(now.getUTCMonth()<birth.getUTCMonth()||(now.getUTCMonth()===birth.getUTCMonth()&&now.getUTCDate()<birth.getUTCDate())) age--;
+    if(age<18){ await deleteUserData(b.id,u,b.token); return {deleted:true}; }
+    await setUserFlags(b.id,x=>{delete x.ageCheck;x.ageVerifiedAt=Date.now();x.birthYear=+m[1]});
+    return {ok:true};
+  },
+  // ---------- Panel de admin (solo cuentas en ADMIN_EMAILS) ----------
+  async adminReports(b) {
+    const u=await auth(b); if(!isAdmin(u)) fail(403,"Solo administradores");
+    const raw=(await r("LRANGE","reports",0,149))||[];const list=raw.map(x=>{try{return JSON.parse(x)}catch{return null}}).filter(Boolean);
+    const ids=[...new Set(list.flatMap(x=>[x.by,x.target]))];const vals=ids.length?await r("MGET",...ids.map(id=>"user:"+id)):[];
+    const people={};ids.forEach((id,i)=>{const v=vals[i]&&JSON.parse(vals[i]);people[id]=v?{name:v.name,suspended:!!v.suspended,ageCheck:!!v.ageCheck,ageVerified:!!v.ageVerifiedAt}:{name:"(cuenta borrada)",gone:true}});
+    return {reports:list,people,reasons:REASONS};
+  },
+  async adminAction(b) {
+    const u=await auth(b); if(!isAdmin(u)) fail(403,"Solo administradores");
+    const op=String(b.op||""),id=String(b.target||""),rid=String(b.rid||"");
+    if(op==="dismiss"){ await r("EVAL",`for _,raw in ipairs(redis.call('LRANGE',KEYS[1],0,-1)) do local ok,m=pcall(cjson.decode,raw) if ok and m.rid==ARGV[1] then redis.call('LREM',KEYS[1],1,raw) return 1 end end return 0`,1,"reports",rid); return {ok:true}; }
+    if(!/^[a-f0-9]{24}$/.test(id)||id===b.id) fail(400,"Usuario inválido");
+    if(op==="suspend"){ if(!await setUserFlags(id,x=>{x.suspended={at:Date.now(),why:"Suspendida por un administrador"}})) fail(404,"Esa cuenta ya no existe"); return {ok:true}; }
+    if(op==="unsuspend"){ if(!await setUserFlags(id,x=>{delete x.suspended;delete x.ageCheck})) fail(404,"Esa cuenta ya no existe"); for(const k of Object.keys(REASONS)) await r("DEL","rep:"+id+":"+k); return {ok:true}; }
+    if(op==="askAge"){ if(!await setUserFlags(id,x=>{x.ageCheck=Date.now();delete x.ageVerifiedAt})) fail(404,"Esa cuenta ya no existe"); return {ok:true}; }
+    if(op==="delete"){ const t=JSON.parse(await r("GET","user:"+id)||"null"); if(!t) fail(404,"Esa cuenta ya no existe"); await deleteUserData(id,t,""); return {ok:true}; }
+    fail(400,"Acción inválida");
+  },
+
   async rotateFriendCode(b) {
     await auth(b); const code=hex(12);
     await r("EVAL",`local old=redis.call('GET',KEYS[1]); if old then redis.call('DEL','friendLookup:'..old) end; redis.call('SET',KEYS[1],ARGV[1]); redis.call('SET','friendLookup:'..ARGV[1],ARGV[2]); return 1`,1,"friendCode:"+b.id,code,b.id);return {code};
@@ -314,43 +427,7 @@ const actions = {
     const u=await auth(b);
     // Cuentas con mail confirman con contraseña; las cuentas viejas sin mail ya se validaron con su clave secreta en auth().
     if(u.email && !checkPw(b.password,u)) fail(403,"Contraseña incorrecta");
-    const check=u.ph||u.sh||"";
-    const result=await r("EVAL", `
-      local id=ARGV[1]; local raw=redis.call('GET','user:'..id)
-      if not raw then return 0 end
-      local u=cjson.decode(raw); if (u.ph or u.sh or '')~=ARGV[2] then return 0 end
-      for _,code in ipairs(redis.call('SMEMBERS','ug:'..id)) do
-        local graw=redis.call('GET','group:'..code)
-        redis.call('SREM','gm:'..code,id)
-        if graw then
-          local g=cjson.decode(graw); local members=redis.call('SMEMBERS','gm:'..code)
-          if #members==0 then redis.call('DEL','group:'..code,'gm:'..code,'gb:'..code)
-          else
-            if g.owner==id then
-              local best,rank=nil,nil
-              for _,m in ipairs(members) do local n=tonumber((g.joinOrder or {})[m]) or 0; if not best or n<rank or (n==rank and m<best) then best,rank=m,n end end
-              g.owner=best; if g.admins then g.admins[best]=nil end
-            end
-            if g.admins then g.admins[id]=nil end
-            if g.joinOrder then g.joinOrder[id]=nil end
-            redis.call('SET','group:'..code,cjson.encode(g))
-          end
-        end
-      end
-      for _,f in ipairs(redis.call('SMEMBERS','friends:'..id)) do redis.call('SREM','friends:'..f,id) end
-      local fc=redis.call('GET','friendCode:'..id); if fc then redis.call('DEL','friendLookup:'..fc) end
-      if type(u.email)=='string' then
-        if redis.call('GET','email:'..u.email)==id then redis.call('DEL','email:'..u.email) end
-        redis.call('DEL','tries:'..u.email)
-      end
-      redis.call('DEL',KEYS[1],KEYS[2],KEYS[3])
-      for _,blocker in ipairs(redis.call('SMEMBERS','blockedBy:'..id)) do redis.call('SREM','blocks:'..blocker,id) end
-      for _,target in ipairs(redis.call('SMEMBERS','blocks:'..id)) do redis.call('SREM','blockedBy:'..target,id) end
-      for _,prefix in ipairs({'user:','ug:','friends:','friendCode:','mine:','entries:','photos:','deleted:','sharedSent:','shareOpt:','resetDone:','prefs:','blocks:','blockedBy:'}) do redis.call('DEL',prefix..id) end
-      return 1
-    `,3,'reset:'+hash(u.email||''),'resetRate:'+hash(u.email||''),'session:'+hash(b.token||''),b.id,check);
-    if(result!==1) fail(409,"No se pudo eliminar la cuenta");
-    if (blob) { try { let cursor; do { const l = await blob.list({ prefix: "photos/" + b.id + "/", cursor, limit: 1000 }); if (l.blobs.length) await blob.del(l.blobs.map(x => x.url)); cursor = l.hasMore ? l.cursor : null; } while (cursor); } catch (e) { console.error("No se pudieron borrar las fotos de Blob"); } }
+    await deleteUserData(b.id, u, b.token);
     return {ok:true};
   },
 
@@ -544,7 +621,7 @@ const actions = {
     const u = await auth(b);
     const [raw, deleted] = await r("EVAL", `return {redis.call('GET', KEYS[1]) or '[]', redis.call('SMEMBERS', KEYS[2])}`, 2, "mine:"+b.id, "deleted:"+b.id);
     const prefRaw=await r("GET","prefs:"+b.id);
-    return { schema: 2, prefs:prefRaw?JSON.parse(prefRaw):null, shareEnabled: (await r('GET','shareOpt:'+b.id)) !== 'off', name: u.name, entries: JSON.parse(raw), deleted: deleted.map(Number) };
+    return { schema: 2, prefs:prefRaw?JSON.parse(prefRaw):null, shareEnabled: (await r('GET','shareOpt:'+b.id)) !== 'off', name: u.name, entries: JSON.parse(raw), deleted: deleted.map(Number), ageCheck: !!u.ageCheck, suspended: !!u.suspended, isAdmin: isAdmin(u) };
   },
 
   async myPhotos(b) {
@@ -806,6 +883,7 @@ module.exports = async (req, res) => {
   try {
     res.status(200).json(await fn(b));
   } catch (e) {
-    res.status(e.status || 500).json({ error: e.status ? e.message : "Error del servidor" });
+    if (!e.status) console.error(b.action, e.message);
+    res.status(e.status || 500).json(e.status ? (e.code ? { error: e.message, code: e.code } : { error: e.message }) : { error: "Error del servidor" });
   }
 };
