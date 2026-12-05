@@ -129,7 +129,7 @@ function fullEntries(list) {
 const CHAT_TTL = 60 * 60 * 24 * 7, CHAT_MAX = 100, CHAT_LEN = 280;
 const BAD = ["trolo","trola","maricon","maricón","puto","puta","putita","mogolico","mogólico","retrasado","retrasada","sidoso","bolita","paragua","perucho","negro de mierda","judio de mierda","judío de mierda"];
 const BAD_RE = new RegExp("(^|[^\\p{L}])(" + BAD.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?=$|[^\\p{L}])", "giu");
-const cleanMsg = t => String(t || "").normalize("NFC").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, CHAT_LEN).replace(BAD_RE, (m, pre, w) => pre + "*".repeat([...w].length));
+const cleanMsg = t => (typeof t === "string" ? t : "").normalize("NFC").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().replace(/^(.{0,280})[\s\S]*$/u, "$1").replace(BAD_RE, (m, pre, w) => pre + "*".repeat([...w].length));
 async function requireMember(b) {
   const code = String(b.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (!code || !(await r("SISMEMBER", "gm:" + code, b.id))) fail(403, "No sos parte de este grupo");
@@ -149,7 +149,8 @@ async function chatList(code, viewer) {
 // Aviso en la charla de cada grupo cuando alguien suma tragos recientes (de hoy o ayer, no cargas viejas).
 async function postDrinkActivity(id, added) {
   const recent = new Date(Date.now() - 36 * 3600 * 1000).toISOString().slice(0, 10);
-  const items = added.filter(([d]) => d >= recent);
+  const tomorrow = new Date(Date.now() + 36 * 3600 * 1000).toISOString().slice(0, 10);
+  const items = added.filter(([d]) => d >= recent && d <= tomorrow);
   if (!items.length) return;
   const codes = (await r("SMEMBERS", "ug:" + id)) || [];
   if (!codes.length) return;
@@ -558,17 +559,21 @@ const actions = {
     await limitIp(b, "create", 20, 3600);
     const name = cleanName(b.name);
     if (!name) fail(400, "Poné un nombre para el grupo");
-    if ((await r("SCARD", "ug:" + b.id)) >= MAX_GROUPS) fail(400, "Llegaste al máximo de grupos");
-    let code;
-    for (let i = 0; i < 8; i++) {
-      code = newCode();
-      if (await r("SET", "group:" + code, JSON.stringify({ name, owner: b.id, created: Date.now(), joinOrder: { [b.id]: 1 }, nextJoinOrder: 1 }), "NX")) break;
-      code = null;
-    }
-    if (!code) fail(500, "No se pudo crear el grupo, probá de nuevo");
-    await r("SADD", "gm:" + code, b.id);
-    await r("SADD", "ug:" + b.id, code);
-    return { code, name, isAdmin: true };
+    // Un solo alta a la vez por persona, así pedidos simultáneos no pasan el máximo.
+    if ((await r("SET", "creating:" + b.id, "1", "NX", "EX", 10)) !== "OK") fail(429, "Ya estás creando un grupo, esperá un segundo");
+    try {
+      if ((await r("SCARD", "ug:" + b.id)) >= MAX_GROUPS) fail(400, "Llegaste al máximo de grupos");
+      let code;
+      for (let i = 0; i < 8; i++) {
+        code = newCode();
+        if (await r("SET", "group:" + code, JSON.stringify({ name, owner: b.id, created: Date.now(), joinOrder: { [b.id]: 1 }, nextJoinOrder: 1 }), "NX")) break;
+        code = null;
+      }
+      if (!code) fail(500, "No se pudo crear el grupo, probá de nuevo");
+      await r("SADD", "gm:" + code, b.id);
+      await r("SADD", "ug:" + b.id, code);
+      return { code, name, isAdmin: true };
+    } finally { await r("DEL", "creating:" + b.id); }
   },
 
   async joinGroup(b) {
@@ -730,11 +735,13 @@ const actions = {
     const g = JSON.parse((await r("GET", "group:" + code)) || "null");
     if (!g) fail(404, "El grupo ya no existe");
     const ids = (await r("SMEMBERS", "gm:" + code)) || [];
+    const since = (new Date().getUTCFullYear() - 1) + "-01-01";
     const members = [];
     for (const id of ids) {
       const u = JSON.parse((await r("GET", "user:" + id)) || "null");
       if (!u) continue;
-      const e = JSON.parse((await r("GET", "entries:" + id)) || "[]");
+      // Solo desde el 1 de enero del año pasado: alcanza para semana, mes y año, y mantiene liviana la respuesta.
+      const e = JSON.parse((await r("GET", "entries:" + id)) || "[]").filter(x => x[0] >= since);
       members.push({ id, name: u.name, entries: e, isAdmin: id === g.owner || (g.admins || {})[id] === true });
     }
     const isAdmin = (g.owner === b.id || (g.admins || {})[b.id] === true);
