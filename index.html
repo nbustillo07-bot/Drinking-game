@@ -140,7 +140,7 @@ tr.me td{font-weight:800}
 .inv a{background:#1f9d55;color:#fff}
 .inv button{background:var(--paper);color:var(--ink)}
 .notice{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--paper2);color:var(--fg);box-shadow:4px 4px 0 var(--ink);font-size:14px;line-height:1.35;font-weight:700}.notice strong{display:block;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}.notice .dotx{flex:none;width:12px;height:12px;border-radius:99px;border:2px solid var(--ink);margin-top:3px;background:var(--yel)}.notice.offline .dotx{background:var(--yel)}.notice.pending .dotx,.notice.sync .dotx{background:#79d983}.notice.warn .dotx{background:#ff9b54}.notice.error{background:var(--yel);color:var(--ink)}.notice.error .dotx{background:#ff6b57}.err{background:var(--yel);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-weight:700;font-size:14px}
-#toast{position:fixed;left:50%;bottom:calc(var(--bot) + 92px);transform:translateX(-50%) translateY(20px);background:var(--yel);color:var(--ink);border:2px solid var(--ink);font-weight:800;padding:10px 16px;border-radius:8px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(var(--bot) + 92px);transform:translateX(-50%) translateY(20px);background:var(--yel);color:var(--ink);border:2px solid var(--ink);font-weight:800;padding:10px 16px;border-radius:8px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -187,7 +187,15 @@ button:not(:disabled):active,.photo-pick:active{transform:scale(.965)}
 #wrapView:not([hidden]){animation:dwFade 200ms ease both}
 #photoView:not([hidden]) img{animation:dwZoom 240ms ease-out both}
 @media(prefers-reduced-motion:reduce){button,.photo-pick,.wr-progress button{transition:none!important}.sheet:not([hidden]),.sheet:not([hidden])>div,#wrapView:not([hidden]),#photoView:not([hidden]) img{animation:none!important}}
-.pref-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.pref-head .h{margin:0}.pref-edit,.pref-actions button{border:2px solid var(--line);background:var(--paper2);color:var(--fg);border-radius:6px;padding:8px;font:700 13px Archivo,sans-serif;cursor:pointer}.pref-row{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px dashed var(--mut)}.pref-row b{flex:1;overflow-wrap:anywhere}.pref-actions{display:flex;gap:5px;flex-wrap:wrap}.pref-dialog{margin:auto;max-height:85dvh;overflow:auto;width:min(92vw,440px)}.pref-dialog::backdrop{background:#0009}.pref-measure{display:grid;grid-template-columns:1fr 90px 40px;gap:6px;margin:8px 0}.pref-measure button{border:2px solid var(--line);border-radius:6px;background:var(--paper2);color:var(--fg)}#drinkSuggestion{margin-top:12px;padding:10px;border:2px dashed var(--line);border-radius:6px} </style>
+.pref-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.pref-head .h{margin:0}.pref-edit,.pref-actions button{border:2px solid var(--line);background:var(--paper2);color:var(--fg);border-radius:6px;padding:8px;font:700 13px Archivo,sans-serif;cursor:pointer}.pref-row{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px dashed var(--mut)}.pref-row b{flex:1;overflow-wrap:anywhere}.pref-actions{display:flex;gap:5px;flex-wrap:wrap}.pref-dialog{margin:auto;max-height:85dvh;overflow:auto;width:min(92vw,440px)}.pref-dialog::backdrop{background:#0009}.pref-measure{display:grid;grid-template-columns:1fr 90px 40px;gap:6px;margin:8px 0}.pref-measure button{border:2px solid var(--line);border-radius:6px;background:var(--paper2);color:var(--fg)}#drinkSuggestion{margin-top:12px;padding:10px;border:2px dashed var(--line);border-radius:6px} #care .care-row{display:flex;gap:10px}#care .care-row>div{flex:1;background:var(--paper2);border:2px solid var(--line);border-radius:6px;padding:8px;text-align:center}
+#care .care-row b{display:block;font:400 26px/1 Anton,Impact,sans-serif}#care .care-row span{font-size:12px;color:var(--mut)}
+.care-bar{height:12px;border:2px solid var(--line);border-radius:6px;margin-top:12px;overflow:hidden;background:var(--paper2)}.care-bar u{display:block;height:100%;background:#2f7d6d}
+.care-bar.near u{background:var(--yel)}.care-bar.over u{background:var(--red)}.care-msg{margin:6px 0 0;font-size:14px}
+#care a,.adult-check a{color:inherit;font-weight:700}
+.adult-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:12px 0 4px;line-height:1.35}.adult-check input{width:20px;height:20px;flex:none;margin:0}
+.member-safety{display:block;font-size:12px;margin-top:2px}.member-safety .lnk{font-size:12px;padding:0}
+a.mi{text-decoration:none;color:inherit}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -236,6 +244,7 @@ button:not(:disabled):active,.photo-pick:active{transform:scale(.965)}
       <div class="comment-box"><h2 class="h"><label for="drinkComment">Comentario</label> <small>opcional</small></h2><textarea id="drinkComment" maxlength="500" rows="3" placeholder="¿Algo para recordar de este momento?"></textarea><small class="mut">Privado · Se guarda con tu trago.</small></div>
     </div>
     <button class="big log-submit" id="add">Sumar trago</button>
+    <div class="tk" id="care"></div>
     <div class="tk rc" id="list"></div>
   </section>
 
@@ -261,6 +270,8 @@ button:not(:disabled):active,.photo-pick:active{transform:scale(.965)}
     <h2 class="h" id="menuHeading">Menú principal</h2>
     <button class="mi menu-link" id="openWr" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9M12 16V4M18 16v-5"/></svg><div>Mi Wrapped<span>Tus recuerdos del mes y del año</span></div><b aria-hidden="true">›</b></button>
     <button class="mi menu-link" id="openSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="8"/></svg><div>Configuración<span>Tu perfil y tus datos</span></div><b aria-hidden="true">›</b></button>
+    <a class="mi menu-link" href="legal.html#cuidarte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg><div>Cuidarte<span>Ayuda, línea 141 y consejos</span></div><b aria-hidden="true">›</b></a>
+    <a class="mi menu-link" href="legal.html#privacidad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>Privacidad y términos<span>Qué guardamos y cómo borrarlo</span></div><b aria-hidden="true">›</b></a>
     <button class="mi menu-link" id="logoutBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M10 12h10m-4-4 4 4-4 4"/></svg><div>Cerrar sesión<span id="logoutSub"></span></div></button>
     <button class="mi close-action" id="closeSheet">Cerrar</button>
   </div>
@@ -298,7 +309,7 @@ button:not(:disabled):active,.photo-pick:active{transform:scale(.965)}
 <script>
 {
 const DEF=["Cerveza","Fernet con coca","Vino","Vino con pomelo","Gin tonic","Campari","Whisky","Shot"];
-const PLACES=["Casa","Pre","Boliche","Joda","Bar","Auto"];
+const PLACES=["Casa","Pre","Boliche","Joda","Bar"];
 const K="drinking-wrapped-v1",MK="drinking-wrapped-me";
 const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -323,6 +334,13 @@ function cleanPrefs(p){
 const suggestedSizes={"aperol spritz":[["Copa",250],["Vaso",350]],mojito:[["Vaso",300],["Vaso grande",500]],gancia:[["Vaso",350],["Vaso grande",500]],champagne:[["Copa",150],["Copa grande",200]],tequila:[["Shot",40],["Doble",80]],margarita:[["Copa",200],["Vaso",300]],"vodka con jugo":[["Vaso",350],["Vaso grande",500]],negroni:[["Vaso",100],["Vaso grande",150]]};
 const defaultPrefs=()=>({drinks:[...DEF],places:[...PLACES],measures:[],dismissed:[]});
 const prefs=()=>activeState?.prefs||defaultPrefs();
+// Graduación aproximada (% de alcohol del vaso servido). Es una estimación.
+const ABV={"cerveza":5,"fernet con coca":10,"fernet":10,"vino":12.5,"vino con pomelo":6,"gin tonic":8,"campari":8,"whisky":40,"shot":35,"vodka":40,"ron":38,"tequila":38,"sidra":5,"champagne":12,"espumante":12,"aperol":8,"aperol spritz":8};
+const abvOf=d=>ABV[String(d||"").toLowerCase()]??8;
+// 1 trago estándar = 10 g de alcohol puro.
+const unitsOf=l=>Number(l.qty||1)*Number(l.ml||defMl(l.drink))*abvOf(l.drink)/100*0.789/10;
+const fmtU=u=>(Math.round(u*10)/10).toString().replace(".",",");
+function dryDays(period,used){const t=ds(new Date());const y=+period.slice(0,4);let s,e;if(period.length===7){const m=+period.slice(5,7);s=new Date(y,m-1,1,12);e=new Date(y,m,0,12)}else{s=new Date(y,0,1,12);e=new Date(y,11,31,12)}const end=ds(e)<t?e:new Date(t+"T12:00:00");if(end<s)return 0;return Math.max(0,Math.round((end-s)/864e5)+1-used)}
 const baseSizes=d=>Object.hasOwn(SIZES,d)?SIZES[d]:Object.hasOwn(suggestedSizes,d.toLowerCase())?suggestedSizes[d.toLowerCase()]:SIZES._;
 const sizesOf=d=>prefs().measures.find(x=>x.drink.toLowerCase()===d.toLowerCase())?.sizes||baseSizes(d);
 const defMl=d=>sizesOf(d)[0][1];
@@ -340,7 +358,7 @@ try{log=JSON.parse(localStorage.getItem(K)||"[]");if(!Array.isArray(log))log=[]}
 try{me=JSON.parse(localStorage.getItem(MK)||"null")}catch(e){}
 const G={metric:"v",list:null,cur:null,data:null,per:"w",off:0,who:null,pendingJoin:null,fresh:false};
 
-let tT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2200)}
+let tT;function toast(m,ms=2200){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),ms)}
 // Each account has its own durable offline history and outbox in IndexedDB.
 let dbPromise, syncMessage="", ready=false, activeState=null;
 function database(){
@@ -488,7 +506,31 @@ $("#drinkPhoto").onchange=async e=>{
 };
 $("#closePhoto").onclick=()=>{$("#photoView").hidden=true;$("#fullPhoto").removeAttribute("src")};
 let historyExpanded=false;
-function drawList(){
+// Tarjeta "Tu semana": tragos estándar, días sin tomar y límite personal.
+const limitKey=()=>"dw-limit:"+(me?.id||"local");
+function weeklyLimit(){const n=Number(localStorage.getItem(limitKey()));return n>0?n:0}
+function weekStats(){const d=new Date();d.setHours(12,0,0,0);const s=new Date(d);s.setDate(d.getDate()-((d.getDay()+6)%7));const a=ds(s),t=ds(d);
+  const L=log.filter(l=>l.date>=a&&l.date<=t);const used=new Set(L.map(l=>l.date));const elapsed=Math.round((d-s)/864e5)+1;
+  return{units:L.reduce((x,l)=>x+unitsOf(l),0),dry:elapsed-used.size,elapsed}}
+let careEdit=false;
+function drawCare(){const box=$("#care");if(!box)return;const w=weekStats(),lim=weeklyLimit(),p=lim?Math.min(100,Math.round(w.units/lim*100)):0;
+  const tone=!lim?"":w.units>=lim?"over":w.units>=lim*.8?"near":"ok";
+  box.innerHTML=`<h2 class="h">Tu semana</h2><div class="care-row"><div><b>${fmtU(w.units)}</b><span>tragos estándar</span></div><div><b>${w.dry}/${w.elapsed}</b><span>días sin tomar</span></div>${lim?`<div><b>${lim}</b><span>tu límite</span></div>`:""}</div>
+  ${lim?`<div class="care-bar ${tone}" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><u style="width:${p}%"></u></div><p class="mut care-msg">${tone==="over"?"Llegaste a tu límite de la semana. Hoy puede ser un buen día para frenar.":tone==="near"?"Estás cerca de tu límite semanal.":"Vas dentro de tu límite."}</p>`:""}
+  ${careEdit?`<div class="row" style="margin-top:10px"><input id="limitInput" type="number" inputmode="numeric" min="1" max="100" placeholder="Tragos estándar por semana" value="${lim||""}" aria-label="Límite semanal"><button data-care="save">Guardar</button></div><p class="mut" style="font-size:12px;margin:6px 0 0">Muchas guías de salud sugieren no pasar de 10 por semana y dejar días sin tomar. Dejalo vacío para quitar el límite.</p>`:`<button class="lnk" data-care="edit">${lim?"Cambiar límite":"Ponerte un límite semanal"}</button>`}
+  <p class="mut" style="font-size:12px;margin:8px 0 0">1 trago estándar ≈ 10 g de alcohol (una lata de cerveza ≈ 1,9). Es una estimación, no un consejo médico. <a href="legal.html#cuidarte">Cuidarte</a></p>`;}
+$("#care").addEventListener("click",e=>{const b=e.target.closest("[data-care]");if(!b)return;
+  if(b.dataset.care==="edit"){careEdit=true;drawCare();$("#limitInput").focus();return}
+  const n=Math.round(Number($("#limitInput").value));if(n>0&&n<=100)localStorage.setItem(limitKey(),String(n));else localStorage.removeItem(limitKey());careEdit=false;drawCare();toast(n>0&&n<=100?"Límite guardado":"Límite quitado")});
+// Avisos suaves después de anotar.
+function careAlerts(entry){const lim=weeklyLimit(),w=weekStats(),before=w.units-unitsOf(entry);
+  const today=log.filter(l=>l.date===entry.date).reduce((x,l)=>x+Number(l.qty||1),0),prevToday=today-Number(entry.qty||1);
+  if(lim&&w.units>=lim&&before<lim)return toast("Llegaste a tu límite semanal. Tomá agua y cuidate 💧",5000);
+  if(lim&&w.units>=lim*.8&&before<lim*.8)return toast("Estás cerca de tu límite de la semana",4000);
+  if(today>=3&&Math.floor((today-1)/2)>Math.floor((prevToday-1)/2))return toast("¿Tomaste agua? Un vaso entre trago y trago ayuda 💧",4500);
+  if(today>=6&&prevToday<6)return toast("Ya van varios hoy. Si tomaste, no manejes 🚕",5000);
+}
+function drawList(){drawCare();
   const L=[...log].sort((a,b)=>b.date.localeCompare(a.date)||String(b.time||"").localeCompare(String(a.time||""))||b.id-a.id);
   const visible=historyExpanded?L:L.slice(0,3);
   $("#list").innerHTML=`<h2 class="h" style="font-family:Anton,sans-serif">La cuenta<small>últimos tragos</small></h2>`+(L.length?visible.map(l=>`<div class="rl"><span class="q">${l.qty}×</span><div class="d">${esc(l.drink)}${l.ml?` · ${fmtMl(l.ml)}`:""}<small>${dmy(l.date)} · ${esc(l.time||"--:--")} · ${esc(l.place||"Sin lugar")}</small>${shareCaption(l)}${commentHtml(l)}</div>${validPhoto(l.photo)?`<button class="photo-open" data-photo="${Number(l.id)}" aria-label="Ver foto"><img class="photo-thumb" src="${l.photo}" alt="Foto del trago" loading="lazy"></button>`:""}<button class="hist-edit" data-edit="${Number(l.id)}" aria-label="Editar">Editar</button><button class="x" data-x="${esc(l.id)}" aria-label="Borrar">×</button></div>`).join(""):'<p class="mut" style="margin:0">Todavía no anotaste nada. Elegí un trago y tocá Sumar.</p>')+(L.length>3?`<button type="button" class="history-more" data-history-toggle aria-expanded="${historyExpanded}">${historyExpanded?"Ver menos ↑":"Ver más ↓ ("+(L.length-3)+")"}</button>`:"");
@@ -521,7 +563,7 @@ $("#add").onclick=async()=>{
   if(me?.id!==accountId)return;
   resetPhoto();clearShare();$("#drinkComment").value="";
   sel=drink;otro=!prefs().drinks.includes(drink);$("#otro").value=otro?drink:"";$("#ml-other").value="";size=0;qty=1;$("#qty").textContent=1;
-  drawTiles();drawList();motion($("#add"),[{transform:"scale(.97)"},{transform:"scale(1.02)"},{transform:"scale(1)"}],260);toast("¡Anotado!");
+  drawTiles();drawList();motion($("#add"),[{transform:"scale(.97)"},{transform:"scale(1.02)"},{transform:"scale(1)"}],260);toast("¡Anotado!");setTimeout(()=>careAlerts(entry),1600);
 };
 setInterval(()=>{if(!customWhen)drawWhen()},30000);
 
@@ -584,10 +626,10 @@ function drawWrapped(){invalidateStory();
   L.forEach(l=>{const p=l.place||"Sin lugar";bp[p]=(bp[p]||0)+l.qty;bd[l.drink]=(bd[l.drink]||0)+l.qty;bm[+l.date.slice(5,7)-1]+=l.qty;dw[new Date(l.date+"T12:00:00").getDay()]+=l.qty;bday[l.date]=(bday[l.date]||0)+l.qty});
   const rank=Object.entries(bd).sort((a,b)=>b[1]-a[1]),places=Object.entries(bp).sort((a,b)=>b[1]-a[1]),days=Object.keys(bday).length,top=Object.entries(bday).sort((a,b)=>b[1]-a[1])[0],mMax=Math.max(...bm),dMax=dw.indexOf(Math.max(...dw));
   const bars=arr=>arr.map(([n,c])=>`<div class="bar"><i title="${esc(n)}">${esc(n)}</i><u style="width:calc((100% - 160px) * ${c/arr[0][1]})"></u><span>${c}</span></div>`).join("");
-  wrSlides=[{title:"Tu Wrapped",html:`<div class="wr-kicker">${esc(label)}</div><div class="hero"><div class="n">${tot}</div><p>vasos registrados</p><p>${fmtL(lit)} litros de bebidas</p></div><div class="grid"><div class="st"><b>${days}</b><span>días con registros</span></div><div class="st"><b>${(tot/days).toFixed(1).replace(".",",")}</b><span>vasos por día registrado</span></div></div>`},
+  wrSlides=[{title:"Tu Wrapped",html:`<div class="wr-kicker">${esc(label)}</div><div class="hero"><div class="n">${tot}</div><p>vasos registrados</p><p>${fmtL(lit)} litros de bebidas · ${fmtU(L.reduce((a,l)=>a+unitsOf(l),0))} tragos estándar</p></div><div class="grid"><div class="st"><b>${days}</b><span>días con registros</span></div><div class="st"><b>${(tot/days).toFixed(1).replace(".",",")}</b><span>vasos por día registrado</span></div></div>`},
   {title:"Tu trago favorito",html:`<div class="st"><b>${esc(rank[0][0])}</b><span>${rank[0][1]} vasos · ${pct(rank[0][1],tot)}</span></div><div class="blk" style="margin-top:14px"><b>Tus tragos</b>${bars(rank)}</div>`},
   {title:"Tus lugares",html:`<div class="st"><b>${esc(places[0][0])}</b><span>lugar más frecuente por vasos registrados</span></div><div class="blk" style="margin-top:14px">${bars(places)}</div>`},
-  {title:"Tu calendario",html:`<div class="grid"><div class="st"><b>${DIA[dMax]}</b><span>día de la semana más registrado (${dw[dMax]} vasos)</span></div><div class="st"><b>${dmy(top[0])}</b><span>fecha con más vasos (${top[1]})</span></div></div>`}];
+  {title:"Tu calendario",html:`<div class="grid"><div class="st"><b>${DIA[dMax]}</b><span>día de la semana más registrado (${dw[dMax]} vasos)</span></div><div class="st"><b>${dryDays(period,days)}</b><span>días sin tomar 💧</span></div></div>`}];
   if(!monthly)wrSlides.push({title:"Mes a mes",html:`<div class="st"><b>${MESL[bm.indexOf(mMax)]}</b><span>mes con más vasos registrados (${mMax})</span></div><div class="blk" style="margin-top:14px"><div class="months">${bm.map((c,i)=>`<div title="${MESL[i]}: ${c}"><u style="height:${mMax?c/mMax*85:0}%"></u>${MES[i]}</div>`).join("")}</div></div>`});
   const byPerson=new Map();let sharedTotal=0;
   for(const l of L){const people=companionsOf(l);if(!people.length)continue;sharedTotal+=Number(l.qty);for(const p of people){const old=byPerson.get(p.id)||[p.name,0];byPerson.set(p.id,[p.name,old[1]+Number(l.qty)])}}
@@ -722,7 +764,8 @@ window.addEventListener("online",()=>{syncMessage="";warn();queueSync()});
 window.addEventListener("offline",()=>{syncMessage="";warn()});
 window.addEventListener("focus",()=>queueSync());
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)queueSync()});
-setInterval(()=>{if(!document.hidden&&navigator.onLine)queueSync()},30000);
+// Cada 5 minutos alcanza: además sincroniza al anotar, al volver a la app y al recuperar internet.
+setInterval(()=>{if(!document.hidden&&navigator.onLine)queueSync()},300000);
 function setErr(m){$("#gerr").innerHTML=m?`<div class="err">${esc(m)}</div>`:""}
 function range(per,off){
   const d=new Date();d.setHours(12,0,0,0);let s,e,label;
@@ -738,7 +781,7 @@ function pie(parts,big,small){
 }
 const inviteUrl=code=>location.origin+"/#join-"+code;
 function inviteBox(code,name){
-  const url=inviteUrl(code),msg=`Sumate a "${name}" en Drinking Wrapped y vemos quién toma más 🍻 ${url}`;
+  const url=inviteUrl(code),msg=`Sumate a "${name}" en Drinking Wrapped para llevar la cuenta juntos 🙌 ${url}`;
   return`<div class="inv"><b>Invitá a tus amigos</b><div class="u">${esc(url)}</div><div class="acts">
   <a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>
   <button data-act="share">Compartir link</button></div></div>`;
@@ -770,8 +813,14 @@ async function openFriends(){
  const panel=$("#friendsPanel"), account=me?.id;$("#gr").hidden=true;panel.hidden=false;
  panel.innerHTML='<button class="group-back" data-friend="back">← Atrás</button><div class="tk">Cargando amigos…</div>';
  try{const r=await api("friends");if(me?.id!==account||panel.hidden)return;
- panel.innerHTML=`<button class="group-back" data-friend="back">← Atrás</button><div class="tk"><h2 class="h">Mis amigos</h2><p class="mut">Agregá amigos sin necesidad de compartir un grupo.</p><h3 class="h">Mi código personal</h3><input id="myFriendCode" readonly value="${esc(r.code)}" aria-label="Mi código personal"><button class="lnk" data-friend="copy">Copiar código</button> · <button class="lnk" data-friend="rotate">Renovar código</button><h3 class="h" style="margin-top:18px">Agregar amigo</h3><div class="row"><input id="newFriendCode" placeholder="Código personal" maxlength="24" autocapitalize="off" autocomplete="off"><button data-friend="add">Agregar</button></div><p class="mut" style="font-size:13px">Compartí tu código solo con personas de confianza. Al usarlo se agrega la amistad en ambas cuentas.</p></div><div class="tk"><h2 class="h">Tus amigos (${r.friends.length})</h2>${r.friends.map(f=>`<div class="member-admin-row"><b>${esc(f.name)}</b><button class="lnk" data-friend="remove" data-id="${esc(f.id)}">Eliminar</button></div>`).join("")||'<p class="mut">Todavía no agregaste amigos.</p>'}</div>`;
+ panel.innerHTML=`<button class="group-back" data-friend="back">← Atrás</button><div class="tk"><h2 class="h">Mis amigos</h2><p class="mut">Agregá amigos sin necesidad de compartir un grupo.</p><h3 class="h">Mi código personal</h3><input id="myFriendCode" readonly value="${esc(r.code)}" aria-label="Mi código personal"><button class="lnk" data-friend="copy">Copiar código</button> · <button class="lnk" data-friend="rotate">Renovar código</button><h3 class="h" style="margin-top:18px">Agregar amigo</h3><div class="row"><input id="newFriendCode" placeholder="Código personal" maxlength="24" autocapitalize="off" autocomplete="off"><button data-friend="add">Agregar</button></div><p class="mut" style="font-size:13px">Compartí tu código solo con personas de confianza. Al usarlo se agrega la amistad en ambas cuentas.</p></div><div class="tk"><h2 class="h">Tus amigos (${r.friends.length})</h2>${r.friends.map(f=>`<div class="member-admin-row"><b>${esc(f.name)}</b><span><button class="lnk" data-friend="remove" data-id="${esc(f.id)}">Eliminar</button> · <button class="lnk" data-friend="block" data-id="${esc(f.id)}" data-name="${esc(f.name)}">Bloquear</button></span></div>`).join("")||'<p class="mut">Todavía no agregaste amigos.</p>'}</div>${blockedHtml(await api("blocked").catch(()=>({blocked:[]})))}`;
  }catch(e){if(me?.id===account&&!panel.hidden)panel.innerHTML='<button class="group-back" data-friend="back">← Atrás</button><div class="tk">'+esc(e.message)+'</div>'}
+}
+function blockedHtml(r){const L=r.blocked||[];return L.length?`<div class="tk"><h2 class="h">Bloqueados (${L.length})</h2>${L.map(u=>`<div class="member-admin-row"><b>${esc(u.name)}</b><button class="lnk" data-friend="unblock" data-id="${esc(u.id)}">Desbloquear</button></div>`).join("")}<p class="mut" style="font-size:12px">Las personas bloqueadas no pueden sumarte tragos ni agregarte de amigo.</p></div>`:""}
+async function safetyAction(act,m,code){
+  if(act==="report"){const reason=prompt(`¿Por qué querés reportar a ${m.name}? (opcional)`,"");if(reason===null)return;await api("report",{target:m.id,reason,code});toast("Gracias. Revisamos los reportes a la brevedad.",3500);return}
+  if(!confirm(`¿Bloquear a ${m.name}? No va a poder sumarte tragos ni agregarte de amigo. Si son amigos, se elimina la amistad.`))return;
+  await api("block",{target:m.id});await refreshPeople();toast(m.name+" bloqueado");
 }
 $("#friendsPanel").onclick=async e=>{const b=e.target.closest("[data-friend]");if(!b)return;const op=b.dataset.friend;
  if(op==="back"){drawGroupList();return}b.disabled=true;
@@ -779,8 +828,17 @@ $("#friendsPanel").onclick=async e=>{const b=e.target.closest("[data-friend]");i
  if(op==="add")await api("addFriend",{code:$("#newFriendCode").value});
  if(op==="rotate"){if(!confirm("¿Renovar código? El anterior dejará de funcionar."))return;await api("rotateFriendCode")}
  if(op==="remove"){if(!confirm("¿Eliminar esta amistad de ambas cuentas?"))return;await api("removeFriend",{target:b.dataset.id})}
+ if(op==="block"){await safetyAction("block",{id:b.dataset.id,name:b.dataset.name})}
+ if(op==="unblock"){await api("unblock",{target:b.dataset.id});toast("Desbloqueado")}
  await refreshPeople();await openFriends();}catch(e){toast(e.message)}finally{b.disabled=false}
 };
+// Días sin tomar de cada integrante en el período (hasta hoy).
+function dryCard(D,a,b){
+  const today=ds(new Date()),end=b<today?b:today;if(end<a)return"";
+  const total=Math.round((new Date(end+"T12:00:00")-new Date(a+"T12:00:00"))/864e5)+1;
+  const rows=D.members.map(m=>{const used=new Set(m.entries.filter(([d])=>d>=a&&d<=end).map(([d])=>d));return{m,dry:total-used.size}}).sort((x,y)=>y.dry-x.dry||x.m.name.localeCompare(y.m.name));
+  return`<div class="tk"><h2 class="h">Días sin tomar 💧</h2><p class="mut" style="margin:0 0 8px;font-size:13px">De ${total} ${total===1?"día":"días"} del período hasta hoy.</p>${rows.map(({m,dry})=>`<div class="rl"><b>${esc(m.id===me.id?"Vos":m.name)}</b><span style="margin-left:auto">${dry}</span></div>`).join("")}</div>`;
+}
 function drawGroup(){
   const D=G.data,{a,b,label}=range(G.per,G.off);
   const order=[...D.members].sort((x,y)=>x.id.localeCompare(y.id)),cOf={};order.forEach((m,i)=>cOf[m.id]=COL[i%COL.length]);
@@ -789,7 +847,7 @@ function drawGroup(){
   const T=S.reduce((s,m)=>s+m.tot,0);
   const show=n=>L?fmtL(n):n,unit=L?"litros":"vasos";
   let pos=0,prev=null;
-  const rows=S.map((m,i)=>{if(m.tot!==prev){pos=i+1;prev=m.tot}return`<tr class="${m.id===me.id?"me":""}"><td class="pos">${pos}</td><td><span class="dot" style="background:${cOf[m.id]}"></span>${esc(m.name)}${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}</td><td class="n">${show(m.tot)}</td><td class="n">${pct(m.tot,T)}</td></tr>`}).join("");
+  const rows=S.map((m,i)=>{return`<tr class="${m.id===me.id?"me":""}"><td><span class="dot" style="background:${cOf[m.id]}"></span>${esc(m.name)}${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}</td><td class="n">${show(m.tot)}</td><td class="n">${pct(m.tot,T)}</td></tr>`}).join("");
   const sel=G.who==="*"?{name:"El grupo",by:S.reduce((acc,m)=>{for(const k in m.by)acc[k]=(acc[k]||0)+m.by[k];return acc},{})}:S.find(m=>m.id===G.who);
   const dr=Object.entries(sel?.by||{}).sort((x,y)=>y[1]-x[1]),DT=dr.reduce((s,x)=>s+x[1],0);
   const solo=D.members.length===1;
@@ -802,14 +860,15 @@ function drawGroup(){
   <p class="mut" style="margin:4px 0 0;font-size:14px">${D.members.length} ${D.members.length===1?"integrante":"integrantes"}</p>
   ${G.fresh||solo?inviteBox(D.code,D.name):`<button class="lnk" data-act="invite">+ Invitar amigos</button>`}<div id="invSlot"></div>${D.isAdmin?`<button class="group-rename" data-act="rename-group">✎ Cambiar nombre del grupo</button>`:""}</div>
   <div class="tk"><details ${D.isAdmin&&G.manageOpen?"open":""} id="memberDetails"><summary style="cursor:pointer;font-weight:700">${D.isAdmin?"Administrar integrantes":"Integrantes"} (${D.members.length})</summary>
-  ${D.members.map(m=>`<div class="member-admin-row"><span><b>${esc(m.name)}</b>${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}</span>${D.isAdmin&&m.id!==me.id&&m.id!==D.owner?`<span class="member-admin-actions">${!m.isAdmin?`<button class="lnk" data-act="promote" data-id="${esc(m.id)}">Hacer admin</button>`:me.id===D.owner?`<button class="lnk" data-act="demote" data-id="${esc(m.id)}">Quitar admin</button>`:""}${me.id===D.owner?`<button class="lnk" data-act="transfer" data-id="${esc(m.id)}">Transferir propiedad</button>`:""}${!m.isAdmin||me.id===D.owner?`<button class="lnk kick-btn" data-act="kick" data-id="${esc(m.id)}">Expulsar</button>`:""}</span>`:""}</div>`).join("")}
+  ${D.members.map(m=>`<div class="member-admin-row"><span><b>${esc(m.name)}</b>${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}${m.id!==me.id?`<span class="member-safety"><button class="lnk" data-act="report" data-id="${esc(m.id)}">Reportar</button> · <button class="lnk" data-act="block" data-id="${esc(m.id)}">Bloquear</button></span>`:""}</span>${D.isAdmin&&m.id!==me.id&&m.id!==D.owner?`<span class="member-admin-actions">${!m.isAdmin?`<button class="lnk" data-act="promote" data-id="${esc(m.id)}">Hacer admin</button>`:me.id===D.owner?`<button class="lnk" data-act="demote" data-id="${esc(m.id)}">Quitar admin</button>`:""}${me.id===D.owner?`<button class="lnk" data-act="transfer" data-id="${esc(m.id)}">Transferir propiedad</button>`:""}${!m.isAdmin||me.id===D.owner?`<button class="lnk kick-btn" data-act="kick" data-id="${esc(m.id)}">Expulsar</button>`:""}</span>`:""}</div>`).join("")}
   ${D.isAdmin&&(D.banned||[]).length?`<h3 style="font-size:14px;margin:16px 0 4px">Expulsados</h3>${D.banned.map(m=>`<div class="member-admin-row"><span>${esc(m.name)}</span><button class="lnk" data-act="unban" data-id="${esc(m.id)}">Permitir volver</button></div>`).join("")}`:""}</details></div>
   <div class="seg">${[["w","Semana"],["m","Mes"],["y","Año"]].map(([k,n])=>`<button data-act="per" data-p="${k}" class="${G.per===k?"on":""}">${n}</button>`).join("")}</div>
   <div class="per"><button data-act="prev" aria-label="Anterior">‹</button><b>${esc(label)}</b><button data-act="next" aria-label="Siguiente" ${G.off>=0?"disabled":""}>›</button></div>
   <div class="seg" style="margin-top:-4px">${[["v","Por vasos"],["l","Por litros"]].map(([k,n])=>`<button data-act="metric" data-m="${k}" class="${(G.metric||"v")===k?"on":""}">${n}</button>`).join("")}</div>
   ${stats}
-  <div class="tk"><h2 class="h">Ranking</h2>
-  <table><thead><tr><th>#</th><th>Nombre</th><th class="n">${L?"Litros":"Vasos"}</th><th class="n">%</th></tr></thead><tbody>${rows}</tbody></table>
+  ${dryCard(D,a,b)}
+  <div class="tk"><h2 class="h">La cuenta del grupo</h2>
+  <table><thead><tr><th>Nombre</th><th class="n">${L?"Litros":"Vasos"}</th><th class="n">%</th></tr></thead><tbody>${rows}</tbody></table>
   ${T?pie(S.filter(m=>m.tot).map(m=>({v:m.tot,c:cOf[m.id]})),show(T),unit):'<p class="mut" style="margin:12px 0 0">Nadie anotó tragos en este período.</p>'}</div>
   <div class="tk"><h2 class="h">Qué toma cada uno</h2>
   <div class="chips">${[{id:"*",name:"Todos"},...S].map(m=>`<button class="chip${G.who===m.id?" on":""}" data-act="who" data-id="${esc(m.id)}">${esc(m.id===me.id?"Vos":m.name)}</button>`).join("")}</div>
@@ -822,6 +881,7 @@ $("#gr").addEventListener("click",async e=>{
   const bt=e.target.closest("button[data-act]");if(!bt)return;const act=bt.dataset.act;
   try{
     if(act==="friends"){await openFriends()}
+    else if(act==="report"||act==="block"){const m=G.data?.members.find(x=>x.id===bt.dataset.id);if(!m)return;await safetyAction(act,m,G.data.code)}
     else if(act==="create"){const name=$("#gname").value.trim();if(!name){$("#gname").focus();return}bt.disabled=true;const r=await api("createGroup",{name});G.list=null;G.fresh=true;G.per="w";G.off=0;loadGroup(r.code)}
     else if(act==="join"){const code=$("#gcode").value.trim().toUpperCase();if(!code){$("#gcode").focus();return}bt.disabled=true;const r=await api("joinGroup",{code});G.list=null;toast("Entraste a "+r.name);loadGroup(r.code)}
     else if(act==="open"){groupMotionDirection=1;G.per="w";G.off=0;loadGroup(bt.dataset.g)}
@@ -844,7 +904,7 @@ $("#gr").addEventListener("click",async e=>{
     else if(act==="rename-group"){const D=G.data;if(!D?.isAdmin)return;const name=prompt("Nuevo nombre del grupo (máximo 30 caracteres)",D.name);if(name===null)return;if(!name.trim()){setErr("Poné un nombre para el grupo");return}bt.disabled=true;await api("renameGroup",{code:D.code,name});G.list=null;await loadGroup(D.code);toast("Nombre del grupo cambiado")}
     else if(act==="leave"){const D=G.data;const msg=D.members.length===1?"¿Eliminar este grupo vacío y salir?":D.owner===me.id?"¿Salir de "+D.name+"? La propiedad pasará automáticamente al integrante de mayor antigüedad registrada.":"¿Salir de "+D.name+"?";if(confirm(msg)){bt.disabled=true;await api("leaveGroup",{code:D.code});G.cur=null;G.data=null;G.list=null;openGroups()}}
     else if(act==="share"){
-      const url=inviteUrl(G.data.code),text=`Sumate a "${G.data.name}" en Drinking Wrapped 🍻`;
+      const url=inviteUrl(G.data.code),text=`Sumate a "${G.data.name}" en Drinking Wrapped para llevar la cuenta juntos 🙌`;
       if(navigator.share){try{await navigator.share({title:"Drinking Wrapped",text,url})}catch(x){}}
       else{try{await navigator.clipboard.writeText(text+" "+url);toast("Link copiado")}catch(x){toast("Copiá el link de arriba")}}
     }
@@ -864,7 +924,7 @@ function drawAuth(){
   let h="";
   if(aMode==="secure"){
     h=`<h2 class="h">Asegurá tu cuenta</h2><p class="mut" style="margin:0">Ahora se entra con mail y contraseña. Ponéselos a tu cuenta de <b>${esc(me.name)}</b> así no perdés tus grupos ni tus tragos.</p>
-    <form id="aform">${f("aemail","Tu mail","email","username","tu@gmail.com")}${f("apass","Elegí una contraseña","password","new-password","Mínimo 6 caracteres")}
+    <form id="aform">${f("aemail","Tu mail","email","username","tu@gmail.com")}${f("apass","Elegí una contraseña","password","new-password","Mínimo 8 caracteres")}
     <button class="big" type="submit">Guardar</button><div class="aerr" id="aerr"></div></form>
     <button class="lnk" id="aother" style="margin-top:8px">Usar otra cuenta</button>`;
   }else if(aMode==="forgot"||aMode==="reset"){
@@ -872,7 +932,8 @@ function drawAuth(){
   }else{
     h=`<div class="atabs"><button type="button" data-am="login" class="${aMode==="login"?"on":""}">Entrar</button><button type="button" data-am="register" class="${aMode==="register"?"on":""}">Crear cuenta</button></div>${inv}
     <form id="aform">${aMode==="register"?f("aname","Tu nombre (lo ven tus amigos)","text","nickname","Ej: Nico"):""}
-    ${f("aemail","Mail","email","username","tu@gmail.com")}${f("apass","Contraseña","password",aMode==="register"?"new-password":"current-password",aMode==="register"?"Mínimo 6 caracteres":"Tu contraseña")}
+    ${f("aemail","Mail","email","username","tu@gmail.com")}${f("apass","Contraseña","password",aMode==="register"?"new-password":"current-password",aMode==="register"?"Mínimo 8 caracteres":"Tu contraseña")}
+    ${aMode==="register"?'<label class="adult-check"><input type="checkbox" id="aadult" required> <span>Tengo 18 años o más y acepto los <a href="legal.html#terminos" target="_blank">Términos</a> y la <a href="legal.html#privacidad" target="_blank">Política de privacidad</a>.</span></label>':""}
     <button class="big" type="submit">${aMode==="register"?"Crear cuenta":"Entrar"}</button><div class="aerr" id="aerr"></div></form>
     ${aMode==="login"?'<button class="lnk" data-am="forgot">¿Olvidaste tu contraseña?</button>':""}${aMode==="register"?'<p class="mut" style="font-size:13px;margin:12px 0 0">No conectamos nada con Gmail: tu mail es solo tu usuario. Tus grupos ven qué tomaste, cuánto y cuándo. Si compartís un trago con alguien, también recibe el lugar.</p>':""}`;
   }
@@ -889,7 +950,7 @@ $("#authCard").addEventListener("submit",async e=>{
     if(aMode==="forgot"){await api("requestReset",{email},null);aMode="reset";drawAuth();$("#aemail").value=email;return}
     if(aMode==="reset"){await api("resetPassword",{email,password,code:$("#resetCode").value},null);aMode="login";drawAuth();$("#aemail").value=email;$("#aerr").textContent="Contraseña actualizada. Ya podés entrar.";return}
     let r;
-    if(aMode==="register"){const name=$("#aname").value.trim();if(!name)throw new Error("Poné tu nombre");r=await api("register",{name,email,password})}
+    if(aMode==="register"){const name=$("#aname").value.trim();if(!name)throw new Error("Poné tu nombre");if(!$("#aadult")?.checked)throw new Error("Tenés que ser mayor de 18 años para usar la app");r=await api("register",{name,email,password,adult:true})}
     else if(aMode==="secure")r=await api("setLogin",{email,password});
     else r=await api("login",{email,password});
     let unassigned=[];if(!me){try{unassigned=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}}
