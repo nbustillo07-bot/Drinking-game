@@ -163,7 +163,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 #v-log .context-card .when{margin-top:0;padding-top:0;border-top:0}
 #v-log .memory-card .share-box{margin-top:0}
 #v-log .memory-card .photo-box{margin-top:20px;padding-top:16px;border-top:1px dashed var(--mut)}
-#v-log .log-submit{margin:0 0 22px}
+/* Fixed registration action, aligned with the navigation dock. */
+.dock{flex-direction:column;align-items:center;gap:10px}
+.dock > #add{pointer-events:auto;display:block;flex:none;width:100%;max-width:420px;margin:0;border:2px solid var(--ink);background:var(--ink);color:var(--yel);font:400 24px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:14px 12px;border-radius:8px;box-shadow:0 4px 0 var(--yel)}
+.dock > #add:active{transform:translateY(2px);box-shadow:0 2px 0 var(--yel)}
+body.log-dock-active .wrap{padding-bottom:max(calc(var(--bot) + 166px),var(--log-dock-space,0px))}
+body.log-dock-active #toast{bottom:max(calc(var(--bot) + 166px),var(--log-dock-space,0px))}
+
 .comment-box{margin-top:20px;padding-top:16px;border-top:1px dashed var(--mut)}.comment-box textarea{display:block;width:100%;min-height:88px;resize:vertical;border:2px solid var(--line);border-radius:6px;padding:11px;background:var(--paper2);color:var(--fg);font:16px/1.4 Archivo,system-ui,sans-serif}.entry-comment{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.45 Archivo,system-ui,sans-serif;margin-top:6px}.wr-memory .entry-comment{padding:0;margin-top:6px;color:var(--paper)}.wr-note{border:1px solid #65584d;border-radius:8px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}.wr-note .entry-comment{color:var(--paper)}
 
 .history-tools{display:grid;gap:10px;margin-bottom:12px}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal-grid>b{font:800 12px/1.3 Archivo,sans-serif;text-align:center;white-space:nowrap;padding:2px 0}.cal-grid button{min-height:38px;border:1px solid var(--line);border-radius:5px;background:var(--paper2);color:var(--fg);font:700 13px Archivo,sans-serif}.cal-grid button.mark{border:2px solid var(--line)}.cal-grid button.on{background:var(--yel);color:var(--ink)}.cal-grid small{display:block;font-size:9px}.hist-edit{border:1px solid var(--line);border-radius:5px;background:var(--paper2);color:var(--fg);padding:7px;font-weight:700}.album-item{overflow-wrap:anywhere}.album-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}.dock button{min-width:0;font-size:11px;padding:8px 3px}.edit-form{display:grid;gap:8px}.edit-form label{font-size:13px;font-weight:700}.edit-form textarea{width:100%}
@@ -211,7 +217,7 @@ a.mi{text-decoration:none;color:inherit}
 .admin-msg{background:var(--paper2);border-left:4px solid var(--line);padding:6px 10px;margin:6px 0;overflow-wrap:anywhere}.admin-acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
 </style>
 </head>
-<body>
+<body class="log-dock-active">
 <div class="wrap">
   <header class="top">
     <div class="brand">Drinking<br>Wrapped<small id="hello">Anotá lo que tomás</small></div>
@@ -257,7 +263,6 @@ a.mi{text-decoration:none;color:inherit}
       </div>
       <div class="comment-box"><h2 class="h"><label for="drinkComment">Comentario</label> <small>opcional</small></h2><textarea id="drinkComment" maxlength="500" rows="3" placeholder="¿Algo para recordar de este momento?"></textarea><small class="mut">Privado · Se guarda con tu trago.</small></div>
     </div>
-    <button class="big log-submit" id="add">Sumar trago</button>
     <div class="tk" id="care"></div>
     <div class="tk rc" id="list"></div>
   </section>
@@ -272,7 +277,9 @@ a.mi{text-decoration:none;color:inherit}
 </div>
 
 <div class="over" id="photoView" hidden role="dialog" aria-label="Foto del trago"><div class="in"><button class="lnk" id="closePhoto">← Cerrar foto</button><img id="fullPhoto" alt="Foto del trago"></div></div>
-<nav class="dock"><div>
+<nav class="dock">
+  <button class="big log-submit" id="add">Sumar trago</button>
+  <div>
   <button id="t-log" class="on" data-v="log"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12l-1.5 17a1 1 0 0 1-1 .9h-7a1 1 0 0 1-1-.9z"/><path d="M6.6 9h10.8"/></svg>Cargar</button>
   <button id="t-hist" data-v="hist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>Historial</button>
   <button id="t-gr" data-v="gr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.3c2.3.2 4 1.7 4.5 4.7"/></svg>Grupos</button>
@@ -683,7 +690,7 @@ $("#wr").onclick=e=>{const ph=e.target.closest("[data-wr-photo]");if(ph){const l
 let wrTouch=null;$("#wr").addEventListener("touchstart",e=>{if(e.target.closest("button")){wrTouch=null;return}const t=e.changedTouches[0];wrTouch=[t.clientX,t.clientY]},{passive:true});$("#wr").addEventListener("touchend",e=>{if(!wrTouch)return;const t=e.changedTouches[0],dx=t.clientX-wrTouch[0],dy=t.clientY-wrTouch[1];wrTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5){const i=wrIndex+(dx<0?1:-1);if(i>=0&&i<wrSlides.length){wrMotionDirection=i>wrIndex?1:-1;wrIndex=i;renderWrStory()}}},{passive:true});
 
 /* ---------- Vistas ---------- */
-function show(v){const changed=$("#v-"+v).hidden;["log","gr","hist"].forEach(k=>{$("#v-"+k).hidden=k!==v;$("#t-"+k).classList.toggle("on",k===v)});window.scrollTo(0,0);if(v==="gr")openGroups();if(v==="hist")drawHistory();if(changed)enterMotion($("#v-"+v))}
+function show(v){$("#add").hidden=v!=="log";document.body.classList.toggle("log-dock-active",v==="log");const changed=$("#v-"+v).hidden;["log","gr","hist"].forEach(k=>{$("#v-"+k).hidden=k!==v;$("#t-"+k).classList.toggle("on",k===v)});window.scrollTo(0,0);if(v==="gr")openGroups();if(v==="hist")drawHistory();if(changed)enterMotion($("#v-"+v))}
 $("#t-hist").onclick=()=>show("hist");$("#t-wr").onclick=()=>$("#openWr").click();$("#t-log").onclick=()=>show("log");$("#t-gr").onclick=()=>show("gr");
 
 
@@ -1133,6 +1140,10 @@ async function boot(){
   if(me&&ready)queueSync();
 }
 boot();
+if(typeof ResizeObserver!=="undefined"){
+  const dock=$(".dock");
+  new ResizeObserver(()=>document.body.style.setProperty("--log-dock-space",Math.ceil(dock.getBoundingClientRect().height+16)+"px")).observe(dock);
+}
 if(!NATIVE&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||!had)return;rl=true;toast("Actualización disponible. Cerrá y abrí la app para aplicarla.")})}
 }
 </script>
