@@ -6,6 +6,13 @@ const crypto = require("crypto");
 const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 const MAX_MEMBERS = 50;
+// Fotos en Vercel Blob privado (si el proyecto tiene un Blob store conectado). Si no, quedan en Redis como antes.
+let blob = null;
+if (process.env.BLOB_READ_WRITE_TOKEN) { try { blob = require("@vercel/blob"); } catch { blob = null; } }
+const BLOB_MARK = "blob:";
+const photoPath = (uid, eid) => "photos/" + uid + "/" + eid + ".txt";
+async function blobPut(path, text) { await blob.put(path, text, { access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "text/plain" }); }
+async function blobText(path) { const r = await blob.get(path, { access: "private" }); if (!r || !r.stream) return null; return await new Response(r.stream).text(); }
 const MAX_GROUPS = 20;
 
 async function r(...cmd) {
@@ -343,6 +350,7 @@ const actions = {
       return 1
     `,3,'reset:'+hash(u.email||''),'resetRate:'+hash(u.email||''),'session:'+hash(b.token||''),b.id,check);
     if(result!==1) fail(409,"No se pudo eliminar la cuenta");
+    if (blob) { try { let cursor; do { const l = await blob.list({ prefix: "photos/" + b.id + "/", cursor, limit: 1000 }); if (l.blobs.length) await blob.del(l.blobs.map(x => x.url)); cursor = l.hasMore ? l.cursor : null; } while (cursor); } catch (e) { console.error("No se pudieron borrar las fotos de Blob"); } }
     return {ok:true};
   },
 
@@ -418,6 +426,11 @@ const actions = {
         if (typeof photo !== "string" || photo.length > 90000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(photo)) fail(400, "Foto inválida");
         photos.push([String(changes[i].id), photo]);
       }
+    }
+    let removedBlobs = [];
+    if (blob) {
+      for (const p of photos) { await blobPut(photoPath(b.id, p[0]), p[1]); p[1] = BLOB_MARK + photoPath(b.id, p[0]); }
+      if (deletes.length) { const vals = await r("HMGET", "photos:" + b.id, ...deletes.slice(0, 200).map(String)); removedBlobs = vals.filter(v => typeof v === "string" && v.startsWith(BLOB_MARK)).map(v => v.slice(BLOB_MARK.length)); }
     }
     // One Redis transaction: private history, private photos, public summaries and tombstones.
     const result = await r("EVAL", `
@@ -517,6 +530,7 @@ const actions = {
     `, 4, "mine:"+b.id, "entries:"+b.id, "deleted:"+b.id, "photos:"+b.id, JSON.stringify(changes), JSON.stringify(deletes), JSON.stringify(photos), JSON.stringify(requests), b.id);
     if (result !== "ok" && !String(result).startsWith("[")) fail(400, "El historial llegó al límite de almacenamiento del servidor. Tus cambios siguen en el dispositivo.");
     if (result !== "ok") await postDrinkActivity(b.id, JSON.parse(result)).catch(() => {});
+    if (removedBlobs.length) await blob.del(removedBlobs).catch(() => {});
     return { ok: true };
   },
 
@@ -538,7 +552,17 @@ const actions = {
     if (!Array.isArray(b.ids) || b.ids.length > 10 || b.ids.some(v => !Number.isSafeInteger(v) || v <= 0 || v >= 1e14)) fail(400, "Fotos inválidas");
     if (!b.ids.length) return { photos: [] };
     const values = await r("HMGET", "photos:"+b.id, ...b.ids.map(String));
-    return { photos: b.ids.map((id,i) => ({id, photo: values[i]})).filter(x => x.photo) };
+    const out = [];
+    for (let i = 0; i < b.ids.length; i++) {
+      let photo = values[i]; if (!photo) continue;
+      if (photo.startsWith(BLOB_MARK)) { if (!blob) continue; photo = await blobText(photo.slice(BLOB_MARK.length)).catch(() => null); if (!photo) continue; }
+      else if (blob) {
+        // Pasa de a poco las fotos viejas de Redis a Blob para liberar espacio.
+        try { const path = photoPath(b.id, b.ids[i]); await blobPut(path, photo); await r("HSET", "photos:"+b.id, String(b.ids[i]), BLOB_MARK + path); } catch {}
+      }
+      out.push({ id: b.ids[i], photo });
+    }
+    return { photos: out };
   },
 
   async myGroups(b) {
