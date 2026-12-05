@@ -780,8 +780,19 @@ const actions = {
   },
 };
 
+// La app de iPhone (Capacitor) llama desde otro origen: solo esos orígenes pueden.
+const APP_ORIGINS = ["capacitor://localhost", "ionic://localhost", "https://localhost"];
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
+  const origin = req.headers.origin;
+  if (APP_ORIGINS.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Max-Age", "86400");
+  }
+  if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Usá POST" });
   if (!URL_ || !TOKEN) return res.status(503).json({ error: "Falta conectar la base de datos (Upstash Redis) en Vercel" });
   let b = req.body;

@@ -1,0 +1,9 @@
+{
+  "appId": "ar.drinkingwrapped.app",
+  "appName": "Drinking Wrapped",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#e4382a"
+  }
+}

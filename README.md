@@ -66,3 +66,10 @@ Selector de mes centrado. Configuración permite eliminar la cuenta previa confi
 
 ### v42 — Personalización
 Editar tragos y lugares desde sus títulos; ordenar, quitar, restaurar y agregar. Editar medidas para el trago seleccionado; sugerencias por bebida y por tres registros de un trago no incluido. Preferencias privadas en IndexedDB y Redis (`prefs:<id>`), con cola offline y sincronización de la última escritura recibida. No modifica registros históricos. Desplegar index.html, api/api.js y sw.js juntos.
+
+## App de iPhone (Capacitor)
+Se arma en una Mac con Xcode. La página va dentro de la app (`www/`, se genera con `npm run build:www`) y habla con el servidor de `drinking-wrapped.vercel.app`; la API acepta pedidos solo desde los orígenes de Capacitor.
+1. `npm install`
+2. Primera vez: `npx cap add ios`, y commitear la carpeta `ios/`.
+3. Cada vez que cambia la web: `npm run ios` (arma `www/`, sincroniza y abre Xcode).
+El identificador de la app está en `capacitor.config.json` (`ar.drinkingwrapped.app`); tiene que coincidir con el que se registre en Apple.
