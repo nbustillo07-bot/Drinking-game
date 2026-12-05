@@ -143,7 +143,24 @@ async function chatList(code, viewer) {
   const names = {}; ids.forEach((id, i) => { if (users[i]) names[id] = JSON.parse(users[i]).name; });
   const hide = new Set(blocked || []);
   // Cuentas eliminadas o bloqueadas no se muestran.
-  return msgs.filter(m => names[m.uid] && !hide.has(m.uid)).reverse().map(m => ({ id: m.id, uid: m.uid, name: names[m.uid], text: m.text, at: m.at }));
+  return msgs.filter(m => names[m.uid] && !hide.has(m.uid)).reverse().map(m => m.type === "drink" ? { id: m.id, uid: m.uid, name: names[m.uid], type: "drink", drink: m.drink, qty: m.qty, at: m.at } : { id: m.id, uid: m.uid, name: names[m.uid], text: m.text, at: m.at });
+}
+
+// Aviso en la charla de cada grupo cuando alguien suma tragos recientes (de hoy o ayer, no cargas viejas).
+async function postDrinkActivity(id, added) {
+  const recent = new Date(Date.now() - 36 * 3600 * 1000).toISOString().slice(0, 10);
+  const items = added.filter(([d]) => d >= recent);
+  if (!items.length) return;
+  const codes = (await r("SMEMBERS", "ug:" + id)) || [];
+  if (!codes.length) return;
+  // Si son varios del mismo trago se agrupan en un solo aviso.
+  const by = new Map(); for (const [, drink, qty] of items) by.set(drink, (by.get(drink) || 0) + qty);
+  const msgs = [...by].slice(0, 3).map(([drink, qty]) => JSON.stringify({ id: hex(6), uid: id, type: "drink", drink: String(drink).slice(0, 60), qty, at: Date.now() }));
+  await r("EVAL", `for _,code in ipairs(cjson.decode(ARGV[2])) do
+      if redis.call('SISMEMBER','gm:'..code,ARGV[1])==1 then local k='gmsg:'..code
+        for i=3,#ARGV do redis.call('LPUSH',k,ARGV[i]) end
+        redis.call('LTRIM',k,0,${CHAT_MAX - 1}); redis.call('EXPIRE',k,${CHAT_TTL}) end end
+    return 1`, 0, id, JSON.stringify(codes), ...msgs);
 }
 
 const actions = {
@@ -425,6 +442,7 @@ const actions = {
         if not recipientMaps[id] then local m={}; for _,e in ipairs(cjson.decode(redis.call('GET','mine:'..id) or '[]')) do m[idkey(e.id)]=e end; recipientMaps[id]=m end
         return recipientMaps[id]
       end
+      local added = {}
       local removed = {}; for _, id in ipairs(deletes) do removed[idkey(id)] = true; map[idkey(id)] = nil end
       for _, e in ipairs(changes) do
         local k = idkey(e.id)
@@ -471,6 +489,7 @@ const actions = {
               end
             end
           end
+          if not prior and not e.sharedBy and #added < 20 then table.insert(added, {e.date, e.drink, e.qty}) end
           map[k] = e
         end
       end
@@ -492,9 +511,11 @@ const actions = {
       for k, _ in pairs(removed) do redis.call('SADD',KEYS[3],k); redis.call('HDEL',KEYS[4],k) end
       for _, p in ipairs(photos) do if map[p[1]] then redis.call('HSET',KEYS[4],p[1],p[2]) end end
       redis.call('SET',KEYS[1],privateJson); redis.call('SET',KEYS[2],publicJson)
-      return 'ok'
+      if #added == 0 then return 'ok' end
+      return cjson.encode(added)
     `, 4, "mine:"+b.id, "entries:"+b.id, "deleted:"+b.id, "photos:"+b.id, JSON.stringify(changes), JSON.stringify(deletes), JSON.stringify(photos), JSON.stringify(requests), b.id);
-    if (result !== "ok") fail(400, "El historial llegó al límite de almacenamiento del servidor. Tus cambios siguen en el dispositivo.");
+    if (result !== "ok" && !String(result).startsWith("[")) fail(400, "El historial llegó al límite de almacenamiento del servidor. Tus cambios siguen en el dispositivo.");
+    if (result !== "ok") await postDrinkActivity(b.id, JSON.parse(result)).catch(() => {});
     return { ok: true };
   },
 

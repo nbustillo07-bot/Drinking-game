@@ -199,7 +199,9 @@ a.mi{text-decoration:none;color:inherit}
 .msg{background:var(--paper2);border:2px solid var(--line);border-radius:8px;padding:6px 10px;max-width:88%;align-self:flex-start}
 .msg.me{align-self:flex-end;background:var(--yel);color:var(--ink)}.msg>div{display:flex;gap:8px;align-items:baseline}.msg small{font-size:11px;opacity:.7}
 .msg p{margin:2px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}.msg-acts{display:flex;gap:10px}.msg-acts .lnk{font-size:11px;padding:0;margin:0}
-.chat-quick{margin:8px 0}.chat-quick .chip{font-size:13px}
+.chat-quick{margin:8px 0}.msg-act{align-self:center;font-size:13px;color:var(--mut);text-align:center;padding:2px 8px}.msg-act small{opacity:.8}.msg-act .lnk{font-size:13px;padding:0 4px}
+.group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}.group-head .h{font-size:30px;margin:0;color:var(--paper);text-shadow:2px 2px 0 var(--ink);overflow-wrap:anywhere}.group-head span{color:var(--paper);font-weight:700;font-size:14px;opacity:.9}
+.group-tabs{position:sticky;top:calc(var(--top) + 6px);z-index:5}.chat-quick .chip{font-size:13px}
 </style>
 </head>
 <body>
@@ -810,8 +812,8 @@ function drawGroupList(){
 }
 async function loadGroup(code){
   $("#friendsPanel").hidden=true;$("#gr").hidden=false;G.cur=code;setErr("");
-  if(!G.data||G.data.code!==code)$("#gr").innerHTML='<div class="tk mut">Cargando grupo…</div>';
-  try{await doSync();G.data=await api("group",{code});if(!G.who||(G.who!=="*"&&!G.data.members.some(m=>m.id===G.who)))G.who=me.id;drawGroup();drawChat();loadChat();if(groupMotionDirection){enterMotion($("#gr"),groupMotionDirection);groupMotionDirection=0;}}
+  if(!G.data||G.data.code!==code){$("#gr").innerHTML='<div class="tk mut">Cargando grupo…</div>';G.tab="cuenta"}
+  try{await doSync();G.data=await api("group",{code});if(!G.who||(G.who!=="*"&&!G.data.members.some(m=>m.id===G.who)))G.who=me.id;drawGroup();if(G.tab==="charla"){drawChat();loadChat()}if(groupMotionDirection){enterMotion($("#gr"),groupMotionDirection);groupMotionDirection=0;}}
   catch(e){setErr(e.message);G.cur=null;G.data=null;if(me){G.list=null;drawGroupList();api("myGroups").then(r=>{G.list=r.groups;drawGroupList()}).catch(()=>{})}}
 }
 async function openFriends(){
@@ -844,9 +846,14 @@ function dryCard(D,a,b){
   const rows=D.members.map(m=>{const used=new Set(m.entries.filter(([d])=>d>=a&&d<=end).map(([d])=>d));return{m,dry:total-used.size}}).sort((x,y)=>y.dry-x.dry||x.m.name.localeCompare(y.m.name));
   return`<div class="tk"><h2 class="h">Días sin tomar 💧</h2><p class="mut" style="margin:0 0 8px;font-size:13px">De ${total} ${total===1?"día":"días"} del período hasta hoy.</p>${rows.map(({m,dry})=>`<div class="rl"><b>${esc(m.id===me.id?"Vos":m.name)}</b><span style="margin-left:auto">${dry}</span></div>`).join("")}</div>`;
 }
+// Quién sumó hoy (lo primero que se quiere ver al abrir el grupo).
+function todayCard(D){const t=ds(new Date());const rows=D.members.map(m=>{const by={};let q=0;for(const [d,dr,n] of m.entries)if(d===t){q+=n;by[dr]=(by[dr]||0)+n}return{m,q,by}}).filter(x=>x.q).sort((x,y)=>y.q-x.q);
+  return`<div class="tk today-card"><h2 class="h">Hoy</h2>${rows.length?rows.map(({m,q,by})=>`<div class="rl"><b>${esc(m.id===me.id?"Vos":m.name)}</b><span class="mut" style="margin-left:8px;font-size:13px">${esc(Object.entries(by).map(([d,n])=>n>1?n+"× "+d:d).join(", "))}</span><span style="margin-left:auto">${q} ${q===1?"vaso":"vasos"}</span></div>`).join(""):'<p class="mut" style="margin:0">Nadie sumó nada todavía hoy.</p>'}</div>`}
 /* ---------- Charla del grupo ---------- */
 function chatHtml(){const C=G.chat&&G.chat.code===G.data?.code?G.chat:null;const today=ds(new Date());
-  const msgs=C?C.messages.map(m=>{const d=new Date(m.at),mine=m.uid===me.id;return`<div class="msg${mine?" me":""}"><div><b>${esc(mine?"Vos":m.name)}</b><small>${ds(d)===today?hm(d):dmy(ds(d))+" "+hm(d)}</small></div><p>${esc(m.text)}</p><span class="msg-acts">${mine||C.canModerate?`<button class="lnk" data-act="chat-del" data-id="${esc(m.id)}">Borrar</button>`:""}${!mine?`<button class="lnk" data-act="chat-report" data-id="${esc(m.id)}">Reportar</button>`:""}</span></div>`}).join(""):"";
+  const msgs=C?C.messages.map(m=>{const d=new Date(m.at),mine=m.uid===me.id,when=ds(d)===today?hm(d):dmy(ds(d))+" "+hm(d);
+    if(m.type==="drink")return`<div class="msg-act">🍻 <b>${esc(mine?"Vos":m.name)}</b> ${mine?"sumaste":"sumó"} ${m.qty>1?m.qty+"× ":""}${esc(m.drink)} <small>${when}</small>${C.canModerate?` <button class="lnk" data-act="chat-del" data-id="${esc(m.id)}" aria-label="Borrar aviso">×</button>`:""}</div>`;
+    return`<div class="msg${mine?" me":""}"><div><b>${esc(mine?"Vos":m.name)}</b><small>${ds(d)===today?hm(d):dmy(ds(d))+" "+hm(d)}</small></div><p>${esc(m.text)}</p><span class="msg-acts">${mine||C.canModerate?`<button class="lnk" data-act="chat-del" data-id="${esc(m.id)}">Borrar</button>`:""}${!mine?`<button class="lnk" data-act="chat-report" data-id="${esc(m.id)}">Reportar</button>`:""}</span></div>`}).join(""):"";
   return`<h2 class="h">Charla del grupo</h2><p class="mut" style="margin:0 0 8px;font-size:13px">Mensajes cortos para el grupo. Se borran solos a los 7 días.</p>
   <div class="chat-box" id="chatBox" aria-live="polite">${!C?'<p class="mut">Cargando…</p>':msgs||'<p class="mut">Todavía no hay mensajes. ¿Arrancás?</p>'}</div>
   <div class="chips chat-quick">${["¿Quiénes están hoy?","Hoy no tomo 💧","Estoy en "].map(t=>`<button type="button" class="chip" data-act="chat-quick" data-t="${esc(t)}">${esc(t.trim()==="Estoy en"?"Estoy en…":t)}</button>`).join("")}</div>
@@ -854,7 +861,7 @@ function chatHtml(){const C=G.chat&&G.chat.code===G.data?.code?G.chat:null;const
 function drawChat(){const card=$("#chatCard");if(!card)return;const inp=$("#chatInput"),val=inp?.value||"",focus=document.activeElement===inp;
   card.innerHTML=chatHtml();const ni=$("#chatInput");ni.value=val;if(focus)ni.focus();const box=$("#chatBox");box.scrollTop=box.scrollHeight}
 async function loadChat(){const code=G.data?.code;if(!code||!me)return;try{const r=await api("groupChat",{code});if(G.data?.code!==code)return;const old=JSON.stringify(G.chat?.messages||null);G.chat={code,...r};if(old!==JSON.stringify(r.messages))drawChat()}catch(e){}}
-setInterval(()=>{if(G.cur&&G.data&&!$("#v-gr").hidden&&!$("#gr").hidden&&!document.hidden&&navigator.onLine)loadChat()},20000);
+setInterval(()=>{if(G.cur&&G.data&&G.tab==="charla"&&!$("#v-gr").hidden&&!$("#gr").hidden&&!document.hidden&&navigator.onLine)loadChat()},20000);
 $("#gr").addEventListener("submit",async e=>{if(e.target.id!=="chatForm")return;e.preventDefault();const inp=$("#chatInput"),text=inp.value.trim();if(!text)return;
   const btn=e.target.querySelector("button");btn.disabled=true;try{const r=await api("sendGroupMessage",{code:G.data.code,text});inp.value="";G.chat={...G.chat,code:G.data.code,messages:r.messages};drawChat()}catch(x){toast(x.message,3500)}finally{const b=$("#chatForm button");if(b)b.disabled=false}});
 async function chatAction(act,bt){const C=G.chat,m=C?.messages.find(x=>x.id===bt.dataset.id);
@@ -878,34 +885,40 @@ function drawGroup(){
   const dates=new Set(), types=new Map(); let records=0;
   for(const m of D.members)for(const [d,dr,q] of m.entries){if(d>=a&&d<=b){dates.add(d);records++;types.set(dr,(types.get(dr)||0)+q)}}
   const stats=`<div class="tk"><h2 class="h">Estadísticas del grupo</h2><div class="rl"><b>Días con registros</b><span style="margin-left:auto">${dates.size}</span></div><div class="rl"><b>Integrantes con registros</b><span style="margin-left:auto">${S.filter(m=>m.v>0).length}/${D.members.length}</span></div><div class="rl"><b>Tipos de bebida</b><span style="margin-left:auto">${types.size}</span></div><div class="rl"><b>Registros</b><span style="margin-left:auto">${records}</span></div><p class="mut" style="font-size:12px">Resumen de los registros de los integrantes actuales, no necesariamente de encuentros juntos.</p></div>`;
-  $("#gr").innerHTML=`
-  <button class="group-back" data-act="back" aria-label="Atrás, volver a mis grupos"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Atrás</button>
-  <div class="tk"><h2 class="h" style="font-size:28px;margin:0;overflow-wrap:anywhere">${esc(D.name)}</h2>
-  <p class="mut" style="margin:4px 0 0;font-size:14px">${D.members.length} ${D.members.length===1?"integrante":"integrantes"}</p>
-  ${G.fresh||solo?inviteBox(D.code,D.name):`<button class="lnk" data-act="invite">+ Invitar amigos</button>`}<div id="invSlot"></div>${D.isAdmin?`<button class="group-rename" data-act="rename-group">✎ Cambiar nombre del grupo</button>`:""}</div>
-  <div class="tk chat-card" id="chatCard">${chatHtml()}</div>
-  <div class="tk"><details ${D.isAdmin&&G.manageOpen?"open":""} id="memberDetails"><summary style="cursor:pointer;font-weight:700">${D.isAdmin?"Administrar integrantes":"Integrantes"} (${D.members.length})</summary>
-  ${D.members.map(m=>`<div class="member-admin-row"><span><b>${esc(m.name)}</b>${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}${m.id!==me.id?`<span class="member-safety"><button class="lnk" data-act="report" data-id="${esc(m.id)}">Reportar</button> · <button class="lnk" data-act="block" data-id="${esc(m.id)}">Bloquear</button></span>`:""}</span>${D.isAdmin&&m.id!==me.id&&m.id!==D.owner?`<span class="member-admin-actions">${!m.isAdmin?`<button class="lnk" data-act="promote" data-id="${esc(m.id)}">Hacer admin</button>`:me.id===D.owner?`<button class="lnk" data-act="demote" data-id="${esc(m.id)}">Quitar admin</button>`:""}${me.id===D.owner?`<button class="lnk" data-act="transfer" data-id="${esc(m.id)}">Transferir propiedad</button>`:""}${!m.isAdmin||me.id===D.owner?`<button class="lnk kick-btn" data-act="kick" data-id="${esc(m.id)}">Expulsar</button>`:""}</span>`:""}</div>`).join("")}
-  ${D.isAdmin&&(D.banned||[]).length?`<h3 style="font-size:14px;margin:16px 0 4px">Expulsados</h3>${D.banned.map(m=>`<div class="member-admin-row"><span>${esc(m.name)}</span><button class="lnk" data-act="unban" data-id="${esc(m.id)}">Permitir volver</button></div>`).join("")}`:""}</details></div>
+  const tab=G.tab||"cuenta";
+  const tabs=`<div class="seg group-tabs" role="tablist">${[["cuenta","La cuenta"],["charla","Charla"],["gente","Integrantes"]].map(([k,n])=>`<button role="tab" aria-selected="${tab===k}" data-act="tab" data-t="${k}" class="${tab===k?"on":""}">${n}</button>`).join("")}</div>`;
+  let body="";
+  if(tab==="cuenta")body=`${solo?inviteBox(D.code,D.name):""}${todayCard(D)}
   <div class="seg">${[["w","Semana"],["m","Mes"],["y","Año"]].map(([k,n])=>`<button data-act="per" data-p="${k}" class="${G.per===k?"on":""}">${n}</button>`).join("")}</div>
   <div class="per"><button data-act="prev" aria-label="Anterior">‹</button><b>${esc(label)}</b><button data-act="next" aria-label="Siguiente" ${G.off>=0?"disabled":""}>›</button></div>
   <div class="seg" style="margin-top:-4px">${[["v","Por vasos"],["l","Por litros"]].map(([k,n])=>`<button data-act="metric" data-m="${k}" class="${(G.metric||"v")===k?"on":""}">${n}</button>`).join("")}</div>
-  ${stats}
-  ${dryCard(D,a,b)}
   <div class="tk"><h2 class="h">La cuenta del grupo</h2>
   <table><thead><tr><th>Nombre</th><th class="n">${L?"Litros":"Vasos"}</th><th class="n">%</th></tr></thead><tbody>${rows}</tbody></table>
   ${T?pie(S.filter(m=>m.tot).map(m=>({v:m.tot,c:cOf[m.id]})),show(T),unit):'<p class="mut" style="margin:12px 0 0">Nadie anotó tragos en este período.</p>'}</div>
+  ${dryCard(D,a,b)}
   <div class="tk"><h2 class="h">Qué toma cada uno</h2>
   <div class="chips">${[{id:"*",name:"Todos"},...S].map(m=>`<button class="chip${G.who===m.id?" on":""}" data-act="who" data-id="${esc(m.id)}">${esc(m.id===me.id?"Vos":m.name)}</button>`).join("")}</div>
   ${DT?pie(dr.map(([n,c],i)=>({v:c,c:COL[i%COL.length]})),show(DT),unit)+`<table><thead><tr><th>Trago</th><th class="n">${L?"Litros":"Vasos"}</th><th class="n">%</th></tr></thead><tbody>${dr.map(([n,c],i)=>`<tr><td><span class="dot" style="background:${COL[i%COL.length]}"></span>${esc(n)}</td><td class="n">${show(c)}</td><td class="n">${pct(c,DT)}</td></tr>`).join("")}</tbody></table>`:`<p class="mut" style="margin:12px 0 0">${esc(sel?.name||"El grupo")} no anotó tragos en este período.</p>`}</div>
-  <div style="display:flex;justify-content:space-between;color:var(--paper)"><button class="lnk" data-act="refresh">Actualizar</button><button class="lnk" data-act="leave">Salir del grupo</button></div>`;
-  $("#memberDetails").ontoggle=e=>{G.manageOpen=e.target.open};
+  ${stats}
+  <div style="display:flex;justify-content:center;color:var(--paper)"><button class="lnk" data-act="refresh">Actualizar</button></div>`;
+  else if(tab==="charla")body=`<div class="tk chat-card" id="chatCard">${chatHtml()}</div>`;
+  else body=`<div class="tk">${inviteBox(D.code,D.name)}${D.isAdmin?`<button class="group-rename" data-act="rename-group">✎ Cambiar nombre del grupo</button>`:""}</div>
+  <div class="tk"><h2 class="h">${D.isAdmin?"Administrar integrantes":"Integrantes"} (${D.members.length})</h2>
+  ${D.members.map(m=>`<div class="member-admin-row"><span><b>${esc(m.name)}</b>${m.id===me.id?" (vos)":""}${m.id===D.owner?'<span class="admin-tag">PROPIETARIO</span>':m.isAdmin?'<span class="admin-tag">ADMIN</span>':""}${m.id!==me.id?`<span class="member-safety"><button class="lnk" data-act="report" data-id="${esc(m.id)}">Reportar</button> · <button class="lnk" data-act="block" data-id="${esc(m.id)}">Bloquear</button></span>`:""}</span>${D.isAdmin&&m.id!==me.id&&m.id!==D.owner?`<span class="member-admin-actions">${!m.isAdmin?`<button class="lnk" data-act="promote" data-id="${esc(m.id)}">Hacer admin</button>`:me.id===D.owner?`<button class="lnk" data-act="demote" data-id="${esc(m.id)}">Quitar admin</button>`:""}${me.id===D.owner?`<button class="lnk" data-act="transfer" data-id="${esc(m.id)}">Transferir propiedad</button>`:""}${!m.isAdmin||me.id===D.owner?`<button class="lnk kick-btn" data-act="kick" data-id="${esc(m.id)}">Expulsar</button>`:""}</span>`:""}</div>`).join("")}
+  ${D.isAdmin&&(D.banned||[]).length?`<h3 style="font-size:14px;margin:16px 0 4px">Expulsados</h3>${D.banned.map(m=>`<div class="member-admin-row"><span>${esc(m.name)}</span><button class="lnk" data-act="unban" data-id="${esc(m.id)}">Permitir volver</button></div>`).join("")}`:""}</div>
+  <div style="display:flex;justify-content:center;color:var(--paper)"><button class="lnk" data-act="leave">Salir del grupo</button></div>`;
+  $("#gr").innerHTML=`
+  <button class="group-back" data-act="back" aria-label="Atrás, volver a mis grupos"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Atrás</button>
+  <div class="group-head"><h2 class="h">${esc(D.name)}</h2><span>${D.members.length} ${D.members.length===1?"integrante":"integrantes"}</span></div>
+  ${tabs}${body}`;
+  if(tab==="charla"){const box=$("#chatBox");if(box)box.scrollTop=box.scrollHeight}
   G.fresh=false;
 }
 $("#gr").addEventListener("click",async e=>{
   const bt=e.target.closest("button[data-act]");if(!bt)return;const act=bt.dataset.act;
   try{
     if(act==="friends"){await openFriends()}
+    else if(act==="tab"){G.tab=bt.dataset.t;drawGroup();if(G.tab==="charla"){drawChat();loadChat()}}
     else if(act.startsWith("chat-")){await chatAction(act,bt)}
     else if(act==="report"||act==="block"){const m=G.data?.members.find(x=>x.id===bt.dataset.id);if(!m)return;await safetyAction(act,m,G.data.code)}
     else if(act==="create"){const name=$("#gname").value.trim();if(!name){$("#gname").focus();return}bt.disabled=true;const r=await api("createGroup",{name});G.list=null;G.fresh=true;G.per="w";G.off=0;loadGroup(r.code)}
