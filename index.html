@@ -202,6 +202,9 @@ a.mi{text-decoration:none;color:inherit}
 .chat-quick{margin:8px 0}.msg-act{align-self:center;font-size:13px;color:var(--mut);text-align:center;padding:2px 8px}.msg-act small{opacity:.8}.msg-act .lnk{font-size:13px;padding:0 4px}
 .group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}.group-head .h{font-size:30px;margin:0;color:var(--paper);text-shadow:2px 2px 0 var(--ink);overflow-wrap:anywhere}.group-head span{color:var(--paper);font-weight:700;font-size:14px;opacity:.9}
 .group-tabs{position:sticky;top:calc(var(--top) + 6px);z-index:5}.chat-quick .chip{font-size:13px}
+.welcome-card{text-align:center}.welcome-card p{font-size:17px}.welcome-icon{font-size:56px;line-height:1;margin:6px 0 10px}
+.welcome-dots{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}.welcome-dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:transparent}.welcome-dots i.on{background:var(--fg)}
+.welcome-card .lnk{display:block;width:100%;text-align:center}
 </style>
 </head>
 <body>
@@ -304,6 +307,11 @@ a.mi{text-decoration:none;color:inherit}
   <div class="seg" id="wrMode"><button type="button" class="on" data-mode="month" aria-pressed="true">Mensual</button><button type="button" data-mode="year" aria-pressed="false">Anual</button></div>
   <div class="wr-select"><select id="year" aria-label="Año"></select><select id="wrMonth" aria-label="Mes"></select></div>
   <div id="wr"></div><button class="history-more" id="exportStory">Compartir esta historia</button>
+</div></div>
+
+<div class="auth" id="welcome" hidden><div class="in">
+  <div class="brand" style="font-size:52px;margin:6px 0 18px">Drinking<br>Wrapped</div>
+  <div class="tk welcome-card" id="welcomeCard" aria-live="polite"></div>
 </div></div>
 
 <div class="auth" id="auth" hidden><div class="in">
@@ -952,8 +960,24 @@ $("#gr").addEventListener("click",async e=>{
 
 /* ---------- Cuenta: entrar / crear / asegurar ---------- */
 let aMode="login";
+// Bienvenida: 3 pantallas para quien abre la app por primera vez.
+const WELCOME=[
+  ["📝","Anotá lo que tomás","Cada trago en dos toques: qué, cuánto, dónde y con quién. Funciona sin internet."],
+  ["💧","Mirá tu semana","Tragos estándar, días sin tomar y un límite semanal opcional con avisos. La idea es que sepas cuánto tomás de verdad."],
+  ["👥","Con tus amigos","Grupos para llevar la cuenta juntos, una charla corta y tu Wrapped del mes y del año para compartir."]];
+let welcomeStep=0;
+function drawWelcome(){const [icon,t,d]=WELCOME[welcomeStep],last=welcomeStep===WELCOME.length-1;
+  $("#welcomeCard").innerHTML=`<div class="welcome-icon" aria-hidden="true">${icon}</div><h2 class="h">${t}</h2><p>${d}</p>
+  <div class="welcome-dots" aria-hidden="true">${WELCOME.map((_,i)=>`<i class="${i===welcomeStep?"on":""}"></i>`).join("")}</div>
+  ${last?`<p class="mut" style="font-size:13px">Solo para mayores de 18 años. Si tomaste, no manejes.</p><button class="big" data-w="register">Crear cuenta</button><button class="lnk" data-w="login" style="margin-top:12px">Ya tengo cuenta</button>`:`<button class="big" data-w="next">Siguiente</button><button class="lnk" data-w="skip" style="margin-top:12px">Saltar</button>`}`;}
+$("#welcomeCard").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const w=b.dataset.w;
+  if(w==="next"){welcomeStep++;drawWelcome();return}
+  try{localStorage.setItem("dw-welcome","1")}catch(x){}
+  $("#welcome").hidden=true;aMode=w==="register"?"register":"login";gate()});
 function gate(){
-  if(me&&me.email){$("#auth").hidden=true;hello();return}
+  if(me&&me.email){$("#auth").hidden=true;$("#welcome").hidden=true;hello();return}
+  let seen=false;try{seen=!!localStorage.getItem("dw-welcome")}catch(x){seen=true}
+  if(!me&&!seen&&!G.pendingJoin){welcomeStep=0;drawWelcome();$("#welcome").hidden=false;return}
   if(me&&!me.email)aMode="secure";else if(aMode==="secure")aMode="login";
   drawAuth();$("#auth").hidden=false;
 }
