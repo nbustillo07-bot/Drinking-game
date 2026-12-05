@@ -27,6 +27,17 @@ const newCode = () => Array.from(crypto.randomBytes(6), b => ALPH[b % ALPH.lengt
 
 function fail(status, msg) { const e = new Error(msg); e.status = status; throw e; }
 
+// Límite simple por ventana de tiempo (INCR + EXPIRE). Devuelve true si se pasó.
+async function overLimit(key, max, seconds) {
+  const n = await r("INCR", "rl:" + key);
+  if (n === 1) await r("EXPIRE", "rl:" + key, seconds);
+  return n > max;
+}
+async function limitIp(b, name, max, seconds, msg) {
+  if (await overLimit(name + ":" + b.ip, max, seconds)) fail(429, msg || "Demasiados intentos. Esperá un rato y probá de nuevo.");
+}
+const SESSION_TTL = 60 * 60 * 24 * 180; // 180 días
+
 // Sesión: token (cuentas con mail) o id+secret (cuentas viejas sin mail)
 async function auth(b) {
   if (b.token) {
@@ -55,11 +66,12 @@ function checkPw(pw, u) {
 }
 function validCreds(email, pw) {
   if (!okEmail(email)) fail(400, "Ese mail no parece válido");
-  if (String(pw || "").length < 6) fail(400, "La contraseña tiene que tener al menos 6 caracteres");
+  if (String(pw || "").length < 8) fail(400, "La contraseña tiene que tener al menos 8 caracteres");
+  if (String(pw).length > 128) fail(400, "La contraseña es demasiado larga");
 }
 async function newSession(id, ph) {
   const token = hex(24);
-  await r("SET", "session:" + hash(token), id+":"+hash(ph));
+  await r("SET", "session:" + hash(token), id+":"+hash(ph), "EX", SESSION_TTL);
   return token;
 }
 
@@ -117,18 +129,23 @@ const actions = {
   async register(b) {
     const name = cleanName(b.name), email = cleanEmail(b.email);
     if (!name) fail(400, "Poné tu nombre");
+    if (b.adult !== true) fail(400, "Tenés que ser mayor de 18 años para usar la app");
     validCreds(email, b.password);
+    await limitIp(b, "register", 5, 3600, "Se crearon demasiadas cuentas desde esta conexión. Probá más tarde.");
     const id = hex(12);
     if (!(await r("SET", "email:" + email, id, "NX"))) fail(409, "Ese mail ya tiene una cuenta. Entrá con tu contraseña.");
     const salt = hex(16);
-    await r("SET", "user:" + id, JSON.stringify({ name, email, salt, ph: hashPw(b.password, salt) }));
+    await r("SET", "user:" + id, JSON.stringify({ name, email, salt, ph: hashPw(b.password, salt), adultAt: Date.now() }));
+    await r("SET", "shareOpt:" + id, "off"); // cuentas nuevas: nadie les suma tragos sin que lo activen
     return { id, token: await newSession(id, hashPw(b.password,salt)), name, email };
   },
 
   async login(b) {
     const email = cleanEmail(b.email);
     if (!okEmail(email)) fail(400, "Ese mail no parece válido");
-    const k = "tries:" + email, n = await r("INCR", k);
+    await limitIp(b, "login", 40, 900);
+    // El bloqueo por mail cuenta por conexión, así nadie puede bloquear la cuenta de otro desde afuera.
+    const k = "tries:" + email + ":" + b.ip, n = await r("INCR", k);
     if (n === 1) await r("EXPIRE", k, 900);
     if (n > 10) fail(429, "Demasiados intentos. Probá de nuevo en 15 minutos.");
     const id = await r("GET", "email:" + email);
@@ -142,6 +159,7 @@ const actions = {
     const email=cleanEmail(b.email);
     if(!okEmail(email)) fail(400,"Ese mail no parece válido");
     if(!process.env.RESEND_API_KEY || !process.env.RESET_FROM_EMAIL) fail(503,"La recuperación por correo todavía no está configurada");
+    await limitIp(b,"reset",10,3600);
     const result={ok:true};
     if(!await r("SET","resetRate:"+hash(email),"1","NX","EX",120)) return result;
     const count=await r("EVAL",`local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],3600) end; return n`,1,"resetGlobal");
@@ -157,6 +175,7 @@ const actions = {
     return result;
   },
   async resetPassword(b) {
+    await limitIp(b,"resetTry",20,3600);
     const email=cleanEmail(b.email),token=String(b.code||"").trim().toLowerCase(),pw=String(b.password||"");
     if(!okEmail(email)||! /^[a-f0-9]{32}$/.test(token)||pw.length<8||pw.length>128) fail(400,"Revisá el correo, código y contraseña (8 a 128 caracteres)");
     const salt=hex(16),ph=hashPw(pw,salt);
@@ -184,11 +203,13 @@ const actions = {
   },
   async addFriend(b) {
     await auth(b); const code=String(b.code||"").trim().toLowerCase();
+    await limitIp(b,"friend",30,3600);
     if(!/^[a-f0-9]{24}$/.test(code)) fail(400,"Código de amigo inválido");
     const id=await r("GET","friendLookup:"+code);
     if(!id||id===b.id) fail(400,"Código de amigo inválido");
     const result=await r("EVAL",`if redis.call('GET',KEYS[3])~=ARGV[2] or redis.call('GET','friendCode:'..ARGV[2])~=ARGV[3] then return 'invalid' end
       if redis.call('SISMEMBER',KEYS[1],ARGV[2])==1 then return 'ok' end
+      if redis.call('SISMEMBER','blocks:'..ARGV[1],ARGV[2])==1 or redis.call('SISMEMBER','blocks:'..ARGV[2],ARGV[1])==1 then return 'invalid' end
       if redis.call('SCARD',KEYS[1])>=200 or redis.call('SCARD',KEYS[2])>=200 then return 'limit' end
       redis.call('SADD',KEYS[1],ARGV[2]); redis.call('SADD',KEYS[2],ARGV[1]); return 'ok'`,3,"friends:"+b.id,"friends:"+id,"friendLookup:"+code,b.id,id,code);
     if(result!=="ok") fail(400,"No se pudo agregar al amigo (código inválido o límite alcanzado)"); return {ok:true};
@@ -196,6 +217,25 @@ const actions = {
   async removeFriend(b) {
     await auth(b); const id=String(b.target||""); if(!/^[a-f0-9]{24}$/.test(id)) fail(400,"Usuario inválido");
     await r("EVAL",`redis.call('SREM',KEYS[1],ARGV[2]); redis.call('SREM',KEYS[2],ARGV[1]); return 1`,2,"friends:"+b.id,"friends:"+id,b.id,id);return {ok:true};
+  },
+  // Bloquear: corta la amistad y evita que esa persona te sume tragos o te vuelva a agregar.
+  async block(b) {
+    await auth(b); const id=String(b.target||""); if(!/^[a-f0-9]{24}$/.test(id)||id===b.id) fail(400,"Usuario inválido");
+    await limitIp(b,"block",60,3600);
+    await r("EVAL",`if redis.call('SCARD',KEYS[1])>=500 then return 0 end
+      redis.call('SADD',KEYS[1],ARGV[2]); redis.call('SADD',KEYS[2],ARGV[1])
+      redis.call('SREM',KEYS[3],ARGV[2]); redis.call('SREM',KEYS[4],ARGV[1]); return 1`,4,"blocks:"+b.id,"blockedBy:"+id,"friends:"+b.id,"friends:"+id,b.id,id);
+    return {ok:true};
+  },
+  async unblock(b) {
+    await auth(b); const id=String(b.target||""); if(!/^[a-f0-9]{24}$/.test(id)) fail(400,"Usuario inválido");
+    await r("EVAL",`redis.call('SREM',KEYS[1],ARGV[2]); redis.call('SREM',KEYS[2],ARGV[1]); return 1`,2,"blocks:"+b.id,"blockedBy:"+id,b.id,id);
+    return {ok:true};
+  },
+  async blocked(b) {
+    await auth(b); const out=[];
+    for(const id of (await r("SMEMBERS","blocks:"+b.id))||[]){const u=JSON.parse(await r("GET","user:"+id)||"null");out.push({id,name:u?u.name:"Usuario"})}
+    return {blocked:out.sort((a,b)=>a.name.localeCompare(b.name))};
   },
   async rotateFriendCode(b) {
     await auth(b); const code=hex(12);
@@ -216,11 +256,13 @@ const actions = {
 
   async deleteAccount(b) {
     const u=await auth(b);
-    if(!u.email || !checkPw(b.password,u)) fail(403,"Contraseña incorrecta");
+    // Cuentas con mail confirman con contraseña; las cuentas viejas sin mail ya se validaron con su clave secreta en auth().
+    if(u.email && !checkPw(b.password,u)) fail(403,"Contraseña incorrecta");
+    const check=u.ph||u.sh||"";
     const result=await r("EVAL", `
       local id=ARGV[1]; local raw=redis.call('GET','user:'..id)
       if not raw then return 0 end
-      local u=cjson.decode(raw); if u.ph~=ARGV[2] then return 0 end
+      local u=cjson.decode(raw); if (u.ph or u.sh or '')~=ARGV[2] then return 0 end
       for _,code in ipairs(redis.call('SMEMBERS','ug:'..id)) do
         local graw=redis.call('GET','group:'..code)
         redis.call('SREM','gm:'..code,id)
@@ -241,11 +283,16 @@ const actions = {
       end
       for _,f in ipairs(redis.call('SMEMBERS','friends:'..id)) do redis.call('SREM','friends:'..f,id) end
       local fc=redis.call('GET','friendCode:'..id); if fc then redis.call('DEL','friendLookup:'..fc) end
-      if redis.call('GET','email:'..u.email)==id then redis.call('DEL','email:'..u.email) end
-      redis.call('DEL','tries:'..u.email,KEYS[1],KEYS[2],KEYS[3])
-      for _,prefix in ipairs({'user:','ug:','friends:','friendCode:','mine:','entries:','photos:','deleted:','sharedSent:','shareOpt:','resetDone:','prefs:'}) do redis.call('DEL',prefix..id) end
+      if type(u.email)=='string' then
+        if redis.call('GET','email:'..u.email)==id then redis.call('DEL','email:'..u.email) end
+        redis.call('DEL','tries:'..u.email)
+      end
+      redis.call('DEL',KEYS[1],KEYS[2],KEYS[3])
+      for _,blocker in ipairs(redis.call('SMEMBERS','blockedBy:'..id)) do redis.call('SREM','blocks:'..blocker,id) end
+      for _,target in ipairs(redis.call('SMEMBERS','blocks:'..id)) do redis.call('SREM','blockedBy:'..target,id) end
+      for _,prefix in ipairs({'user:','ug:','friends:','friendCode:','mine:','entries:','photos:','deleted:','sharedSent:','shareOpt:','resetDone:','prefs:','blocks:','blockedBy:'}) do redis.call('DEL',prefix..id) end
       return 1
-    `,3,'reset:'+hash(u.email),'resetRate:'+hash(u.email),'session:'+hash(b.token||''),b.id,u.ph);
+    `,3,'reset:'+hash(u.email||''),'resetRate:'+hash(u.email||''),'session:'+hash(b.token||''),b.id,check);
     if(result!==1) fail(409,"No se pudo eliminar la cuenta");
     return {ok:true};
   },
@@ -275,7 +322,7 @@ const actions = {
           local rawGroup=redis.call('GET','group:'..code)
           local members={}
           for _, id in ipairs(redis.call('SMEMBERS','gm:'..code)) do
-            if id ~= ARGV[1] then
+            if id ~= ARGV[1] and redis.call('SISMEMBER','blocks:'..ARGV[1],id) == 0 then
               local raw=redis.call('GET','user:'..id)
               if raw then
                 table.insert(members,id)
@@ -290,7 +337,7 @@ const actions = {
         end
       end
       for _,id in ipairs(redis.call('SMEMBERS','friends:'..ARGV[1])) do
-        if not seen[id] and id~=ARGV[1] then
+        if not seen[id] and id~=ARGV[1] and redis.call('SISMEMBER','blocks:'..ARGV[1],id)==0 then
           local raw=redis.call('GET','user:'..id)
           if raw then seen[id]=true; table.insert(out,{id=id,name=cjson.decode(raw).name,canReceive=redis.call('GET','shareOpt:'..id)~='off'}) end
         end
@@ -370,7 +417,7 @@ const actions = {
             local accepted={}
             for _,id in ipairs(requests[k]) do
               local raw=peers[id] and redis.call('GET','user:'..id)
-              if id~=sender and raw and redis.call('GET','shareOpt:'..id)~='off' and redis.call('SISMEMBER','deleted:'..id,k)==0 then
+              if id~=sender and raw and redis.call('GET','shareOpt:'..id)~='off' and redis.call('SISMEMBER','deleted:'..id,k)==0 and redis.call('SISMEMBER','blocks:'..id,sender)==0 then
                 local m=recipientMap(id)
                 if not m[k] then
                   local copy={id=e.id,date=e.date,time=e.time,drink=e.drink,qty=e.qty,place=e.place,ml=e.ml,sharedBy={id=sender,name=senderName}}
@@ -456,6 +503,7 @@ const actions = {
 
   async createGroup(b) {
     await auth(b);
+    await limitIp(b, "create", 20, 3600);
     const name = cleanName(b.name);
     if (!name) fail(400, "Poné un nombre para el grupo");
     if ((await r("SCARD", "ug:" + b.id)) >= MAX_GROUPS) fail(400, "Llegaste al máximo de grupos");
@@ -473,6 +521,7 @@ const actions = {
 
   async joinGroup(b) {
     await auth(b);
+    await limitIp(b, "join", 30, 3600);
     const code = String(b.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     const g = JSON.parse((await r("GET", "group:" + code)) || "null");
     if (!g) fail(404, "No existe un grupo con ese código");
@@ -632,6 +681,9 @@ module.exports = async (req, res) => {
   let b = req.body;
   if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = {}; } }
   b = b || {};
+  if (typeof b !== "object" || Array.isArray(b)) b = {};
+  const fwd = String(req.headers["x-forwarded-for"] || req.headers["x-real-ip"] || "").split(",")[0].trim();
+  b.ip = hash(fwd || "local").slice(0, 16); // guardamos solo un hash corto, nunca la IP
   const fn = Object.prototype.hasOwnProperty.call(actions, b.action) ? actions[b.action] : null;
   if (!fn) return res.status(400).json({ error: "Acción desconocida" });
   try {
