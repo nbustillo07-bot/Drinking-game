@@ -131,7 +131,7 @@ const actions = {
     if (!name) fail(400, "Poné tu nombre");
     if (b.adult !== true) fail(400, "Tenés que ser mayor de 18 años para usar la app");
     validCreds(email, b.password);
-    await limitIp(b, "register", 5, 3600, "Se crearon demasiadas cuentas desde esta conexión. Probá más tarde.");
+    await limitIp(b, "register", 20, 3600, "Se crearon demasiadas cuentas desde esta conexión. Probá más tarde.");
     const id = hex(12);
     if (!(await r("SET", "email:" + email, id, "NX"))) fail(409, "Ese mail ya tiene una cuenta. Entrá con tu contraseña.");
     const salt = hex(16);
@@ -143,7 +143,7 @@ const actions = {
   async login(b) {
     const email = cleanEmail(b.email);
     if (!okEmail(email)) fail(400, "Ese mail no parece válido");
-    await limitIp(b, "login", 40, 900);
+    await limitIp(b, "login", 100, 900);
     // El bloqueo por mail cuenta por conexión, así nadie puede bloquear la cuenta de otro desde afuera.
     const k = "tries:" + email + ":" + b.ip, n = await r("INCR", k);
     if (n === 1) await r("EXPIRE", k, 900);
@@ -236,6 +236,16 @@ const actions = {
     await auth(b); const out=[];
     for(const id of (await r("SMEMBERS","blocks:"+b.id))||[]){const u=JSON.parse(await r("GET","user:"+id)||"null");out.push({id,name:u?u.name:"Usuario"})}
     return {blocked:out.sort((a,b)=>a.name.localeCompare(b.name))};
+  },
+  // Reportes: quedan en la lista "reports" de Redis (se ven desde la consola de Upstash).
+  async report(b) {
+    await auth(b); const id=String(b.target||""); if(!/^[a-f0-9]{24}$/.test(id)||id===b.id) fail(400,"Usuario inválido");
+    await limitIp(b,"report",20,3600,"Ya mandaste varios reportes. Probá más tarde.");
+    const reason=String(b.reason||"").normalize("NFC").trim().slice(0,500);
+    const u=JSON.parse(await r("GET","user:"+id)||"null");
+    await r("LPUSH","reports",JSON.stringify({at:new Date().toISOString(),by:b.id,target:id,targetName:u?u.name:"",group:String(b.code||"").slice(0,12),reason}));
+    await r("LTRIM","reports",0,999);
+    return {ok:true};
   },
   async rotateFriendCode(b) {
     await auth(b); const code=hex(12);
