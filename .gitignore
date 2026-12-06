@@ -6,3 +6,4 @@ www
 # Marketing (videos generados y claves)
 marketing/out/
 marketing/.env
+__pycache__/

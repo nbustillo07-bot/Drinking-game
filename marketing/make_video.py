@@ -42,6 +42,14 @@ def pick(videos, state, vid_id=None):
     raise SystemExit("No quedan guiones nuevos. Pedile a Claude un lote nuevo para content/videos.json.")
 
 
+def with_cta(video, ctas):
+    """Suma al final una frase que invita a probar la app (cambia según el video)."""
+    if not ctas or video.get("no_cta"):
+        return video
+    cta = ctas[sum(map(ord, video["id"])) % len(ctas)]
+    return {**video, "lines": video["lines"] + [{"text": cta, "screen": "wrapped_year"}]}
+
+
 def build(video, engine="edge", voice="es-AR-TomasNeural"):
     out = HERE / "out" / video["id"]
     out.mkdir(parents=True, exist_ok=True)
@@ -102,10 +110,12 @@ def main():
     ap.add_argument("--voice", default="es-AR-TomasNeural", help="otra opción: es-AR-ElenaNeural")
     ap.add_argument("--publish", action="store_true", help="subir a Buffer después de generar")
     ap.add_argument("--draft", action="store_true", help="con --publish: dejarlo como borrador en Buffer")
+    ap.add_argument("--now", action="store_true", help="con --publish: publicar ya, sin esperar la cola")
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
 
-    videos = json.loads(CONTENT.read_text())["videos"]
+    data = json.loads(CONTENT.read_text())
+    videos = data["videos"]
     state = load_state()
     if a.list:
         done = {d["id"]: d for d in state["done"]}
@@ -115,11 +125,11 @@ def main():
         return
 
     video = pick(videos, state, a.id)
-    mp4, caption = build(video, a.engine, a.voice)
+    mp4, caption = build(with_cta(video, data.get("ctas")), a.engine, a.voice)
     record = {"id": video["id"], "date": dt.date.today().isoformat()}
     if a.publish:
         import publish
-        record["buffer_post"] = publish.publish(mp4, caption, draft=a.draft)
+        record["buffer_post"] = publish.publish(mp4, caption, draft=a.draft, now=a.now)
     if not a.id or a.publish:
         state["done"].append(record)
         STATE.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n")

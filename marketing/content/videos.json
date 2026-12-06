@@ -6,262 +6,635 @@
       "tag": "POV",
       "hook": "Abrís tu Wrapped de tragos del año",
       "lines": [
-        {"text": "POV: abrís tu Wrapped de tragos y ves el número del año.", "screen": "wrapped_year"},
-        {"text": "No es para juzgarte. Es para que lo veas en serio, sin adivinar.", "screen": "wrapped_year"},
-        {"text": "Cada vez que tomás algo, lo anotás en dos toques.", "screen": "log"},
-        {"text": "Y a fin de mes ves cuántos vasos fueron, y cuántos tragos estándar.", "screen": "wrapped_month"},
-        {"text": "¿Te animás a ver el tuyo?", "screen": "wrapped_year"}
+        {
+          "text": "POV: abrís tu Wrapped de tragos y ves el número del año.",
+          "screen": "wrapped_year"
+        },
+        {
+          "text": "No es para juzgarte. Es para que lo veas en serio, sin adivinar.",
+          "screen": "wrapped_year"
+        },
+        {
+          "text": "Cada vez que tomás algo, lo anotás en dos toques.",
+          "screen": "log"
+        },
+        {
+          "text": "Y a fin de mes ves cuántos vasos fueron, y cuántos tragos estándar.",
+          "screen": "wrapped_month"
+        },
+        {
+          "text": "¿Te animás a ver el tuyo?",
+          "screen": "wrapped_year"
+        }
       ],
       "caption": "¿Sabés cuánto tomaste este año? Nosotros tampoco lo sabíamos 👀 Contá, mirá y decidí vos. +18. Voz generada con IA.",
-      "hashtags": ["#sabiasque", "#habitos", "#salud", "#argentina", "#concientizacion"]
+      "hashtags": [
+        "#sabiasque",
+        "#habitos",
+        "#salud",
+        "#argentina",
+        "#concientizacion"
+      ]
     },
     {
       "id": "dato-01-higado",
       "tag": "Dato #1",
       "hook": "El café no te baja el alcohol",
       "lines": [
-        {"text": "El café no te baja el alcohol. Tampoco la ducha fría.", "screen": "log"},
-        {"text": "Tu hígado procesa más o menos un trago estándar por hora, y no hay forma de apurarlo.", "screen": "hist"},
-        {"text": "El café solo te despierta. El alcohol sigue en sangre igual.", "screen": "log"},
-        {"text": "Por eso, si tomaste, no manejes. Ni aunque te sientas bien.", "screen": "menu"}
+        {
+          "text": "El café no te baja el alcohol. Tampoco la ducha fría.",
+          "screen": "log"
+        },
+        {
+          "text": "Tu hígado procesa más o menos un trago estándar por hora, y no hay forma de apurarlo.",
+          "screen": "hist"
+        },
+        {
+          "text": "El café solo te despierta. El alcohol sigue en sangre igual.",
+          "screen": "log"
+        },
+        {
+          "text": "Por eso, si tomaste, no manejes. Ni aunque te sientas bien.",
+          "screen": "menu"
+        }
       ],
       "caption": "Mito: el café te baja el alcohol ❌ Lo único que funciona es el tiempo. Guardalo para la próxima. +18. Voz generada con IA.",
-      "hashtags": ["#sabiasque", "#mitos", "#salud", "#argentina", "#datoscuriosos"]
+      "hashtags": [
+        "#sabiasque",
+        "#mitos",
+        "#salud",
+        "#argentina",
+        "#datoscuriosos"
+      ]
     },
     {
       "id": "dato-02-lata",
       "tag": "Dato #2",
       "hook": "Una lata no es un trago",
       "lines": [
-        {"text": "Una lata de cerveza de medio litro no es un trago. Son casi dos.", "screen": "log"},
-        {"text": "Un trago estándar tiene diez gramos de alcohol puro.", "screen": "log"},
-        {"text": "Una lata de 473 con cinco por ciento tiene casi diecinueve.", "screen": "log"},
-        {"text": "Por eso la app cuenta vasos y también tragos estándar. Los números cambian bastante.", "screen": "wrapped_month"}
+        {
+          "text": "Una lata de cerveza de medio litro no es un trago. Son casi dos.",
+          "screen": "log"
+        },
+        {
+          "text": "Un trago estándar tiene diez gramos de alcohol puro.",
+          "screen": "log"
+        },
+        {
+          "text": "Una lata de 473 con cinco por ciento tiene casi diecinueve.",
+          "screen": "log"
+        },
+        {
+          "text": "Por eso la app cuenta vasos y también tragos estándar. Los números cambian bastante.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "Una lata ≠ un trago 🍺 Hacé la cuenta con lo que tomaste el finde. +18. Voz generada con IA.",
-      "hashtags": ["#sabiasque", "#cerveza", "#salud", "#datoscuriosos", "#argentina"]
+      "hashtags": [
+        "#sabiasque",
+        "#cerveza",
+        "#salud",
+        "#datoscuriosos",
+        "#argentina"
+      ]
     },
     {
       "id": "reto-30-dias",
       "tag": "Reto",
       "hook": "Anotá todo 30 días sin cambiar nada",
       "lines": [
-        {"text": "Te propongo un reto: treinta días anotando todo lo que tomás, sin cambiar nada.", "screen": "log"},
-        {"text": "No tenés que tomar menos. Solo anotar.", "screen": "log"},
-        {"text": "Al final del mes abrís tu resumen y mirás el número.", "screen": "wrapped_month"},
-        {"text": "La mayoría se sorprende. Para bien o para mal, por lo menos ahora sabés.", "screen": "hist"}
+        {
+          "text": "Te propongo un reto: treinta días anotando todo lo que tomás, sin cambiar nada.",
+          "screen": "log"
+        },
+        {
+          "text": "No tenés que tomar menos. Solo anotar.",
+          "screen": "log"
+        },
+        {
+          "text": "Al final del mes abrís tu resumen y mirás el número.",
+          "screen": "wrapped_month"
+        },
+        {
+          "text": "La mayoría se sorprende. Para bien o para mal, por lo menos ahora sabés.",
+          "screen": "hist"
+        }
       ],
       "caption": "Reto de 30 días: solo anotar 📝 ¿Quién se suma? Contame en los comentarios cómo te fue. +18. Voz generada con IA.",
-      "hashtags": ["#reto", "#habitos", "#autoconocimiento", "#salud", "#argentina"]
+      "hashtags": [
+        "#reto",
+        "#habitos",
+        "#autoconocimiento",
+        "#salud",
+        "#argentina"
+      ]
     },
     {
       "id": "dato-03-oms",
       "tag": "Dato #3",
       "hook": "No existe una cantidad segura",
       "lines": [
-        {"text": "La Organización Mundial de la Salud dice que no existe una cantidad de alcohol que sea segura para la salud.", "screen": "hist"},
-        {"text": "No significa que tomar una cerveza te mate.", "screen": "log"},
-        {"text": "Significa que el riesgo crece con cada trago, aunque sea poquito.", "screen": "wrapped_year"},
-        {"text": "Saber cuánto tomás de verdad es el primer paso para decidir.", "screen": "wrapped_month"}
+        {
+          "text": "La Organización Mundial de la Salud dice que no existe una cantidad de alcohol que sea segura para la salud.",
+          "screen": "hist"
+        },
+        {
+          "text": "No significa que tomar una cerveza te mate.",
+          "screen": "log"
+        },
+        {
+          "text": "Significa que el riesgo crece con cada trago, aunque sea poquito.",
+          "screen": "wrapped_year"
+        },
+        {
+          "text": "Saber cuánto tomás de verdad es el primer paso para decidir.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "Lo dijo la OMS en 2023: no hay nivel de consumo sin riesgo. Info, no sermón. +18. Voz generada con IA.",
-      "hashtags": ["#sabiasque", "#salud", "#oms", "#datoscuriosos", "#argentina"]
+      "hashtags": [
+        "#sabiasque",
+        "#salud",
+        "#oms",
+        "#datoscuriosos",
+        "#argentina"
+      ]
     },
     {
       "id": "senales-01",
       "tag": "3 señales",
       "hook": "Estás tomando más de lo que creés si…",
       "lines": [
-        {"text": "Tres señales de que tomás más de lo que creés.", "screen": "wrapped_year"},
-        {"text": "Uno: decís que tomaste poco, pero no te acordás cuántos fueron.", "screen": "hist"},
-        {"text": "Dos: el previa más la salida ya es la norma, no la excepción.", "screen": "hist"},
-        {"text": "Tres: nunca contaste, porque preferís no saber.", "screen": "log"},
-        {"text": "Si te identificaste con alguna, probá anotar un mes.", "screen": "wrapped_month"}
+        {
+          "text": "Tres señales de que tomás más de lo que creés.",
+          "screen": "wrapped_year"
+        },
+        {
+          "text": "Uno: decís que tomaste poco, pero no te acordás cuántos fueron.",
+          "screen": "hist"
+        },
+        {
+          "text": "Dos: el previa más la salida ya es la norma, no la excepción.",
+          "screen": "hist"
+        },
+        {
+          "text": "Tres: nunca contaste, porque preferís no saber.",
+          "screen": "log"
+        },
+        {
+          "text": "Si te identificaste con alguna, probá anotar un mes.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "¿Con cuál te identificaste? Sin juzgar 🙌 +18. Voz generada con IA.",
-      "hashtags": ["#habitos", "#salud", "#autoconocimiento", "#argentina", "#concientizacion"]
+      "hashtags": [
+        "#habitos",
+        "#salud",
+        "#autoconocimiento",
+        "#argentina",
+        "#concientizacion"
+      ]
     },
     {
       "id": "dato-04-calorias",
       "tag": "Dato #4",
       "hook": "Las calorías que no contás",
       "lines": [
-        {"text": "Un gramo de alcohol tiene siete calorías. Casi lo mismo que la grasa.", "screen": "log"},
-        {"text": "Una lata de cerveza de medio litro anda por las doscientas calorías.", "screen": "log"},
-        {"text": "Cuatro latas un sábado son como una comida extra entera.", "screen": "hist"},
-        {"text": "Si estás cuidando lo que comés, mirá también lo que tomás.", "screen": "wrapped_month"}
+        {
+          "text": "Un gramo de alcohol tiene siete calorías. Casi lo mismo que la grasa.",
+          "screen": "log"
+        },
+        {
+          "text": "Una lata de cerveza de medio litro anda por las doscientas calorías.",
+          "screen": "log"
+        },
+        {
+          "text": "Cuatro latas un sábado son como una comida extra entera.",
+          "screen": "hist"
+        },
+        {
+          "text": "Si estás cuidando lo que comés, mirá también lo que tomás.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "Las calorías líquidas también cuentan 🍺 +18. Voz generada con IA.",
-      "hashtags": ["#sabiasque", "#calorias", "#salud", "#fitness", "#argentina"]
+      "hashtags": [
+        "#sabiasque",
+        "#calorias",
+        "#salud",
+        "#fitness",
+        "#argentina"
+      ]
     },
     {
       "id": "grupos-01",
       "tag": "Con amigos",
       "hook": "Cuidarse en grupo es más fácil",
       "lines": [
-        {"text": "Cuidarse en grupo es más fácil que solo.", "screen": "groups"},
-        {"text": "Armás un grupo con tus amigos y cada uno ve cómo viene la semana.", "screen": "groups"},
-        {"text": "No es una competencia de quién toma más. Es para avisar cuando alguien se está pasando.", "screen": "groups"},
-        {"text": "Y para ponerse de acuerdo en quién maneja y no toma.", "screen": "log"}
+        {
+          "text": "Cuidarse en grupo es más fácil que solo.",
+          "screen": "groups"
+        },
+        {
+          "text": "Armás un grupo con tus amigos y cada uno ve cómo viene la semana.",
+          "screen": "groups"
+        },
+        {
+          "text": "No es una competencia de quién toma más. Es para avisar cuando alguien se está pasando.",
+          "screen": "groups"
+        },
+        {
+          "text": "Y para ponerse de acuerdo en quién maneja y no toma.",
+          "screen": "log"
+        }
       ],
       "caption": "Etiquetá al amigo que siempre maneja 🚗 +18. Voz generada con IA.",
-      "hashtags": ["#amigos", "#cuidarse", "#siTomasteNoManejes", "#argentina", "#salud"]
+      "hashtags": [
+        "#amigos",
+        "#cuidarse",
+        "#siTomasteNoManejes",
+        "#argentina",
+        "#salud"
+      ]
     },
     {
       "id": "dato-05-sueno",
       "tag": "Dato #5",
       "hook": "Por qué dormís mal después de tomar",
       "lines": [
-        {"text": "¿Por qué dormís mal después de tomar, aunque te duermas rápido?", "screen": "hist"},
-        {"text": "El alcohol te da sueño al principio, pero corta el sueño profundo y el REM.", "screen": "hist"},
-        {"text": "Por eso te despertás a la madrugada y al otro día estás destruido.", "screen": "log"},
-        {"text": "Anotá cuándo tomaste y fijate si se repite.", "screen": "wrapped_month"}
+        {
+          "text": "¿Por qué dormís mal después de tomar, aunque te duermas rápido?",
+          "screen": "hist"
+        },
+        {
+          "text": "El alcohol te da sueño al principio, pero corta el sueño profundo y el REM.",
+          "screen": "hist"
+        },
+        {
+          "text": "Por eso te despertás a la madrugada y al otro día estás destruido.",
+          "screen": "log"
+        },
+        {
+          "text": "Anotá cuándo tomaste y fijate si se repite.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "No es que dormiste poco, es que dormiste mal 😴 +18. Voz generada con IA.",
-      "hashtags": ["#sueño", "#sabiasque", "#salud", "#datoscuriosos", "#argentina"]
+      "hashtags": [
+        "#sueño",
+        "#sabiasque",
+        "#salud",
+        "#datoscuriosos",
+        "#argentina"
+      ]
     },
     {
       "id": "mito-02-agua",
       "tag": "Mito o verdad",
       "hook": "Tomar agua entre tragos te salva",
       "lines": [
-        {"text": "Mito o verdad: tomar agua entre tragos te salva.", "screen": "log"},
-        {"text": "A medias. El agua te hidrata y te hace ir más lento, y eso está buenísimo.", "screen": "log"},
-        {"text": "Pero no baja el alcohol que ya tomaste.", "screen": "hist"},
-        {"text": "Lo que cuenta es cuánto tomaste y en cuánto tiempo.", "screen": "wrapped_month"}
+        {
+          "text": "Mito o verdad: tomar agua entre tragos te salva.",
+          "screen": "log"
+        },
+        {
+          "text": "A medias. El agua te hidrata y te hace ir más lento, y eso está buenísimo.",
+          "screen": "log"
+        },
+        {
+          "text": "Pero no baja el alcohol que ya tomaste.",
+          "screen": "hist"
+        },
+        {
+          "text": "Lo que cuenta es cuánto tomaste y en cuánto tiempo.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "El agua ayuda, pero no hace magia 💧 +18. Voz generada con IA.",
-      "hashtags": ["#mitos", "#sabiasque", "#salud", "#argentina", "#datoscuriosos"]
+      "hashtags": [
+        "#mitos",
+        "#sabiasque",
+        "#salud",
+        "#argentina",
+        "#datoscuriosos"
+      ]
     },
     {
       "id": "dato-06-energizante",
       "tag": "Dato #6",
       "hook": "El energizante te engaña",
       "lines": [
-        {"text": "Mezclar alcohol con energizante te engaña.", "screen": "log"},
-        {"text": "Te sentís menos borracho, pero el alcohol en sangre es el mismo.", "screen": "log"},
-        {"text": "Entonces seguís tomando porque creés que estás bien.", "screen": "hist"},
-        {"text": "Ojo con eso, sobre todo si después pensás manejar.", "screen": "menu"}
+        {
+          "text": "Mezclar alcohol con energizante te engaña.",
+          "screen": "log"
+        },
+        {
+          "text": "Te sentís menos borracho, pero el alcohol en sangre es el mismo.",
+          "screen": "log"
+        },
+        {
+          "text": "Entonces seguís tomando porque creés que estás bien.",
+          "screen": "hist"
+        },
+        {
+          "text": "Ojo con eso, sobre todo si después pensás manejar.",
+          "screen": "menu"
+        }
       ],
       "caption": "Sentirse bien no es estar bien ⚡ +18. Voz generada con IA.",
-      "hashtags": ["#sabiasque", "#salud", "#mitos", "#argentina", "#siTomasteNoManejes"]
+      "hashtags": [
+        "#sabiasque",
+        "#salud",
+        "#mitos",
+        "#argentina",
+        "#siTomasteNoManejes"
+      ]
     },
     {
       "id": "plata-01",
       "tag": "Hacé la cuenta",
       "hook": "¿Cuánta plata se te va en tragos?",
       "lines": [
-        {"text": "¿Cuánta plata se te va en tragos por año? Hacé la cuenta.", "screen": "wrapped_year"},
-        {"text": "Agarrá cuántos vasos tomás por semana y multiplicalo por lo que sale uno.", "screen": "hist"},
-        {"text": "Después multiplicalo por cincuenta y dos.", "screen": "wrapped_year"},
-        {"text": "Si el número te sorprende, ya sabés por dónde empezar a ahorrar.", "screen": "wrapped_month"}
+        {
+          "text": "¿Cuánta plata se te va en tragos por año? Hacé la cuenta.",
+          "screen": "wrapped_year"
+        },
+        {
+          "text": "Agarrá cuántos vasos tomás por semana y multiplicalo por lo que sale uno.",
+          "screen": "hist"
+        },
+        {
+          "text": "Después multiplicalo por cincuenta y dos.",
+          "screen": "wrapped_year"
+        },
+        {
+          "text": "Si el número te sorprende, ya sabés por dónde empezar a ahorrar.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "Comentá cuánto te dio (si te animás) 💸 +18. Voz generada con IA.",
-      "hashtags": ["#finanzaspersonales", "#ahorro", "#habitos", "#argentina", "#sabiasque"]
+      "hashtags": [
+        "#finanzaspersonales",
+        "#ahorro",
+        "#habitos",
+        "#argentina",
+        "#sabiasque"
+      ]
     },
     {
       "id": "dato-07-cancer",
       "tag": "Dato #7",
       "hook": "Lo que casi nadie sabe del alcohol",
       "lines": [
-        {"text": "Lo que casi nadie sabe: el alcohol está en el mismo grupo de cancerígenos que el tabaco.", "screen": "hist"},
-        {"text": "Lo clasifica así la agencia de cáncer de la Organización Mundial de la Salud.", "screen": "hist"},
-        {"text": "Eso no dice que sean igual de peligrosos, sino que la evidencia de que causa cáncer es firme.", "screen": "wrapped_year"},
-        {"text": "Info para decidir vos, no para asustarte.", "screen": "wrapped_month"}
+        {
+          "text": "Lo que casi nadie sabe: el alcohol está en el mismo grupo de cancerígenos que el tabaco.",
+          "screen": "hist"
+        },
+        {
+          "text": "Lo clasifica así la agencia de cáncer de la Organización Mundial de la Salud.",
+          "screen": "hist"
+        },
+        {
+          "text": "Eso no dice que sean igual de peligrosos, sino que la evidencia de que causa cáncer es firme.",
+          "screen": "wrapped_year"
+        },
+        {
+          "text": "Info para decidir vos, no para asustarte.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "Grupo 1 de la IARC. Info, no miedo. +18. Voz generada con IA.",
-      "hashtags": ["#sabiasque", "#salud", "#datoscuriosos", "#ciencia", "#argentina"]
+      "hashtags": [
+        "#sabiasque",
+        "#salud",
+        "#datoscuriosos",
+        "#ciencia",
+        "#argentina"
+      ]
     },
     {
       "id": "pov-domingo",
       "tag": "POV",
       "hook": "Domingo, tratando de acordarte cuánto tomaste",
       "lines": [
-        {"text": "POV: es domingo y tratás de acordarte cuánto tomaste ayer.", "screen": "hist"},
-        {"text": "¿Fueron tres? ¿Cinco? Ni idea.", "screen": "hist"},
-        {"text": "Si lo anotás en el momento, no tenés que adivinar.", "screen": "log"},
-        {"text": "Y a fin de mes ves el resumen completo.", "screen": "wrapped_month"}
+        {
+          "text": "POV: es domingo y tratás de acordarte cuánto tomaste ayer.",
+          "screen": "hist"
+        },
+        {
+          "text": "¿Fueron tres? ¿Cinco? Ni idea.",
+          "screen": "hist"
+        },
+        {
+          "text": "Si lo anotás en el momento, no tenés que adivinar.",
+          "screen": "log"
+        },
+        {
+          "text": "Y a fin de mes ves el resumen completo.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "Todos tuvimos ese domingo 🫠 +18. Voz generada con IA.",
-      "hashtags": ["#domingo", "#pov", "#habitos", "#argentina", "#humor"]
+      "hashtags": [
+        "#domingo",
+        "#pov",
+        "#habitos",
+        "#argentina",
+        "#humor"
+      ]
     },
     {
       "id": "ayuda-141",
       "tag": "Importante",
       "hook": "Si sentís que se te va de las manos",
       "lines": [
-        {"text": "Si sentís que el alcohol se te está yendo de las manos, no estás solo.", "screen": "menu"},
-        {"text": "En Argentina existe la línea ciento cuarenta y uno. Es gratuita, anónima y atiende las veinticuatro horas.", "screen": "menu"},
-        {"text": "También podés hablarlo con alguien de confianza o con tu médico.", "screen": "menu"},
-        {"text": "Pedir ayuda no es exagerar.", "screen": "menu"}
+        {
+          "text": "Si sentís que el alcohol se te está yendo de las manos, no estás solo.",
+          "screen": "menu"
+        },
+        {
+          "text": "En Argentina existe la línea ciento cuarenta y uno. Es gratuita, anónima y atiende las veinticuatro horas.",
+          "screen": "menu"
+        },
+        {
+          "text": "También podés hablarlo con alguien de confianza o con tu médico.",
+          "screen": "menu"
+        },
+        {
+          "text": "Pedir ayuda no es exagerar.",
+          "screen": "menu"
+        }
       ],
       "caption": "Línea 141 (SEDRONAR): gratuita, anónima, 24 hs. Compartilo, le puede servir a alguien 💛 Voz generada con IA.",
-      "hashtags": ["#saludmental", "#ayuda", "#argentina", "#linea141", "#concientizacion"]
+      "hashtags": [
+        "#saludmental",
+        "#ayuda",
+        "#argentina",
+        "#linea141",
+        "#concientizacion"
+      ]
     },
     {
       "id": "dato-08-dias-sin",
       "tag": "Dato #8",
       "hook": "Los días sin tomar también cuentan",
       "lines": [
-        {"text": "Los días sin tomar también cuentan, y mucho.", "screen": "hist"},
-        {"text": "Tener días libres en la semana ayuda a que no se vuelva costumbre.", "screen": "hist"},
-        {"text": "En el calendario ves de un vistazo qué días tomaste y cuáles no.", "screen": "hist"},
-        {"text": "¿Cuántos días libres tuviste esta semana?", "screen": "wrapped_month"}
+        {
+          "text": "Los días sin tomar también cuentan, y mucho.",
+          "screen": "hist"
+        },
+        {
+          "text": "Tener días libres en la semana ayuda a que no se vuelva costumbre.",
+          "screen": "hist"
+        },
+        {
+          "text": "En el calendario ves de un vistazo qué días tomaste y cuáles no.",
+          "screen": "hist"
+        },
+        {
+          "text": "¿Cuántos días libres tuviste esta semana?",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "¿Cuántos días sin tomar tuviste esta semana? 📅 +18. Voz generada con IA.",
-      "hashtags": ["#habitos", "#salud", "#bienestar", "#argentina", "#sabiasque"]
+      "hashtags": [
+        "#habitos",
+        "#salud",
+        "#bienestar",
+        "#argentina",
+        "#sabiasque"
+      ]
     },
     {
       "id": "pov-amigo-maneja",
       "tag": "POV",
       "hook": "Sos el que maneja y no toma",
       "lines": [
-        {"text": "POV: sos el que maneja y no toma en toda la noche.", "screen": "groups"},
-        {"text": "Sos el héroe que nadie valora.", "screen": "groups"},
-        {"text": "Si tomaste, no manejes. Y si tu amigo tomó, no lo dejes.", "screen": "menu"},
-        {"text": "Etiquetá al que siempre se sacrifica.", "screen": "groups"}
+        {
+          "text": "POV: sos el que maneja y no toma en toda la noche.",
+          "screen": "groups"
+        },
+        {
+          "text": "Sos el héroe que nadie valora.",
+          "screen": "groups"
+        },
+        {
+          "text": "Si tomaste, no manejes. Y si tu amigo tomó, no lo dejes.",
+          "screen": "menu"
+        },
+        {
+          "text": "Etiquetá al que siempre se sacrifica.",
+          "screen": "groups"
+        }
       ],
       "caption": "Un aplauso para el conductor designado 👏 Etiquetalo. +18. Voz generada con IA.",
-      "hashtags": ["#siTomasteNoManejes", "#amigos", "#pov", "#argentina", "#cuidarse"]
+      "hashtags": [
+        "#siTomasteNoManejes",
+        "#amigos",
+        "#pov",
+        "#argentina",
+        "#cuidarse"
+      ]
     },
     {
       "id": "dato-09-vino",
       "tag": "Dato #9",
       "hook": "Una copa de vino no es una copa",
       "lines": [
-        {"text": "¿Cuánto es una copa de vino? Depende de quién la sirve.", "screen": "log"},
-        {"text": "Una copa de ciento cincuenta mililitros ya es casi un trago y medio estándar.", "screen": "log"},
-        {"text": "Y en casa las copas suelen ser mucho más grandes.", "screen": "log"},
-        {"text": "En la app podés cargar la medida real, así la cuenta no te miente.", "screen": "wrapped_month"}
+        {
+          "text": "¿Cuánto es una copa de vino? Depende de quién la sirve.",
+          "screen": "log"
+        },
+        {
+          "text": "Una copa de ciento cincuenta mililitros ya es casi un trago y medio estándar.",
+          "screen": "log"
+        },
+        {
+          "text": "Y en casa las copas suelen ser mucho más grandes.",
+          "screen": "log"
+        },
+        {
+          "text": "En la app podés cargar la medida real, así la cuenta no te miente.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "La copa de tu casa no es la del bar 🍷 +18. Voz generada con IA.",
-      "hashtags": ["#vino", "#sabiasque", "#salud", "#argentina", "#datoscuriosos"]
+      "hashtags": [
+        "#vino",
+        "#sabiasque",
+        "#salud",
+        "#argentina",
+        "#datoscuriosos"
+      ]
     },
     {
       "id": "por-que-app",
       "tag": "Por qué la hicimos",
       "hook": "Hicimos una app para contar tragos",
       "lines": [
-        {"text": "Hicimos una app para contar lo que tomamos. Y no, no es para tomar más.", "screen": "log"},
-        {"text": "Nos dimos cuenta de que nunca sabíamos cuánto tomábamos de verdad.", "screen": "hist"},
-        {"text": "Ahora cada uno ve su mes, su año, y decide con información.", "screen": "wrapped_year"},
-        {"text": "Es gratis, solo para mayores de dieciocho. Link en el perfil.", "screen": "wrapped_month"}
+        {
+          "text": "Hicimos una app para contar lo que tomamos. Y no, no es para tomar más.",
+          "screen": "log"
+        },
+        {
+          "text": "Nos dimos cuenta de que nunca sabíamos cuánto tomábamos de verdad.",
+          "screen": "hist"
+        },
+        {
+          "text": "Ahora cada uno ve su mes, su año, y decide con información.",
+          "screen": "wrapped_year"
+        },
+        {
+          "text": "Es gratis, solo para mayores de dieciocho. Link en el perfil.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "La hicimos dos amigos estudiantes. Feedback bienvenido 🙏 +18. Voz generada con IA.",
-      "hashtags": ["#app", "#emprendimiento", "#habitos", "#argentina", "#salud"]
+      "hashtags": [
+        "#app",
+        "#emprendimiento",
+        "#habitos",
+        "#argentina",
+        "#salud"
+      ],
+      "no_cta": true
     },
     {
       "id": "mito-03-comer",
       "tag": "Mito o verdad",
       "hook": "Comer antes no te emborracha menos",
       "lines": [
-        {"text": "Mito o verdad: si comés antes, el alcohol no te hace nada.", "screen": "log"},
-        {"text": "Comer hace que el alcohol se absorba más lento. Eso ayuda.", "screen": "log"},
-        {"text": "Pero no hace que desaparezca: todo lo que tomaste igual llega a la sangre.", "screen": "hist"},
-        {"text": "Comer sí, pero la cuenta sigue siendo la misma.", "screen": "wrapped_month"}
+        {
+          "text": "Mito o verdad: si comés antes, el alcohol no te hace nada.",
+          "screen": "log"
+        },
+        {
+          "text": "Comer hace que el alcohol se absorba más lento. Eso ayuda.",
+          "screen": "log"
+        },
+        {
+          "text": "Pero no hace que desaparezca: todo lo que tomaste igual llega a la sangre.",
+          "screen": "hist"
+        },
+        {
+          "text": "Comer sí, pero la cuenta sigue siendo la misma.",
+          "screen": "wrapped_month"
+        }
       ],
       "caption": "Comer ayuda, pero no borra nada 🍕 +18. Voz generada con IA.",
-      "hashtags": ["#mitos", "#sabiasque", "#salud", "#argentina", "#datoscuriosos"]
+      "hashtags": [
+        "#mitos",
+        "#sabiasque",
+        "#salud",
+        "#argentina",
+        "#datoscuriosos"
+      ]
     }
+  ],
+  "ctas": [
+    "Si querés ver tus números, entrá al link del perfil y probala gratis.",
+    "¿Querés tu propio Wrapped? Link en el perfil, es gratis.",
+    "La app se llama Drinking Wrapped. Entrá al link del perfil y empezá a contar hoy.",
+    "Probala gratis desde el link del perfil y fijate cuánto tomás de verdad."
   ]
 }

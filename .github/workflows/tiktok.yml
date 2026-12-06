@@ -14,6 +14,9 @@ on:
       draft:
         description: "Dejar como borrador en Buffer (true/false)"
         default: "false"
+      now:
+        description: "Publicar ya, sin esperar el horario de la cola (true/false)"
+        default: "false"
 
 permissions:
   contents: write
@@ -55,8 +58,10 @@ jobs:
         if: steps.cfg.outputs.ok == 'true'
         run: |
           N="${{ github.event.inputs.count }}"; N="${N:-$PER_DAY}"
-          DRAFT=""; [ "${{ github.event.inputs.draft }}" = "true" ] && DRAFT="--draft"
-          for i in $(seq 1 "$N"); do python marketing/make_video.py --publish $DRAFT; done
+          FLAGS=""
+          [ "${{ github.event.inputs.draft }}" = "true" ] && FLAGS="--draft"
+          [ "${{ github.event.inputs.now }}" = "true" ] && FLAGS="$FLAGS --now"
+          for i in $(seq 1 "$N"); do python marketing/make_video.py --publish $FLAGS; done
       - name: Guardar qué videos salieron
         if: always() && steps.cfg.outputs.ok == 'true'
         run: |

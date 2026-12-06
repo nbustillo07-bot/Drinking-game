@@ -138,7 +138,9 @@ def end_card(t):
     d.text((W / 2, 760), "DRINKING", font=font(int(150 * pop) or 1), fill=YELLOW, anchor="mm")
     d.text((W / 2, 920), "WRAPPED", font=font(int(150 * pop) or 1), fill=YELLOW, anchor="mm")
     d.text((W / 2, 1100), "CONTÁ. MIRÁ. DECIDÍ.", font=font(64), fill=WHITE, anchor="mm")
-    d.text((W / 2, 1230), "LINK EN EL PERFIL", font=font(50), fill=WHITE, anchor="mm")
+    d.rounded_rectangle([170, 1180, W - 170, 1290], 55, fill=YELLOW)
+    d.text((W / 2, 1235), "PROBALA GRATIS · LINK EN EL PERFIL", font=font(48), fill=BG_BOT, anchor="mm")
+    d.text((W / 2, 1370), "drinking-wrapped.vercel.app", font=font(54), fill=WHITE, anchor="mm")
     d.text((W / 2, 1700), "+18 · SI TOMASTE, NO MANEJES", font=font(44), fill=(255, 255, 255), anchor="mm")
     return img
 
