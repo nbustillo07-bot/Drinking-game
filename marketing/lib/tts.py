@@ -23,8 +23,13 @@ def duration(path):
     return float(out.stdout.strip())
 
 
-def _to_wav(src, dst):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ar", "44100", "-ac", "1", str(dst)], check=True)
+def _to_wav(src, dst, squeeze=False):
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB"  # saca silencios al principio y al final
+    af = f"{trim},areverse,{trim},areverse"
+    if squeeze:  # Piper mete pausas largas en el medio: las acorta a 0.15 s
+        af += ",silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-45dB:stop_silence=0.15"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af", af,
+                    "-ar", "44100", "-ac", "1", str(dst)], check=True)
 
 
 def _edge(text, dst, voice, rate):
