@@ -102,6 +102,7 @@ def main():
     ap.add_argument("--voice", default="es-AR-TomasNeural", help="otra opción: es-AR-ElenaNeural")
     ap.add_argument("--publish", action="store_true", help="subir a Buffer después de generar")
     ap.add_argument("--draft", action="store_true", help="con --publish: dejarlo como borrador en Buffer")
+    ap.add_argument("--now", action="store_true", help="con --publish: publicar ya, sin esperar la cola")
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
 
@@ -119,7 +120,7 @@ def main():
     record = {"id": video["id"], "date": dt.date.today().isoformat()}
     if a.publish:
         import publish
-        record["buffer_post"] = publish.publish(mp4, caption, draft=a.draft)
+        record["buffer_post"] = publish.publish(mp4, caption, draft=a.draft, now=a.now)
     if not a.id or a.publish:
         state["done"].append(record)
         STATE.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n")
