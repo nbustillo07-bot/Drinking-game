@@ -3,8 +3,9 @@
 
 Uso:
   python marketing/make_video.py                 # próximo guion sin usar
-  python marketing/make_video.py --id dato-02-lata
+  python marketing/make_video.py --id quiz-lata-vino-shot
   python marketing/make_video.py --publish       # además lo manda a Buffer (ver publish.py)
+  python marketing/make_video.py --publish --now # lo publica ya, sin esperar la cola
   python marketing/make_video.py --list          # ver guiones y cuáles ya salieron
 
 Sale en marketing/out/<id>/: video.mp4, caption.txt y portada.jpg.
@@ -14,18 +15,24 @@ import datetime as dt
 import json
 import subprocess
 import sys
+import wave
 from pathlib import Path
+
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "lib"))
 
 import capture  # noqa: E402
 import compose  # noqa: E402
+import sound  # noqa: E402
 import tts  # noqa: E402
 
 CONTENT = HERE / "content" / "videos.json"
 STATE = HERE / "content" / "state.json"
-GAP = 0.18  # silencio entre frases
+GAP = 0.06        # aire entre frases (ritmo rápido)
+COUNT = 1.8       # duración de la cuenta regresiva del quiz
+TAIL = 1.3        # la placa final queda un ratito después de la última palabra
 
 
 def load_state():
@@ -42,63 +49,87 @@ def pick(videos, state, vid_id=None):
     raise SystemExit("No quedan guiones nuevos. Pedile a Claude un lote nuevo para content/videos.json.")
 
 
-def with_cta(video, ctas):
-    """Suma al final una frase que invita a probar la app (cambia según el video)."""
-    if not ctas or video.get("no_cta"):
-        return video
-    cta = ctas[sum(map(ord, video["id"])) % len(ctas)]
-    return {**video, "lines": video["lines"] + [{"text": cta, "screen": "wrapped_year"}]}
+def plan(video, ctas):
+    """Convierte el guion en escenas (con lo que hay que decir en cada una)."""
+    scenes = [{"type": "hook", "say": video["say"], "hook": video["hook"], "emoji": video.get("emoji"),
+               "tag": video.get("tag")}]
+    for b in video["beats"]:
+        if b["type"] == "quiz":
+            q = {k: b[k] for k in ("q", "options", "answer")}
+            scenes += [{"type": "quiz", "say": b["say"], "quiz": q},
+                       {"type": "count", "say": None, "quiz": q},
+                       {"type": "reveal", "say": b["reveal"], "quiz": q}]
+        else:
+            scenes.append(dict(b))
+    if not video.get("no_cta") and ctas:
+        line = video.get("cta") or ctas[sum(map(ord, video["id"])) % len(ctas)]
+        scenes.append({"type": "cta", "say": line, "screen": "wrapped_year"})
+    return scenes
 
 
-def build(video, engine="edge", voice="es-AR-TomasNeural"):
+def read_wav(path):
+    with wave.open(str(path)) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
+
+
+def build(video, ctas, engine="edge", voice="es-AR-TomasNeural"):
     out = HERE / "out" / video["id"]
     out.mkdir(parents=True, exist_ok=True)
-    screens = sorted({ln["screen"] for ln in video["lines"]})
-    print(f"▶ {video['id']}: capturando {', '.join(screens)}")
-    shots = capture.capture(screens, out / "screens")
+    scenes = plan(video, ctas)
+    screens = sorted({s["screen"] for s in scenes if s.get("screen")})
+    print(f"▶ {video['id']}: capturando {', '.join(screens) or '-'}")
+    shots = capture.capture(screens, out / "screens") if screens else {}
 
     print("▶ Voz")
-    segments, wavs, t, used = [], [], 0.25, set()
-    for i, ln in enumerate(video["lines"]):
-        wav = out / f"voz_{i:02d}.wav"
-        dur, eng = tts.say(ln["text"], wav, engine=engine, voice=voice)
-        used.add(eng)
-        segments.append({"text": ln["text"], "start": t, "dur": dur, "screen_png": shots[ln["screen"]]})
-        wavs.append(wav)
-        t += dur + GAP
+    t, words, clips, used, sfx = 0.15, [], [], set(), []
+    for i, sc in enumerate(scenes):
+        if sc.get("screen"):
+            sc["screen_png"] = shots[sc["screen"]]
+        sc["start"] = t
+        if sc["type"] == "count":
+            sc["dur"] = COUNT
+            sfx += [(t + k * COUNT / 3, "tick") for k in range(3)]
+        else:
+            wav = out / f"voz_{i:02d}.wav"
+            dur, eng, ws = tts.say(sc["say"], wav, engine=engine, voice=voice)
+            used.add(eng)
+            clips.append((t, read_wav(wav)))
+            wav.unlink()
+            words += [[w, t + a, t + b] for w, a, b in ws]
+            sc["dur"] = dur + GAP
+        sfx.append((max(0.0, t - 0.12), "boom" if sc["type"] == "hook" else
+                    "ding" if sc["type"] == "reveal" else "whoosh"))
+        if sc["type"] in ("big", "hook") or sc.get("emoji"):
+            sfx.append((t + 0.15, "pop"))
+        t += sc["dur"]
+    total = t + TAIL
 
-    # Une las frases con silencios (y deja 0.25 s de aire al principio).
-    voice_wav = out / "voz.wav"
-    inputs, filt = [], []
-    for i, w in enumerate(wavs):
-        inputs += ["-i", str(w)]
-        filt.append(f"[{i}]apad=pad_dur={GAP}[a{i}]")
-    filt.append("".join(f"[a{i}]" for i in range(len(wavs))) + f"concat=n={len(wavs)}:v=0:a=1,adelay=250,"
-                "loudnorm=I=-14:TP=-1.5[out]")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filt),
-                    "-map", "[out]", "-ar", "44100", str(voice_wav)], check=True)
-    audio = voice_wav
-    music = sorted((HERE / "assets" / "music").glob("*.mp3")) if (HERE / "assets" / "music").exists() else []
-    if music:  # música libre de derechos opcional, muy bajita
-        audio = out / "mezcla.wav"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), "-stream_loop", "-1",
-                        "-i", str(music[hash(video["id"]) % len(music)]), "-filter_complex",
-                        "[1]volume=0.08[m];[0][m]amix=inputs=2:duration=longest:dropout_transition=0[out]",
-                        "-map", "[out]", "-t", str(t + 3), str(audio)], check=True)
-    else:  # alarga con silencio para cubrir la placa final
-        padded = out / "audio_final.wav"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), "-af",
-                        f"apad=pad_dur={compose.END_CARD + 1}", str(padded)], check=True)
-        audio = padded
+    print("▶ Sonido")
+    n = int(sound.SR * total)
+    voice_tr = np.zeros(n)
+    for start, sig in clips:
+        s = int(start * sound.SR)
+        m = min(len(sig), n - s)
+        voice_tr[s:s + m] += sig[:m]
+    voice_tr *= 0.5 / (np.abs(voice_tr).max() + 1e-9)
+    # la música baja cuando hay voz
+    env = np.convolve((np.abs(voice_tr) > 0.02).astype(float), np.ones(4410) / 4410, mode="same")
+    duck = 0.30 - 0.20 * np.clip(env * 3, 0, 1)
+    mix = voice_tr + sound.music(total)[:n] * duck + 0.35 * sound.sfx_track(sfx, total)
+    raw = out / "mezcla_cruda.wav"
+    sound.write(raw, mix / (np.abs(mix).max() + 1e-9) * 0.9)
+    audio = out / "audio.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", "loudnorm=I=-14:TP=-1.2",
+                    "-ar", "44100", str(audio)], check=True)
+    raw.unlink()
 
     print("▶ Video")
-    mp4, total = compose.render(video, segments, out / "video.mp4", audio)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(mp4), "-frames:v", "1",
+    mp4 = compose.render(scenes, words, total, out / "video.mp4", audio, seed=sum(map(ord, video["id"])))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.4", "-i", str(mp4), "-frames:v", "1",
                     str(out / "portada.jpg")], check=True)
-    caption = f"{video['caption']} {' '.join(video['hashtags'][:5])}"
+    cta = "" if "perfil" in video["caption"].lower() else " 👉 Probala gratis, link en el perfil."
+    caption = f"{video['caption']}{cta} {' '.join(video['hashtags'][:5])}"
     (out / "caption.txt").write_text(caption + "\n")
-    for w in wavs:
-        w.unlink()
     print(f"✓ {mp4} ({total:.1f} s, voz: {'/'.join(sorted(used))})")
     return mp4, caption
 
@@ -121,11 +152,11 @@ def main():
         done = {d["id"]: d for d in state["done"]}
         for v in videos:
             mark = f"✓ {done[v['id']]['date']}" if v["id"] in done else "·"
-            print(f"{mark:14} {v['id']:22} {v['hook']}")
+            print(f"{mark:14} {v['id']:28} {v['hook']}")
         return
 
     video = pick(videos, state, a.id)
-    mp4, caption = build(with_cta(video, data.get("ctas")), a.engine, a.voice)
+    mp4, caption = build(video, data.get("ctas"), a.engine, a.voice)
     record = {"id": video["id"], "date": dt.date.today().isoformat()}
     if a.publish:
         import publish
