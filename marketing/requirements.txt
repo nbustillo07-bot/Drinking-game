@@ -1,0 +1,4 @@
+pillow>=10
+playwright>=1.45
+edge-tts>=7
+piper-tts>=1.2

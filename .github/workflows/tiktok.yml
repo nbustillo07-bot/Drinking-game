@@ -1,0 +1,72 @@
+# Genera videos de TikTok y los deja en la cola de Buffer, sin gastar créditos de IA.
+# Corre gratis en GitHub Actions (repo público). Se activa solo cuando cargás el secreto
+# BUFFER_API_KEY en GitHub > Settings > Secrets and variables > Actions.
+name: TikTok diario
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # 9:00 de Argentina, todos los días
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Cuántos videos generar"
+        default: "1"
+      draft:
+        description: "Dejar como borrador en Buffer (true/false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency: tiktok
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
+      PER_DAY: ${{ vars.TIKTOK_PER_DAY || '2' }}
+    steps:
+      - name: Ver si está configurado
+        id: cfg
+        run: |
+          if [ -z "$BUFFER_API_KEY" ]; then echo "Falta BUFFER_API_KEY: no hago nada."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ok == 'true'
+      - name: Traer qué videos ya salieron (rama marketing-state)
+        if: steps.cfg.outputs.ok == 'true'
+        run: |
+          git fetch origin marketing-state && git show origin/marketing-state:state.json > marketing/content/state.json || echo '{"done": []}' > marketing/content/state.json
+      - uses: actions/setup-python@v5
+        if: steps.cfg.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: marketing/requirements.txt
+      - name: Instalar
+        if: steps.cfg.outputs.ok == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r marketing/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Generar y subir a Buffer
+        if: steps.cfg.outputs.ok == 'true'
+        run: |
+          N="${{ github.event.inputs.count }}"; N="${N:-$PER_DAY}"
+          DRAFT=""; [ "${{ github.event.inputs.draft }}" = "true" ] && DRAFT="--draft"
+          for i in $(seq 1 "$N"); do python marketing/make_video.py --publish $DRAFT; done
+      - name: Guardar qué videos salieron
+        if: always() && steps.cfg.outputs.ok == 'true'
+        run: |
+          cp marketing/content/state.json /tmp/state.json
+          git config user.name "tiktok-bot"; git config user.email "tiktok-bot@users.noreply.github.com"
+          git checkout --orphan marketing-state-tmp && git rm -rfq . && cp /tmp/state.json state.json
+          git add state.json && git commit -qm "Videos publicados" && git push -f origin HEAD:marketing-state
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.cfg.outputs.ok == 'true'
+        with:
+          name: videos
+          path: marketing/out/*/video.mp4
+          retention-days: 7

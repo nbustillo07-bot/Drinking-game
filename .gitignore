@@ -2,3 +2,7 @@
 node_modules
 .env*
 www
+
+# Marketing (videos generados y claves)
+marketing/out/
+marketing/.env
