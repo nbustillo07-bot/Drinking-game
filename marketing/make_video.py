@@ -75,9 +75,10 @@ def read_wav(path):
 
 
 STRICT = False
+DEFAULT_VOICE = "es-ES-AlvaroNeural@+12%@+0Hz"  # elegida por Nico (7/12)
 
 
-def build(video, ctas, engine="edge", voice="es-AR-TomasNeural"):
+def build(video, ctas, engine="edge", voice=DEFAULT_VOICE):
     out = HERE / "out" / video["id"]
     out.mkdir(parents=True, exist_ok=True)
     scenes = plan(video, ctas)
@@ -182,7 +183,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id")
     ap.add_argument("--engine", default="edge", choices=["edge", "piper"])
-    ap.add_argument("--voice", default="es-AR-TomasNeural", help="otra opción: es-AR-ElenaNeural")
+    ap.add_argument("--voice", default=DEFAULT_VOICE, help="voz@velocidad@tono")
     ap.add_argument("--publish", action="store_true", help="subir a Buffer después de generar")
     ap.add_argument("--draft", action="store_true", help="con --publish: dejarlo como borrador en Buffer")
     ap.add_argument("--now", action="store_true", help="con --publish: publicar ya, sin esperar la cola")
