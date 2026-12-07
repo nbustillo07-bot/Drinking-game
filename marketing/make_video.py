@@ -74,6 +74,9 @@ def read_wav(path):
         return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
 
 
+STRICT = False
+
+
 def build(video, ctas, engine="edge", voice="es-AR-TomasNeural"):
     out = HERE / "out" / video["id"]
     out.mkdir(parents=True, exist_ok=True)
@@ -93,7 +96,11 @@ def build(video, ctas, engine="edge", voice="es-AR-TomasNeural"):
             sfx += [(t + k * COUNT / 3, "tick") for k in range(3)]
         else:
             wav = out / f"voz_{i:02d}.wav"
-            dur, eng, ws = tts.say(sc["say"], wav, engine=engine, voice=voice)
+            vname, *vopts = voice.split("@")  # "voz@velocidad@tono", ej. es-MX-JorgeNeural@+12%@+0Hz
+            kw = dict(zip(["rate", "pitch"], vopts))
+            dur, eng, ws = tts.say(sc["say"], wav, engine=engine, voice=vname, **kw)
+            if STRICT and eng != engine:
+                sys.exit(f"La voz {voice} no anduvo con {engine}")
             used.add(eng)
             clips.append((t, read_wav(wav)))
             wav.unlink()
@@ -181,6 +188,7 @@ def main():
     ap.add_argument("--now", action="store_true", help="con --publish: publicar ya, sin esperar la cola")
     ap.add_argument("--slot", type=int, help="con --publish: programarlo en el horario N del día (1-5)")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--strict", action="store_true", help="fallar si la voz pedida no anda (no caer a piper)")
     a = ap.parse_args()
 
     data = json.loads(CONTENT.read_text())
@@ -200,6 +208,8 @@ def main():
             print(f"{mark:14} {v['id']:28} {v['hook']}")
         return
 
+    global STRICT
+    STRICT = a.strict
     video = pick(videos, state, a.id)
     mp4, caption = build(video, data.get("ctas"), a.engine, a.voice)
     record = {"id": video["id"], "date": dt.date.today().isoformat()}

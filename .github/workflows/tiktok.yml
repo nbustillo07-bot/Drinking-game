@@ -20,6 +20,9 @@ on:
       preview:
         description: "Solo generar estos guiones (ids separados por coma) sin publicar, para revisarlos"
         default: ""
+      voices:
+        description: "Con preview: probar estas voces (voz@velocidad@tono, separadas por coma)"
+        default: ""
 
 permissions:
   contents: write
@@ -69,11 +72,23 @@ jobs:
       - name: Muestras para revisar (sin publicar)
         if: steps.cfg.outputs.ok == 'true' && github.event.inputs.preview != ''
         run: |
-          for id in $(echo "${{ github.event.inputs.preview }}" | tr ',' ' '); do python marketing/make_video.py --id "$id"; done
-          mkdir -p /tmp/prev && for d in marketing/out/*/; do n=$(basename "$d"); cp "$d/video.mp4" "/tmp/prev/$n.mp4"; cp "$d/sheet.jpg" "/tmp/prev/$n.jpg"; done
+          mkdir -p /tmp/prev
+          VOICES="${{ github.event.inputs.voices }}"
+          if [ -n "$VOICES" ]; then
+            edge-tts --list-voices | grep -E "^es-|Multilingual" | tee /tmp/prev/voces.txt || true
+            for id in $(echo "${{ github.event.inputs.preview }}" | tr ',' ' '); do
+              for v in $(echo "$VOICES" | tr ',' ' '); do
+                n="${id}__$(echo "$v" | cut -d@ -f1)"
+                if python marketing/make_video.py --id "$id" --voice "$v" --strict; then cp "marketing/out/$id/video.mp4" "/tmp/prev/$n.mp4"; else echo "✗ $v"; fi
+              done
+            done
+          else
+            for id in $(echo "${{ github.event.inputs.preview }}" | tr ',' ' '); do python marketing/make_video.py --id "$id"; done
+            for d in marketing/out/*/; do n=$(basename "$d"); cp "$d/video.mp4" "/tmp/prev/$n.mp4"; cp "$d/sheet.jpg" "/tmp/prev/$n.jpg"; done
+          fi
           git config user.name "tiktok-bot"; git config user.email "tiktok-bot@users.noreply.github.com"
           git checkout --orphan marketing-previews-tmp && git rm -rfq . && cp /tmp/prev/* .
-          git add *.mp4 *.jpg && git commit -qm "Muestras" && git push -f origin HEAD:marketing-previews
+          git add *.mp4 $(ls *.jpg *.txt 2>/dev/null) && git commit -qm "Muestras" && git push -f origin HEAD:marketing-previews
       - name: Generar y subir a Buffer
         if: steps.cfg.outputs.ok == 'true' && github.event.inputs.preview == ''
         run: |
