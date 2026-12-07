@@ -73,7 +73,7 @@ jobs:
           mkdir -p /tmp/prev && for d in marketing/out/*/; do n=$(basename "$d"); cp "$d/video.mp4" "/tmp/prev/$n.mp4"; cp "$d/sheet.jpg" "/tmp/prev/$n.jpg"; done
           git config user.name "tiktok-bot"; git config user.email "tiktok-bot@users.noreply.github.com"
           git checkout --orphan marketing-previews-tmp && git rm -rfq . && cp /tmp/prev/* .
-          git add . && git commit -qm "Muestras" && git push -f origin HEAD:marketing-previews
+          git add *.mp4 *.jpg && git commit -qm "Muestras" && git push -f origin HEAD:marketing-previews
       - name: Generar y subir a Buffer
         if: steps.cfg.outputs.ok == 'true' && github.event.inputs.preview == ''
         run: |

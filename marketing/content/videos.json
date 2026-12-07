@@ -55,9 +55,9 @@
       "emoji": "🕐",
       "broll": ["city night timelapse", "night lights traffic"],
       "beats": [
-        {"type": "big", "say": "Veinte minutos: el alcohol ya está en tu sangre y llega al cerebro.", "big": "20 MIN", "kicker": "EN SANGRE", "broll": ["blood cells", "brain animation"]},
+        {"type": "big", "say": "Veinte minutos: el alcohol ya está en tu sangre y llega al cerebro.", "big": "20 MIN", "kicker": "EN SANGRE", "broll": ["red liquid swirl", "hospital heart monitor"]},
         {"type": "big", "say": "Dos horas: tus reflejos ya están más lentos, aunque te sientas bien.", "big": "2 HS", "kicker": "REFLEJOS ↓", "broll": ["car driving night", "traffic lights night"]},
-        {"type": "big", "say": "A la mañana: el hígado sigue trabajando. Por eso la resaca.", "big": "8 AM", "kicker": "RESACA", "emoji": "🥴", "broll": ["sunrise city", "alarm clock morning"]}
+        {"type": "big", "say": "A la mañana: el hígado sigue trabajando. Por eso la resaca.", "big": "8 AM", "kicker": "RESACA", "emoji": "🥴", "broll": ["sunrise city", "coffee morning kitchen"]}
       ],
       "caption": "Guardalo para el finde 🕐 ¿A qué hora te pega a vos?",
       "hashtags": ["#salud", "#sabiasque", "#alcohol", "#argentina"]
@@ -228,7 +228,7 @@
       "emoji": "🤔",
       "broll": ["two glasses toast", "bar night"],
       "beats": [
-        {"type": "quiz", "say": "¿Aguanta menos, es el cuerpo, o es un mito?", "q": "¿Por qué a ellas les pega más?", "options": ["Aguantan menos", "Por el cuerpo", "Es un mito"], "answer": 1, "reveal": "El cuerpo: menos agua corporal y menos enzima que procesa el alcohol. No es aguante.", "broll": ["water drop", "science lab", "body anatomy"]}
+        {"type": "quiz", "say": "¿Aguanta menos, es el cuerpo, o es un mito?", "q": "¿Por qué a ellas les pega más?", "options": ["Aguantan menos", "Por el cuerpo", "Es un mito"], "answer": 1, "reveal": "El cuerpo: menos agua corporal y menos enzima que procesa el alcohol. No es aguante.", "broll": ["water drop", "science lab", "laboratory"]}
       ],
       "caption": "Basta de 'aguantar' 🙄 ¿Lo sabías?",
       "hashtags": ["#quiz", "#sabiasque", "#salud", "#argentina"]
@@ -269,7 +269,7 @@
       "emoji": "🤢",
       "broll": ["bathroom dark", "sink water"],
       "beats": [
-        {"type": "big", "say": "Lo que ya llegó a la sangre, ya está ahí.", "big": "YA ESTÁ EN SANGRE", "broll": ["blood cells"]},
+        {"type": "big", "say": "Lo que ya llegó a la sangre, ya está ahí.", "big": "YA ESTÁ EN SANGRE", "broll": ["red liquid swirl"]},
         {"type": "big", "say": "Y si alguien vomita y no reacciona, es una urgencia. Ciento siete.", "big": "107", "kicker": "URGENCIA", "emoji": "🚑", "broll": ["ambulance lights night"]}
       ],
       "caption": "Guardalo, le puede servir a alguien un sábado 🚑",
@@ -284,7 +284,7 @@
       "broll": ["pizza slice", "dinner table"],
       "beats": [
         {"type": "big", "say": "Comer hace que se absorba más lento. Eso ayuda.", "big": "MÁS LENTO", "emoji": "🐢", "broll": ["food plate"]},
-        {"type": "big", "say": "Pero no lo borra. Todo lo que tomaste llega igual a la sangre.", "big": "NO LO BORRA", "broll": ["drink glass table", "blood cells"]}
+        {"type": "big", "say": "Pero no lo borra. Todo lo que tomaste llega igual a la sangre.", "big": "NO LO BORRA", "broll": ["drink glass table", "red liquid swirl"]}
       ],
       "caption": "Comer ayuda, pero no hace magia 🍕",
       "hashtags": ["#mitos", "#sabiasque", "#salud", "#argentina"]
@@ -423,9 +423,9 @@
       "hook": "Lo que el alcohol le hace a tu cerebro",
       "say": "Por qué después de dos tragos te animás a todo.",
       "emoji": "🧠",
-      "broll": ["brain neurons animation", "nightclub lights"],
+      "broll": ["nightclub lights", "neon lights night"],
       "beats": [
-        {"type": "big", "say": "El alcohol apaga primero la parte del cerebro que te frena.", "big": "FRENO: OFF", "broll": ["neurons", "brain scan"]},
+        {"type": "big", "say": "El alcohol apaga primero la parte del cerebro que te frena.", "big": "FRENO: OFF", "broll": ["hospital scan", "doctor looking xray"]},
         {"type": "big", "say": "Por eso el mensaje de las tres de la mañana parece buena idea.", "big": "03:00 AM", "emoji": "📱", "broll": ["phone screen dark night"]}
       ],
       "caption": "¿Quién mandó el mensaje de las 3 AM? 📱",
@@ -521,7 +521,7 @@
       "hook": "Tu hígado no avisa",
       "say": "Tu hígado no avisa cuando está mal. Por eso es tan peligroso.",
       "emoji": "🫀",
-      "broll": ["liver anatomy", "body anatomy"],
+      "broll": ["hospital corridor", "doctor stethoscope"],
       "beats": [
         {"type": "big", "say": "El hígado graso por alcohol no duele y casi no da síntomas.", "big": "NO DUELE", "broll": ["hospital", "doctor"]},
         {"type": "big", "say": "La buena: si dejás de tomar a tiempo, puede recuperarse.", "big": "SE RECUPERA", "emoji": "✅", "broll": ["sunrise", "healthy food"]}

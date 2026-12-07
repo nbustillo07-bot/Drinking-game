@@ -33,11 +33,11 @@ def _get(url, auth=True):
 
 def _pixabay(query, n):
     qs = urllib.parse.urlencode({"key": os.environ["PIXABAY_API_KEY"], "q": query, "per_page": 30,
-                                 "safesearch": "true", "order": "popular"})
+                                 "safesearch": "true", "order": "popular", "video_type": "film"})
     data = json.loads(_get(f"{PIXABAY}?{qs}", auth=False))
     vertical, horizontal = [], []
     for h in data.get("hits", []):
-        if h.get("duration", 0) < 4:
+        if h.get("duration", 0) < 4 or h.get("type", "film") != "film":  # sin animaciones ni dibujitos
             continue
         files = [f for f in h.get("videos", {}).values() if f.get("url") and f.get("height")]
         if not files:
@@ -50,7 +50,7 @@ def _pixabay(query, n):
 def search(query, n=8):
     """Lista de (id, url) de videos para la búsqueda, con caché en disco."""
     CACHE.mkdir(parents=True, exist_ok=True)
-    meta = CACHE / f"q_{hashlib.md5(query.encode()).hexdigest()[:12]}.json"
+    meta = CACHE / f"q2_{hashlib.md5(query.encode()).hexdigest()[:12]}.json"
     if meta.exists():
         return json.loads(meta.read_text())
     if os.environ.get("PIXABAY_API_KEY"):

@@ -33,7 +33,7 @@ CONTENT = HERE / "content" / "videos.json"
 STATE = HERE / "content" / "state.json"
 GAP = 0.06        # aire entre frases (ritmo rápido)
 COUNT = 1.8       # duración de la cuenta regresiva del quiz
-TAIL = 1.3        # la placa final queda un ratito después de la última palabra
+TAIL = 0.8        # la placa final queda un ratito después de la última palabra
 
 
 def load_state():
@@ -65,7 +65,7 @@ def plan(video, ctas):
             scenes.append(dict(b))
     if not video.get("no_cta") and ctas:
         line = video.get("cta") or ctas[sum(map(ord, video["id"])) % len(ctas)]
-        scenes.append({"type": "cta", "say": line, "screen": "wrapped_year"})
+        scenes.append({"type": "cta", "say": line, "screen": "wrapped_year", "broll": ["city night lights", "phone screen night"]})
     return scenes
 
 
