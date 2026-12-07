@@ -20,6 +20,9 @@ on:
       preview:
         description: "Solo generar estos guiones (ids separados por coma) sin publicar, para revisarlos"
         default: ""
+      id:
+        description: "Publicar este guion puntual (id) en vez del siguiente de la lista"
+        default: ""
       voices:
         description: "Con preview: probar estas voces (voz@velocidad@tono, separadas por coma)"
         default: ""
@@ -91,6 +94,8 @@ jobs:
           FLAGS=""
           [ "${{ github.event.inputs.draft }}" = "true" ] && FLAGS="--draft"
           [ "${{ github.event.inputs.now }}" = "true" ] && FLAGS="$FLAGS --now"
+          ID="${{ github.event.inputs.id }}"
+          if [ -n "$ID" ]; then python marketing/make_video.py --id "$ID" --publish $FLAGS; exit 0; fi
           for i in $(seq 1 "$N"); do python marketing/make_video.py --publish --slot "$i" $FLAGS; done
       - name: Guardar qué videos salieron
         if: always() && steps.cfg.outputs.ok == 'true' && github.event.inputs.preview == ''

@@ -8,6 +8,76 @@
   ],
   "videos": [
     {
+      "id": "v3-story-llaves",
+      "tag": "Storytime",
+      "hook": "POV: tu amigo dice 'estoy bien, yo manejo'",
+      "say": "Tu amigo dice que está bien para manejar. Vos sabés que no.",
+      "emoji": "😬",
+      "broll": [
+        "friends party night",
+        "car keys hand"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Estuvo seis horas tomando. Habla bien, camina derecho.",
+          "big": "6 HORAS",
+          "emoji": "🕐",
+          "broll": [
+            "party crowd night",
+            "bar friends laughing"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Pero el alcohol no se ve. Los reflejos ya están por el piso.",
+          "big": "REFLEJOS ↓",
+          "broll": [
+            "blurry city lights night",
+            "night street"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Le pedís las llaves. Se enoja. Te dice amargo delante de todos.",
+          "big": "DAME LAS LLAVES",
+          "emoji": "🔑",
+          "broll": [
+            "car keys",
+            "friends arguing night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Te las da de mala gana. Se vuelven en taxi. A tres cuadras: control de alcoholemia.",
+          "big": "CONTROL",
+          "emoji": "🚨",
+          "broll": [
+            "police lights night",
+            "taxi night city"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Al otro día te escribe una sola palabra.",
+          "big": "GRACIAS.",
+          "emoji": "🫂",
+          "broll": [
+            "phone message night",
+            "sunrise city"
+          ]
+        }
+      ],
+      "caption": "Etiquetá al amigo que te sacaría las llaves 🔑 ¿Vos lo harías?",
+      "hashtags": [
+        "#storytime",
+        "#pov",
+        "#amigos",
+        "#argentina",
+        "#previa"
+      ]
+    },
+    {
       "id": "v3-timeline-noche",
       "tag": "Hora por hora",
       "hook": "Qué pasa en tu cuerpo en una noche",
