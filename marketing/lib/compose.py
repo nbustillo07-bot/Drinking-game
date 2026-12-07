@@ -249,7 +249,7 @@ def big_card(text, tilt):
 
 
 def scene_big(frame, sc, lt, broll=False):
-    big = count_up(sc["big"], lt / 0.6)
+    big = count_up(sc["big"].replace("→", "A"), lt / 0.6)
     tilt = 4 * sc.get("_side", 1)
     card = big_card(big, tilt)
     k = 0.78 if broll else 1.0  # con video de fondo la tarjeta es más chica y va más arriba

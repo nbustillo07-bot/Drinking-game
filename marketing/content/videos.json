@@ -85,7 +85,7 @@
       "emoji": "🤡",
       "broll": ["bar night friends toast", "neon bar sign"],
       "beats": [
-        {"type": "big", "say": "Esa una se convierte en cinco.", "big": "1 → 5", "broll": ["beer glasses table", "bar counter drinks"]},
+        {"type": "big", "say": "Esa una se convierte en cinco.", "big": "DE 1 A 5", "broll": ["beer glasses table", "bar counter drinks"]},
         {"type": "big", "say": "Y al otro día no sabés si fueron cinco o siete.", "big": "¿5 O 7?", "emoji": "🤷", "broll": ["morning bed messy", "alarm clock bed"]},
         {"type": "app", "say": "Por eso existe esto: lo anotás en el momento y listo.", "screen": "log", "broll": ["phone screen night"]}
       ],
@@ -481,7 +481,7 @@
       "broll": ["french fries", "street food night"],
       "beats": [
         {"type": "big", "say": "El alcohol te baja el azúcar en sangre y activa el hambre.", "big": "AZÚCAR ↓", "broll": ["sugar cubes", "burger"]},
-        {"type": "big", "say": "Por eso el pancho de las cinco de la mañana es sagrado.", "big": "05:00 🌭", "broll": ["hot dog", "night street food"]}
+        {"type": "big", "say": "Por eso el pancho de las cinco de la mañana es sagrado.", "big": "05:00", "emoji": "🌭", "broll": ["hot dog", "night street food"]}
       ],
       "caption": "¿Cuál es tu comida post salida? 🍟",
       "hashtags": ["#humor", "#sabiasque", "#comida", "#argentina"]
