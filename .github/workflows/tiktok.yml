@@ -32,7 +32,7 @@ concurrency: tiktok
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
@@ -76,19 +76,14 @@ jobs:
           VOICES="${{ github.event.inputs.voices }}"
           if [ -n "$VOICES" ]; then
             edge-tts --list-voices | grep -E "^es-|Multilingual" | tee /tmp/prev/voces.txt || true
-            for id in $(echo "${{ github.event.inputs.preview }}" | tr ',' ' '); do
-              for v in $(echo "$VOICES" | tr ',' ' '); do
-                n="${id}__$(echo "$v" | cut -d@ -f1)"
-                if python marketing/make_video.py --id "$id" --voice "$v" --strict; then cp "marketing/out/$id/video.mp4" "/tmp/prev/$n.mp4"; else echo "✗ $v"; fi
-              done
-            done
+            python marketing/voice_samples.py "${{ github.event.inputs.preview }}" "$VOICES" /tmp/prev
           else
             for id in $(echo "${{ github.event.inputs.preview }}" | tr ',' ' '); do python marketing/make_video.py --id "$id"; done
             for d in marketing/out/*/; do n=$(basename "$d"); cp "$d/video.mp4" "/tmp/prev/$n.mp4"; cp "$d/sheet.jpg" "/tmp/prev/$n.jpg"; done
           fi
           git config user.name "tiktok-bot"; git config user.email "tiktok-bot@users.noreply.github.com"
           git checkout --orphan marketing-previews-tmp && git rm -rfq . && cp /tmp/prev/* .
-          git add *.mp4 $(ls *.jpg *.txt 2>/dev/null) && git commit -qm "Muestras" && git push -f origin HEAD:marketing-previews
+          git add $(ls *.mp4 *.mp3 *.jpg *.txt 2>/dev/null) && git commit -qm "Muestras" && git push -f origin HEAD:marketing-previews
       - name: Generar y subir a Buffer
         if: steps.cfg.outputs.ok == 'true' && github.event.inputs.preview == ''
         run: |
