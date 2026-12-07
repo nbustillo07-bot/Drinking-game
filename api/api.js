@@ -227,7 +227,7 @@ async function deleteUserData(id, u, token) {
       redis.call('DEL',KEYS[1],KEYS[2],KEYS[3])
       for _,blocker in ipairs(redis.call('SMEMBERS','blockedBy:'..id)) do redis.call('SREM','blocks:'..blocker,id) end
       for _,target in ipairs(redis.call('SMEMBERS','blocks:'..id)) do redis.call('SREM','blockedBy:'..target,id) end
-      for _,prefix in ipairs({'user:','ug:','friends:','friendCode:','mine:','entries:','photos:','deleted:','sharedSent:','shareOpt:','resetDone:','prefs:','blocks:','blockedBy:'}) do redis.call('DEL',prefix..id) end
+      for _,prefix in ipairs({'user:','ug:','friends:','friendCode:','mine:','entries:','photos:','deleted:','sharedSent:','shareOpt:','resetDone:','prefs:','shortcut:','blocks:','blockedBy:'}) do redis.call('DEL',prefix..id) end
       return 1
     `,3,'reset:'+hash(u.email||''),'resetRate:'+hash(u.email||''),'session:'+hash(token||''),id,check);
     if(result!==1) fail(409,"No se pudo eliminar la cuenta");
@@ -485,6 +485,48 @@ const actions = {
     await r('SET','shareOpt:'+b.id,b.enabled?'on':'off');
     return {enabled:b.enabled};
   },
+  // Dedicated append-only credential; never exposes the login token to Shortcuts.
+  async shortcutCreate(b) {
+    const u=await auth(b);
+    if(await overLimit('shortcut-create:'+b.id,10,60)) fail(429,'Demasiados intentos');
+    const secret=hex(32), key=b.id+'.'+secret;
+    await r('SET','shortcut:'+b.id,JSON.stringify({digest:hash(key),fingerprint:hash(u.ph||u.sh||'')}));
+    return {key};
+  },
+  async shortcutRevoke(b) {
+    await auth(b); await r('DEL','shortcut:'+b.id); return {ok:true};
+  },
+  async shortcutAdd(b) {
+    const key=String(b.key||'');
+    if(!/^[a-f0-9]{24}\.[a-f0-9]{64}$/.test(key)) fail(401,'Clave de atajo inválida');
+    const id=key.split('.')[0], digest=hash(key);
+    const [raw, userRaw]=await r('MGET','shortcut:'+id,'user:'+id);
+    const cred=JSON.parse(raw||'null'), u=JSON.parse(userRaw||'null');
+    if(!cred||!u||cred.digest!==digest||cred.fingerprint!==hash(u.ph||u.sh||'')||u.suspended||u.ageCheck) fail(401,'Atajo revocado o cuenta no disponible');
+    if(await overLimit('shortcut-add:'+id,30,60)) fail(429,'Demasiados intentos');
+    const drink=typeof b.drink==='string'?b.drink.normalize('NFC').trim():'';
+    const ml=Number(b.ml), qty=Number(b.qty??1);
+    if(!drink||drink.length>60||!Number.isInteger(ml)||ml<10||ml>5000||qty!==1) fail(400,'Trago o medida inválidos');
+    let parts; try {parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:String(b.timezone||'UTC'),year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));} catch {fail(400,'Zona horaria inválida');}
+    const entry={id:crypto.randomInt(10000000000000,99999999999999),date:parts.year+'-'+parts.month+'-'+parts.day,time:parts.hour+':'+parts.minute,drink,qty,ml,place:''};
+    // Append atomically to the same history and aggregate used by normal sync.
+    const result=await r('EVAL',`
+      if redis.call('GET',KEYS[1])~=ARGV[1] or redis.call('GET',KEYS[2])~=ARGV[2] then return 'auth' end
+      local list=cjson.decode(redis.call('GET',KEYS[3]) or '[]'); local e=cjson.decode(ARGV[3]); local summary={}
+      local k=string.format('%.0f',e.id)
+      if redis.call('SISMEMBER',KEYS[5],k)==1 then return 'collision' end
+      for _,v in ipairs(list) do if string.format('%.0f',v.id)==k then return 'collision' end end
+      table.insert(list,e)
+      for _,v in ipairs(list) do local row={v.date,v.drink,v.qty}; if v.ml then table.insert(row,v.ml) end; table.insert(summary,row) end
+      local a,b=cjson.encode(list),cjson.encode(summary)
+      if #list>20000 or #a>3500000 or #b>3500000 then return 'limit' end
+      redis.call('SET',KEYS[3],a); redis.call('SET',KEYS[4],b); return 'ok'
+    `,5,'shortcut:'+id,'user:'+id,'mine:'+id,'entries:'+id,'deleted:'+id,raw,userRaw,JSON.stringify(entry));
+    if(result==='auth') fail(401,'Atajo revocado o cuenta modificada');
+    if(result!=='ok') fail(409,'No se pudo guardar el registro');
+    return {ok:true,entry};
+  },
+
   async sync(b) {
     await auth(b);
     if (!Array.isArray(b.entries)) fail(400, "Registros inválidos");
