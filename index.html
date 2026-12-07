@@ -303,6 +303,7 @@ a.mi{text-decoration:none;color:inherit}
     <h3 class="settings-label">Mi perfil</h3><div class="mi menu-link"><label for="appLanguage" style="flex:1" data-i18n="Idioma">Idioma</label><select id="appLanguage" aria-label="Idioma" style="width:auto;max-width:60%"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="it">Italiano</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div>
     <button class="mi menu-link" id="renameBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><div>Cambiar mi nombre<span id="renameSub"></span></div></button>
     <button class="mi menu-link" id="sharePref" type="button"><div>Tragos compartidos<span id="sharePrefStatus">Recibir registros automáticamente</span></div><b aria-hidden="true" id="sharePrefIcon">✓</b></button>
+    <button class="mi menu-link" id="shortcutSettings" type="button"><div>Atajos y widgets<span>Registrar desde la pantalla de inicio</span></div><b aria-hidden="true">›</b></button>
     <h3 class="settings-label">Mis datos</h3>
     <div class="mi menu-link settings-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-1-10 6 6 0 0 1 11-2 6 6 0 0 1 1 12H7"/><path d="m9 12 3 3 4-4"/></svg><div>Sincronización automática<span id="settingsSync" role="status">Tus registros están asociados a tu cuenta.</span></div></div>
     <button class="mi menu-link" id="exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><div>Descargar backup<span>Guardá una copia de tus recuerdos.</span></div></button>
@@ -753,6 +754,25 @@ async function api(action,data={},account=me){
   if(!r.ok)throw new Error(j.error||"Error "+r.status);
   return j;
 }
+// Shortcut configuration: copy a scoped key and a JSON body, never the account session.
+$("#shortcutSettings").onclick=()=>{
+  if(!me||!ready)return toast('Iniciá sesión primero');
+  const account={...me}, d=prefDialog('Atajos y widgets'), body=d.querySelector('[data-body]');
+  let key='';
+  body.innerHTML=`<p class="mut">Registrá desde Atajos sin abrir Drinking Wrapped. Requiere internet. La clave solo permite sumar registros; no permite leer tu cuenta.</p>
+  <button class="big" data-create>Generar clave nueva</button><p class="mut">Generar una clave invalida todos los atajos anteriores. Conservá la misma clave para configurar varios.</p>
+  <div data-config hidden><label class="l">Trago</label><select data-drink>${prefs().drinks.map(x=>`<option value="${esc(x)}">${esc(tr(x))}</option>`).join('')}</select><label class="l">Medida</label><select data-size></select><label class="l">URL (POST)</label><input readonly data-url><label class="l">Cuerpo JSON (privado)</label><textarea readonly data-json rows="7"></textarea><button class="big" data-copy>Copiar JSON</button><p class="mut">En Atajos: Texto (pegá el JSON), Obtener contenido de URL (POST, cuerpo Archivo = Texto, encabezado Content-Type: application/json). Agregá el atajo al widget. No compartas el JSON.</p></div>
+  <button class="history-more" data-revoke>Revocar todos los atajos</button><p data-status role="status"></p>`;
+  const q=x=>body.querySelector(x), drink=q('[data-drink]'), size=q('[data-size]'), status=q('[data-status]');
+  const current=()=>me?.id===account.id&&me?.token===account.token;
+  const update=()=>{q('[data-json]').value=JSON.stringify({action:'shortcutAdd',key,drink:drink.value,ml:Number(size.value),qty:1,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'},null,2)};
+  const measures=()=>{size.innerHTML=sizesOf(drink.value).map(([n,ml])=>`<option value="${ml}">${esc(tr(n))} · ${ml} ml</option>`).join('');update()};
+  drink.onchange=measures;size.onchange=update;
+  q('[data-url]').value=(API_BASE||location.origin)+'/api/api';
+  q('[data-create]').onclick=async()=>{if(!current())return d.close();if(!confirm('¿Generar una clave nueva? Los atajos anteriores dejarán de funcionar.'))return;const b=q('[data-create]');b.disabled=true;try{const r=await api('shortcutCreate',{},account);if(!current()||!d.open)return;key=r.key;q('[data-config]').hidden=false;measures();status.textContent='Clave generada.'}catch(e){status.textContent=e.message}finally{b.disabled=false}};
+  q('[data-copy]').onclick=async()=>{try{await navigator.clipboard.writeText(q('[data-json]').value);status.textContent='JSON copiado.'}catch(e){q('[data-json]').select();status.textContent='Copiá el texto seleccionado manualmente.'}};
+  q('[data-revoke]').onclick=async()=>{if(!current())return d.close();if(!confirm('¿Revocar todos los atajos?'))return;const b=q('[data-revoke]');b.disabled=true;try{await api('shortcutRevoke',{},account);key='';q('[data-json]').value='';q('[data-config]').hidden=true;status.textContent='Atajos revocados.'}catch(e){status.textContent=e.message}finally{b.disabled=false}};
+};
 let syncT=null,syncRun=null;
 function queueSync(){if(!me||!ready)return;clearTimeout(syncT);syncT=setTimeout(doSync,800)}
 async function doSync(){
