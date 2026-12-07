@@ -80,7 +80,30 @@ def upload(key, org, path):
     return asset["id"]
 
 
-def publish(video, caption, draft=False, now=False):
+def _input_fields(key, type_name):
+    q = '{ __type(name: "%s") { inputFields { name type { name kind ofType { name } } } } }' % type_name
+    t = gql(key, q)["__type"]
+    return {f["name"]: (f["type"]["name"] or (f["type"]["ofType"] or {}).get("name")) for f in (t or {}).get("inputFields", [])}
+
+
+def ai_label_metadata(key):
+    """Busca en la API de Buffer el campo para marcar el post como 'Contenido generado con IA' en TikTok."""
+    try:
+        meta = _input_fields(key, "PostInputMetaData")
+        tk = next(((n, t) for n, t in meta.items() if "tiktok" in n.lower()), None)
+        if not tk:
+            print(f"  Buffer: no hay metadata de TikTok ({list(meta)})")
+            return None
+        fields = _input_fields(key, tk[1])
+        ai = next((n for n in fields if "ai" in n.lower() and "generated" in n.lower()), None)
+        print(f"  Buffer TikTok metadata: {list(fields)}")
+        return {tk[0]: {ai: True}} if ai else None
+    except Exception as e:  # noqa: BLE001
+        print(f"  no pude leer la metadata de Buffer: {e}")
+        return None
+
+
+def publish(video, caption, draft=False, now=False, due=None):
     key = _env()
     org = org_id(key)
     channel = tiktok_channel(key, org)
@@ -89,18 +112,26 @@ def publish(video, caption, draft=False, now=False):
         "text": caption,
         "channelId": channel,
         "schedulingType": "automatic",  # publica solo, sin que tengas que tocar nada
-        "mode": "shareNow" if now else "addToQueue",  # la cola usa los horarios que pongas en Buffer
+        "mode": "shareNow" if now else ("customScheduled" if due else "addToQueue"),
         "assets": [{"video": {"id": asset, "metadata": {"thumbnailOffset": 1000}}}],
     }
+    if due:
+        inp["dueAt"] = due
     if draft:
         inp["saveToDraft"] = True
+    label = ai_label_metadata(key)  # etiqueta oficial de IA de TikTok, en vez de escribirlo en el texto
+    if label:
+        inp["metadata"] = label
+    else:
+        inp["text"] = caption + " #IA"
     m = """mutation($input: CreatePostInput!) { createPost(input: $input) {
       ... on PostActionSuccess { post { id } } ... on MutationError { message } } }"""
     res = gql(key, m, {"input": inp})["createPost"]
     if "message" in res:
         raise RuntimeError(f"Buffer rechazó el post: {res['message']}")
     pid = res["post"]["id"]
-    print(f"✓ En Buffer ({'borrador' if draft else 'ahora' if now else 'en cola'}): post {pid}")
+    print(f"✓ En Buffer ({'borrador' if draft else 'ahora' if now else due or 'en cola'}): post {pid}"
+          f"{' · etiqueta IA oficial' if label else ' · sin etiqueta oficial, uso #IA'}")
     return pid
 
 
