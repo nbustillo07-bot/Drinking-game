@@ -8,6 +8,75 @@
   ],
   "videos": [
     {
+      "id": "v3-yo-tomo-poco",
+      "tag": "Pelea",
+      "hook": "Él: 'yo tomo re poco'. Ella lo anota todo.",
+      "say": "Él jura que toma re poco. Ella anota todo lo que toman.",
+      "emoji": "😏",
+      "broll": [
+        "couple bar night",
+        "friends bar laughing"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Sábado: dos birras, nada. Domingo: un vinito, nada. Jueves: una sola, nada.",
+          "big": "\"NADA\"",
+          "emoji": "😇",
+          "broll": [
+            "beer toast friends",
+            "wine glass dinner"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Ella le pregunta: ¿cuántos tragos te tomaste este mes? Él: qué sé yo, diez, doce.",
+          "big": "¿12?",
+          "emoji": "🤔",
+          "broll": [
+            "couple talking kitchen",
+            "couple arguing"
+          ]
+        },
+        {
+          "type": "app",
+          "say": "Ella abre la app y le muestra el mes. Todo anotado.",
+          "screen": "wrapped_month",
+          "broll": [
+            "phone screen night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Treinta y siete. Y él juraba que eran doce.",
+          "big": "37",
+          "emoji": "😳",
+          "broll": [
+            "man surprised",
+            "shocked face"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Ahora discuten si el fernet de casa cuenta como uno o como tres. ¿Vos de qué lado estás?",
+          "big": "¿1 O 3?",
+          "emoji": "👇",
+          "broll": [
+            "cola glass ice",
+            "friends arguing bar"
+          ]
+        }
+      ],
+      "caption": "Etiquetá al que dice 'yo tomo re poco' 👀 ¿El fernet de casa cuenta como 1 o como 3?",
+      "hashtags": [
+        "#parejas",
+        "#amigos",
+        "#fernet",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
       "id": "v3-story-invitar",
       "tag": "Storytime",
       "hook": "POV: dejás de tomar y tus amigos te dejan de invitar",
