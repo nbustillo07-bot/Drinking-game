@@ -5,7 +5,10 @@ name: TikTok diario
 
 on:
   schedule:
-    - cron: "0 11 * * *"   # 8:00 de Argentina (GitHub suele atrasarse); los 5 salen a las 11, 14, 17, 20 y 23
+    # GitHub a veces se saltea los horarios en punto: dos intentos en minutos raros.
+    # El segundo no hace nada si el primero ya programó los del día.
+    - cron: "17 10 * * *"  # 7:17 de Argentina
+    - cron: "41 12 * * *"  # 9:41 de Argentina (respaldo)
   workflow_dispatch:
     inputs:
       count:
@@ -96,7 +99,12 @@ jobs:
           [ "${{ github.event.inputs.now }}" = "true" ] && FLAGS="$FLAGS --now"
           ID="${{ github.event.inputs.id }}"
           if [ -n "$ID" ]; then python marketing/make_video.py --id "$ID" --publish $FLAGS; exit 0; fi
-          for i in $(seq 1 "$N"); do python marketing/make_video.py --publish --slot "$i" $FLAGS; done
+          START=1
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            YA=$(python -c "import json,datetime as d;s=json.load(open('marketing/content/state.json'));print(sum(1 for x in s['done'] if x.get('auto') and x['date']==d.date.today().isoformat()))")
+            echo "Ya programados hoy: $YA"; START=$((YA + 1)); [ "$START" -gt "$N" ] && exit 0
+          fi
+          for i in $(seq "$START" "$N"); do python marketing/make_video.py --publish --slot "$i" $FLAGS; done
       - name: Guardar qué videos salieron
         if: always() && steps.cfg.outputs.ok == 'true' && github.event.inputs.preview == ''
         run: |

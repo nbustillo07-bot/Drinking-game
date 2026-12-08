@@ -214,6 +214,8 @@ def main():
     video = pick(videos, state, a.id)
     mp4, caption = build(video, data.get("ctas"), a.engine, a.voice)
     record = {"id": video["id"], "date": dt.date.today().isoformat()}
+    if a.slot:
+        record["auto"] = True
     if a.publish:
         import publish
         due = due_for(a.slot) if a.slot and not a.now and not a.draft else None
