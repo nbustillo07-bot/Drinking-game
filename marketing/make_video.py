@@ -23,6 +23,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "lib"))
 
+import broll  # noqa: E402
 import capture  # noqa: E402
 import compose  # noqa: E402
 import sound  # noqa: E402
@@ -32,7 +33,7 @@ CONTENT = HERE / "content" / "videos.json"
 STATE = HERE / "content" / "state.json"
 GAP = 0.06        # aire entre frases (ritmo rápido)
 COUNT = 1.8       # duración de la cuenta regresiva del quiz
-TAIL = 1.3        # la placa final queda un ratito después de la última palabra
+TAIL = 0.8        # la placa final queda un ratito después de la última palabra
 
 
 def load_state():
@@ -52,18 +53,19 @@ def pick(videos, state, vid_id=None):
 def plan(video, ctas):
     """Convierte el guion en escenas (con lo que hay que decir en cada una)."""
     scenes = [{"type": "hook", "say": video["say"], "hook": video["hook"], "emoji": video.get("emoji"),
-               "tag": video.get("tag")}]
+               "tag": video.get("tag"), "broll": video.get("broll")}]
     for b in video["beats"]:
         if b["type"] == "quiz":
             q = {k: b[k] for k in ("q", "options", "answer")}
-            scenes += [{"type": "quiz", "say": b["say"], "quiz": q},
-                       {"type": "count", "say": None, "quiz": q},
-                       {"type": "reveal", "say": b["reveal"], "quiz": q}]
+            bq = b.get("broll")
+            scenes += [{"type": "quiz", "say": b["say"], "quiz": q, "broll": bq},
+                       {"type": "count", "say": None, "quiz": q, "broll": bq},
+                       {"type": "reveal", "say": b["reveal"], "quiz": q, "broll": bq}]
         else:
             scenes.append(dict(b))
     if not video.get("no_cta") and ctas:
         line = video.get("cta") or ctas[sum(map(ord, video["id"])) % len(ctas)]
-        scenes.append({"type": "cta", "say": line, "screen": "wrapped_year"})
+        scenes.append({"type": "cta", "say": line, "screen": "wrapped_year", "broll": ["city night lights", "phone screen night"]})
     return scenes
 
 
@@ -72,7 +74,11 @@ def read_wav(path):
         return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
 
 
-def build(video, ctas, engine="edge", voice="es-AR-TomasNeural"):
+STRICT = False
+DEFAULT_VOICE = "es-ES-AlvaroNeural@+12%@+0Hz"  # elegida por Nico (7/12)
+
+
+def build(video, ctas, engine="edge", voice=DEFAULT_VOICE):
     out = HERE / "out" / video["id"]
     out.mkdir(parents=True, exist_ok=True)
     scenes = plan(video, ctas)
@@ -91,7 +97,11 @@ def build(video, ctas, engine="edge", voice="es-AR-TomasNeural"):
             sfx += [(t + k * COUNT / 3, "tick") for k in range(3)]
         else:
             wav = out / f"voz_{i:02d}.wav"
-            dur, eng, ws = tts.say(sc["say"], wav, engine=engine, voice=voice)
+            vname, *vopts = voice.split("@")  # "voz@velocidad@tono", ej. es-MX-JorgeNeural@+12%@+0Hz
+            kw = dict(zip(["rate", "pitch"], vopts))
+            dur, eng, ws = tts.say(sc["say"], wav, engine=engine, voice=vname, **kw)
+            if STRICT and eng != engine:
+                sys.exit(f"La voz {voice} no anduvo con {engine}")
             used.add(eng)
             clips.append((t, read_wav(wav)))
             wav.unlink()
@@ -103,6 +113,9 @@ def build(video, ctas, engine="edge", voice="es-AR-TomasNeural"):
             sfx.append((t + 0.15, "pop"))
         t += sc["dur"]
     total = t + TAIL
+    if broll.enabled():
+        print("▶ Clips de fondo (Pexels)")
+        broll.plan_shots(scenes, seed=sum(map(ord, video["id"])))
 
     print("▶ Sonido")
     n = int(sound.SR * total)
@@ -127,6 +140,7 @@ def build(video, ctas, engine="edge", voice="es-AR-TomasNeural"):
     mp4 = compose.render(scenes, words, total, out / "video.mp4", audio, seed=sum(map(ord, video["id"])))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.4", "-i", str(mp4), "-frames:v", "1",
                     str(out / "portada.jpg")], check=True)
+    contact_sheet(mp4, total, out / "sheet.jpg")
     cta = "" if "perfil" in video["caption"].lower() else " 👉 Probala gratis, link en el perfil."
     caption = f"{video['caption']}{cta} {' '.join(video['hashtags'][:5])}"
     (out / "caption.txt").write_text(caption + "\n")
@@ -134,19 +148,59 @@ def build(video, ctas, engine="edge", voice="es-AR-TomasNeural"):
     return mp4, caption
 
 
+def contact_sheet(mp4, total, dst, n=8):
+    """Tira de cuadros para revisar el video sin abrirlo."""
+    from PIL import Image
+    ims = []
+    for k in range(n):
+        t = 0.3 + (total - 0.6) * k / (n - 1)
+        png = dst.with_name(f"_f{k}.png")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1",
+                        "-vf", "scale=270:480", str(png)], check=True)
+        ims.append(Image.open(png).copy())
+        png.unlink()
+    sheet = Image.new("RGB", (270 * n, 480))
+    for k, im in enumerate(ims):
+        sheet.paste(im, (270 * k, 0))
+    sheet.save(dst, quality=85)
+
+
+SLOTS = [11, 14, 17, 20, 23]  # horarios de publicación (hora argentina)
+
+
+def due_for(slot):
+    """Horario del slot de hoy en Argentina (UTC-3); si ya pasó, en unos minutos."""
+    now = dt.datetime.now(dt.timezone.utc)
+    art = now - dt.timedelta(hours=3)
+    due = dt.datetime(art.year, art.month, art.day, SLOTS[(slot - 1) % len(SLOTS)], tzinfo=dt.timezone.utc)
+    due += dt.timedelta(hours=3)
+    if due < now + dt.timedelta(minutes=15):
+        due = now + dt.timedelta(minutes=15 + 20 * slot)
+    return due.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id")
     ap.add_argument("--engine", default="edge", choices=["edge", "piper"])
-    ap.add_argument("--voice", default="es-AR-TomasNeural", help="otra opción: es-AR-ElenaNeural")
+    ap.add_argument("--voice", default=DEFAULT_VOICE, help="voz@velocidad@tono")
     ap.add_argument("--publish", action="store_true", help="subir a Buffer después de generar")
     ap.add_argument("--draft", action="store_true", help="con --publish: dejarlo como borrador en Buffer")
     ap.add_argument("--now", action="store_true", help="con --publish: publicar ya, sin esperar la cola")
+    ap.add_argument("--slot", type=int, help="con --publish: programarlo en el horario N del día (1-5)")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--strict", action="store_true", help="fallar si la voz pedida no anda (no caer a piper)")
     a = ap.parse_args()
 
     data = json.loads(CONTENT.read_text())
-    videos = data["videos"]
+    import generated
+    gen = generated.videos()
+    videos = []
+    for k, v in enumerate(data["videos"]):  # intercala un quiz automático cada 3 guiones
+        videos.append(v)
+        if k % 3 == 2 and gen:
+            videos.append(gen.pop(0))
+    videos += gen
     state = load_state()
     if a.list:
         done = {d["id"]: d for d in state["done"]}
@@ -155,12 +209,15 @@ def main():
             print(f"{mark:14} {v['id']:28} {v['hook']}")
         return
 
+    global STRICT
+    STRICT = a.strict
     video = pick(videos, state, a.id)
     mp4, caption = build(video, data.get("ctas"), a.engine, a.voice)
     record = {"id": video["id"], "date": dt.date.today().isoformat()}
     if a.publish:
         import publish
-        record["buffer_post"] = publish.publish(mp4, caption, draft=a.draft, now=a.now)
+        due = due_for(a.slot) if a.slot and not a.now and not a.draft else None
+        record["buffer_post"] = publish.publish(mp4, caption, draft=a.draft, now=a.now, due=due)
     if not a.id or a.publish:
         state["done"].append(record)
         STATE.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n")

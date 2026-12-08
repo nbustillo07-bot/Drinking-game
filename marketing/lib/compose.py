@@ -248,11 +248,14 @@ def big_card(text, tilt):
     return card.rotate(tilt, resample=Image.BICUBIC, expand=True)
 
 
-def scene_big(frame, sc, lt):
-    big = count_up(sc["big"], lt / 0.6)
+def scene_big(frame, sc, lt, broll=False):
+    big = count_up(sc["big"].replace("→", "A"), lt / 0.6)
     tilt = 4 * sc.get("_side", 1)
     card = big_card(big, tilt)
-    y = H * 0.45
+    k = 0.78 if broll else 1.0  # con video de fondo la tarjeta es más chica y va más arriba
+    if broll:
+        card = card.resize((int(card.width * k), int(card.height * k)), Image.BILINEAR)
+    y = 640 if broll else H * 0.45
     paste_center(frame, card, W / 2, y, ease_back(lt / 0.28) * (1 + 0.015 * math.sin(lt * 6)))
     if sc.get("kicker"):
         paste_center(frame, pill(sc["kicker"], 64, YELLOW, INK), W / 2 - tilt * 20, y - card.height / 2 - 30,
@@ -326,6 +329,43 @@ def scene_cta(frame, sc, lt):
     paste_center(frame, small, W / 2, H - 90)
 
 
+# ---------- video de fondo (b-roll) ----------
+
+class ClipReader:
+    """Lee cuadros 1080x1920 de un clip con ffmpeg (recorte, zoom/paneo lento y color)."""
+
+    def __init__(self, path, seek, dur):
+        vf = ("scale=1188:2112:force_original_aspect_ratio=increase,"
+              "crop=1080:1920:x='(iw-ow)/2+(iw-ow)/2*sin(t*0.9)*0.9':y='(ih-oh)/2+(ih-oh)/2*cos(t*0.7)*0.6',"
+              "fps=30,eq=saturation=1.2:contrast=1.05")
+        self.proc = subprocess.Popen(
+            ["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-ss", f"{seek:.2f}", "-i", path,
+             "-t", f"{dur + 0.5:.2f}", "-vf", vf, "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+            stdout=subprocess.PIPE)
+        self.last = None
+
+    def frame(self):
+        buf = self.proc.stdout.read(W * H * 3)
+        if len(buf) == W * H * 3:
+            self.last = Image.frombytes("RGB", (W, H), buf)
+        return self.last
+
+    def close(self):
+        self.proc.kill()
+
+
+@lru_cache(maxsize=1)
+def shade():
+    """Oscurece arriba y abajo (y un poco el centro) para que el texto se lea sobre el video."""
+    g = Image.new("RGBA", (W, H))
+    d = ImageDraw.Draw(g)
+    for y in range(H):
+        t = y / H
+        a = 0.62 - 0.9 * t if t < 0.35 else (0.30 if t < 0.55 else 0.30 + (t - 0.55) * 0.9)
+        d.line([(0, y), (W, y)], fill=(10, 3, 2, int(255 * max(0.38, min(a, 0.80)))))
+    return g
+
+
 # ---------- render ----------
 
 def render(scenes, words, total, out_path, audio_path, seed=0):
@@ -343,9 +383,31 @@ def render(scenes, words, total, out_path, audio_path, seed=0):
            "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
            "-movflags", "+faststart", str(out_path)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    shots = sorted((sh for sc in scenes for sh in sc.get("shots", [])), key=lambda x: x["start"])
+    reader, cur_shot = None, None
     for i in range(int(total * FPS)):
         now = i / FPS
-        frame = background(now)
+        shot = next((sh for sh in reversed(shots) if sh["start"] <= now < sh["start"] + sh["dur"] + 0.02), None)
+        if shot is None and shots and now >= shots[-1]["start"]:
+            shot = None
+        if shot is not cur_shot:
+            if reader:
+                reader.close()
+            reader = ClipReader(shot["path"], shot["seek"], shot["dur"]) if shot else None
+            cur_shot = shot
+        clip_frame = reader.frame() if reader else None
+        if clip_frame is not None:
+            frame = clip_frame.copy()
+            since = now - shot["start"]
+            if since < 0.12:  # "golpe" de zoom al cambiar de toma
+                z = 1.08 - 0.08 * since / 0.12
+                zw, zh = int(W * z), int(H * z)
+                frame = frame.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2,
+                                                                     (zw - W) // 2 + W, (zh - H) // 2 + H))
+            frame.paste(shade(), (0, 0), shade())
+        else:
+            frame = background(now)
+        broll = clip_frame is not None
         sc = next((s for s in reversed(scenes) if s["start"] <= now), scenes[0])
         lt = now - sc["start"]
         kind = sc["type"]
@@ -353,14 +415,14 @@ def render(scenes, words, total, out_path, audio_path, seed=0):
         if kind == "hook":
             scene_hook(frame, sc, lt)
         elif kind == "big":
-            scene_big(frame, sc, lt)
-            cap_y = 1620
+            scene_big(frame, sc, lt, broll)
+            cap_y = 1330
         elif kind == "app":
             scene_app(frame, sc, lt, groups)
-            cap_y = 1620
+            cap_y = 1420
         elif kind in ("quiz", "count", "reveal"):
             scene_quiz(frame, sc["quiz"], lt, "ask" if kind == "quiz" else kind, sc["dur"])
-            cap_y = None if kind == "count" else 1560
+            cap_y = None if kind == "count" else 1380
         elif kind == "cta":
             scene_cta(frame, sc, lt)
             cap_y = 640
@@ -377,6 +439,8 @@ def render(scenes, words, total, out_path, audio_path, seed=0):
         d.rectangle([0, 0, W, 14], fill=(0, 0, 0))
         d.rectangle([0, 0, int(W * now / total), 14], fill=YELLOW)
         proc.stdin.write(frame.tobytes())
+    if reader:
+        reader.close()
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg falló")

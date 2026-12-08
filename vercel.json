@@ -30,7 +30,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "marketing-state": false
+      "marketing-state": false,
+      "marketing-previews": false
     }
   }
 }

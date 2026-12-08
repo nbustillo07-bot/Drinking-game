@@ -7,3 +7,4 @@ www
 marketing/out/
 marketing/.env
 __pycache__/
+marketing/.broll/

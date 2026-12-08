@@ -5,7 +5,7 @@ name: TikTok diario
 
 on:
   schedule:
-    - cron: "0 12 * * *"   # 9:00 de Argentina, todos los días
+    - cron: "0 11 * * *"   # 8:00 de Argentina (GitHub suele atrasarse); los 5 salen a las 11, 14, 17, 20 y 23
   workflow_dispatch:
     inputs:
       count:
@@ -15,8 +15,17 @@ on:
         description: "Dejar como borrador en Buffer (true/false)"
         default: "false"
       now:
-        description: "Publicar ya, sin esperar el horario de la cola (true/false)"
+        description: "Publicar ya, sin esperar el horario (true/false)"
         default: "false"
+      preview:
+        description: "Solo generar estos guiones (ids separados por coma) sin publicar, para revisarlos"
+        default: ""
+      id:
+        description: "Publicar este guion puntual (id) en vez del siguiente de la lista"
+        default: ""
+      voices:
+        description: "Con preview: probar estas voces (voz@velocidad@tono, separadas por coma)"
+        default: ""
 
 permissions:
   contents: write
@@ -26,11 +35,13 @@ concurrency: tiktok
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
-      PER_DAY: ${{ vars.TIKTOK_PER_DAY || '2' }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PER_DAY: ${{ vars.TIKTOK_PER_DAY || '5' }}
     steps:
       - name: Ver si está configurado
         id: cfg
@@ -48,22 +59,46 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: marketing/requirements.txt
+      - name: Caché de clips de video
+        if: steps.cfg.outputs.ok == 'true'
+        uses: actions/cache@v4
+        with:
+          path: marketing/.broll
+          key: broll-${{ github.run_id }}
+          restore-keys: broll-
       - name: Instalar
         if: steps.cfg.outputs.ok == 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r marketing/requirements.txt
           python -m playwright install --with-deps chromium
+      - name: Muestras para revisar (sin publicar)
+        if: steps.cfg.outputs.ok == 'true' && github.event.inputs.preview != ''
+        run: |
+          mkdir -p /tmp/prev
+          VOICES="${{ github.event.inputs.voices }}"
+          if [ -n "$VOICES" ]; then
+            edge-tts --list-voices | grep -E "^es-|Multilingual" | tee /tmp/prev/voces.txt || true
+            python marketing/voice_samples.py "${{ github.event.inputs.preview }}" "$VOICES" /tmp/prev
+          else
+            for id in $(echo "${{ github.event.inputs.preview }}" | tr ',' ' '); do python marketing/make_video.py --id "$id"; done
+            for d in marketing/out/*/; do n=$(basename "$d"); cp "$d/video.mp4" "/tmp/prev/$n.mp4"; cp "$d/sheet.jpg" "/tmp/prev/$n.jpg"; done
+          fi
+          git config user.name "tiktok-bot"; git config user.email "tiktok-bot@users.noreply.github.com"
+          git checkout --orphan marketing-previews-tmp && git rm -rfq . && cp /tmp/prev/* .
+          git add $(ls *.mp4 *.mp3 *.jpg *.txt 2>/dev/null) && git commit -qm "Muestras" && git push -f origin HEAD:marketing-previews
       - name: Generar y subir a Buffer
-        if: steps.cfg.outputs.ok == 'true'
+        if: steps.cfg.outputs.ok == 'true' && github.event.inputs.preview == ''
         run: |
           N="${{ github.event.inputs.count }}"; N="${N:-$PER_DAY}"
           FLAGS=""
           [ "${{ github.event.inputs.draft }}" = "true" ] && FLAGS="--draft"
           [ "${{ github.event.inputs.now }}" = "true" ] && FLAGS="$FLAGS --now"
-          for i in $(seq 1 "$N"); do python marketing/make_video.py --publish $FLAGS; done
+          ID="${{ github.event.inputs.id }}"
+          if [ -n "$ID" ]; then python marketing/make_video.py --id "$ID" --publish $FLAGS; exit 0; fi
+          for i in $(seq 1 "$N"); do python marketing/make_video.py --publish --slot "$i" $FLAGS; done
       - name: Guardar qué videos salieron
-        if: always() && steps.cfg.outputs.ok == 'true'
+        if: always() && steps.cfg.outputs.ok == 'true' && github.event.inputs.preview == ''
         run: |
           cp marketing/content/state.json /tmp/state.json
           git config user.name "tiktok-bot"; git config user.email "tiktok-bot@users.noreply.github.com"
