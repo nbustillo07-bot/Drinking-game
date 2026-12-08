@@ -8,6 +8,88 @@
   ],
   "videos": [
     {
+      "id": "v3-story-invitar",
+      "tag": "Storytime",
+      "hook": "POV: dejás de tomar y tus amigos te dejan de invitar",
+      "say": "Dejaste de tomar. Y de a poco, tus amigos te dejaron de invitar.",
+      "emoji": "💔",
+      "broll": [
+        "friends party night",
+        "person alone room night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Primero los chistes. Que sos un amargo, que te volviste careta.",
+          "big": "AMARGO",
+          "emoji": "🙄",
+          "broll": [
+            "friends laughing bar",
+            "bar friends drinks"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Después armaban planes, y vos te enterabas por las historias.",
+          "big": "0 INVITACIONES",
+          "emoji": "📱",
+          "broll": [
+            "phone scrolling night",
+            "person alone couch night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Tres meses después: dormís bien, cero resaca, y ahorraste una banda de plata.",
+          "big": "3 MESES",
+          "emoji": "💸",
+          "broll": [
+            "morning run sunrise",
+            "man smiling morning"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Un viernes, a las tres de la mañana, te llama uno del grupo. Están varados y nadie puede manejar.",
+          "big": "3:00 AM",
+          "emoji": "📞",
+          "broll": [
+            "phone ringing night",
+            "empty street night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Adiviná a quién llamaron. Al amargo.",
+          "big": "AL AMARGO",
+          "emoji": "🚗",
+          "broll": [
+            "car driving night city",
+            "car headlights night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "¿Vos qué hacés? ¿Los vas a buscar o los dejás ahí? Seguinos, que se viene la parte dos.",
+          "big": "¿VAS O NO?",
+          "emoji": "👇",
+          "broll": [
+            "city night lights",
+            "night highway"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Los vas a buscar o los dejás ahí? Te leo 👇 Parte 2 mañana.",
+      "hashtags": [
+        "#storytime",
+        "#pov",
+        "#amigos",
+        "#sobrio",
+        "#argentina"
+      ]
+    },
+    {
       "id": "v3-story-llaves",
       "tag": "Storytime",
       "hook": "POV: tu amigo dice 'estoy bien, yo manejo'",

@@ -141,7 +141,7 @@ def build(video, ctas, engine="edge", voice=DEFAULT_VOICE):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.4", "-i", str(mp4), "-frames:v", "1",
                     str(out / "portada.jpg")], check=True)
     contact_sheet(mp4, total, out / "sheet.jpg")
-    cta = "" if "perfil" in video["caption"].lower() else " 👉 Probala gratis, link en el perfil."
+    cta = "" if video.get("no_cta") or "perfil" in video["caption"].lower() else " 👉 Probala gratis, link en el perfil."
     caption = f"{video['caption']}{cta} {' '.join(video['hashtags'][:5])}"
     (out / "caption.txt").write_text(caption + "\n")
     print(f"✓ {mp4} ({total:.1f} s, voz: {'/'.join(sorted(used))})")
