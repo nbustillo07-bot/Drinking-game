@@ -90,6 +90,77 @@
       ]
     },
     {
+      "id": "v3-story-invitar-2",
+      "tag": "Parte 2",
+      "hook": "Parte 2: los fuiste a buscar",
+      "say": "Parte dos. Los fuiste a buscar. Obvio.",
+      "emoji": "🚗",
+      "broll": [
+        "car driving night city",
+        "car headlights night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "En el auto nadie hablaba. El que más te decía amargo iba mirando por la ventana.",
+          "big": "SILENCIO",
+          "emoji": "🤐",
+          "broll": [
+            "car window night rain",
+            "city lights from car"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Cuando lo dejaste en la casa, te dijo algo que no esperabas.",
+          "big": "...",
+          "broll": [
+            "house door night",
+            "street lamp night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Perdón, boludo. Tenías razón.",
+          "big": "PERDÓN",
+          "emoji": "🫂",
+          "broll": [
+            "friends hug",
+            "two friends talking"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "La semana siguiente te escribe: quiero probar un mes sin tomar. ¿Me acompañás?",
+          "big": "1 MES",
+          "emoji": "📅",
+          "broll": [
+            "phone message",
+            "morning coffee kitchen"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "¿Vos lo perdonás, o le recordás todas las veces que te dijo careta? Te leo.",
+          "big": "¿LO PERDONÁS?",
+          "emoji": "👇",
+          "broll": [
+            "city night lights",
+            "sunrise city"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Lo perdonás o se lo recordás? 👇 La parte 1 está en el perfil.",
+      "hashtags": [
+        "#storytime",
+        "#parte2",
+        "#amigos",
+        "#sobrio",
+        "#argentina"
+      ]
+    },
+    {
       "id": "v3-story-llaves",
       "tag": "Storytime",
       "hook": "POV: tu amigo dice 'estoy bien, yo manejo'",
