@@ -1,0 +1,234 @@
+{
+  "done": [
+    {
+      "id": "pov-wrapped-01",
+      "date": "2026-12-06",
+      "buffer_post": "6b15c0dc584d9bf481f62b54"
+    },
+    {
+      "id": "dato-01-higado",
+      "date": "2026-12-06",
+      "buffer_post": "6b15c2810b3f568c37da910a"
+    },
+    {
+      "id": "dato-02-lata",
+      "date": "2026-12-06",
+      "buffer_post": "6b15c534e86a979a5a596308"
+    },
+    {
+      "id": "quiz-lata-vino-shot",
+      "date": "2026-12-06",
+      "buffer_post": "6b15c8b3e86a979a5a5b2525"
+    },
+    {
+      "id": "fernet-casero",
+      "date": "2026-12-07",
+      "buffer_post": "6b16ae26ade6f29473f9403c"
+    },
+    {
+      "id": "v3-cafe-mito",
+      "date": "2026-12-07",
+      "buffer_post": "6b171da5bafd59d948aa8ad9"
+    },
+    {
+      "id": "v3-timeline-noche",
+      "date": "2026-12-07",
+      "buffer_post": "6b1727a300d1a80d9d4f4d3d"
+    },
+    {
+      "id": "v3-story-llaves",
+      "date": "2026-12-07",
+      "buffer_post": "6b173aa603949e410af81344"
+    },
+    {
+      "id": "v3-story-invitar",
+      "date": "2026-12-08",
+      "buffer_post": "6b175326966eb50a7a25731b"
+    },
+    {
+      "id": "v3-yo-tomo-poco",
+      "date": "2026-12-08",
+      "buffer_post": "6b176d28ca111b1e8720f402"
+    },
+    {
+      "id": "v3-story-invitar-2",
+      "date": "2026-12-08",
+      "auto": true,
+      "buffer_post": "6b183ebafcf8dae6723ef2d7"
+    },
+    {
+      "id": "gen-tragos-00",
+      "date": "2026-12-08",
+      "auto": true,
+      "buffer_post": "6b183f0c5fd939255f03c08a"
+    },
+    {
+      "id": "v3-30-dias",
+      "date": "2026-12-08",
+      "auto": true,
+      "buffer_post": "6b183f4b645af0831893dbe1"
+    },
+    {
+      "id": "gen-tragos-01",
+      "date": "2026-12-08",
+      "auto": true,
+      "buffer_post": "6b183f97fcf8dae6723f8bae"
+    },
+    {
+      "id": "v3-una-y-me-voy",
+      "date": "2026-12-08",
+      "auto": true,
+      "buffer_post": "6b183fd3645af08318943491"
+    },
+    {
+      "id": "v3-salvar-vida",
+      "date": "2026-12-09",
+      "auto": true,
+      "buffer_post": "6b1954f6adeb549163f2d8f5"
+    },
+    {
+      "id": "v3-vino-sano",
+      "date": "2026-12-09",
+      "auto": true,
+      "buffer_post": "6b19552a40f0388af840f598"
+    },
+    {
+      "id": "gen-tragos-02",
+      "date": "2026-12-09",
+      "auto": true,
+      "buffer_post": "6b195573dbd5153a0d92e1a6"
+    },
+    {
+      "id": "v3-quiz-3-latas",
+      "date": "2026-12-09",
+      "auto": true,
+      "buffer_post": "6b1955a979afa38de30b5d0c"
+    },
+    {
+      "id": "v3-solo-findes",
+      "date": "2026-12-09",
+      "auto": true,
+      "buffer_post": "6b1955df40f0388af84189b9"
+    },
+    {
+      "id": "v3-calorias",
+      "date": "2026-12-10",
+      "auto": true,
+      "buffer_post": "6b19f932e63d8e6a1bd09b23"
+    },
+    {
+      "id": "gen-tragos-03",
+      "date": "2026-12-10",
+      "auto": true,
+      "buffer_post": "6b19f96bd456f1c6e6308ee9"
+    },
+    {
+      "id": "v3-energizante",
+      "date": "2026-12-10",
+      "auto": true,
+      "buffer_post": "6b19f99ae63d8e6a1bd0b12a"
+    },
+    {
+      "id": "v3-dormir",
+      "date": "2026-12-10",
+      "auto": true,
+      "buffer_post": "6b19f9c798a36609c6d02241"
+    },
+    {
+      "id": "v3-red-flags",
+      "date": "2026-12-10",
+      "auto": true,
+      "buffer_post": "6b19f9eee63d8e6a1bd0e512"
+    },
+    {
+      "id": "gen-tragos-04",
+      "date": "2026-12-10",
+      "auto": true,
+      "buffer_post": "6b1aea30d837fce5e6919d3e"
+    },
+    {
+      "id": "v3-plata",
+      "date": "2026-12-10",
+      "auto": true,
+      "buffer_post": "6b1aea5d34b6bb48745d1698"
+    },
+    {
+      "id": "v3-quiz-mujeres",
+      "date": "2026-12-10",
+      "auto": true,
+      "buffer_post": "6b1aea8e893872aee38f2a74"
+    },
+    {
+      "id": "v3-cancer",
+      "date": "2026-12-10",
+      "auto": true,
+      "buffer_post": "6b1aeabb357d552c98dc2d6c"
+    },
+    {
+      "id": "gen-tragos-05",
+      "date": "2026-12-10",
+      "auto": true,
+      "buffer_post": "6b1aeaf6d837fce5e691dc4a"
+    },
+    {
+      "id": "v3-conductor",
+      "date": "2026-12-11",
+      "auto": true,
+      "buffer_post": "6b1b6f7fac1d802c2becfaf5"
+    },
+    {
+      "id": "v3-vomitar",
+      "date": "2026-12-11",
+      "auto": true,
+      "buffer_post": "6b1b6fb3898034b452324aa2"
+    },
+    {
+      "id": "v3-comer-antes",
+      "date": "2026-12-11",
+      "auto": true,
+      "buffer_post": "6b1b6feaa46e408d209dbcba"
+    },
+    {
+      "id": "gen-tragos-06",
+      "date": "2026-12-11",
+      "auto": true,
+      "buffer_post": "6b1b70388c76380bddaa210b"
+    },
+    {
+      "id": "v3-agua",
+      "date": "2026-12-11",
+      "auto": true,
+      "buffer_post": "6b1b706a9b8eb9c2dd10c22c"
+    },
+    {
+      "id": "v3-resaca-25",
+      "date": "2026-12-12",
+      "auto": true,
+      "buffer_post": "6b1cbf4a6424bceeb2f5776b"
+    },
+    {
+      "id": "v3-shots",
+      "date": "2026-12-12",
+      "auto": true,
+      "buffer_post": "6b1cbf80bc9ba00e32447a4c"
+    },
+    {
+      "id": "gen-tragos-07",
+      "date": "2026-12-12",
+      "auto": true,
+      "buffer_post": "6b1cbfd36424bceeb2f5abee"
+    },
+    {
+      "id": "v3-cuantos-de-verdad",
+      "date": "2026-12-12",
+      "auto": true,
+      "buffer_post": "6b1cc0116424bceeb2f5b9e7"
+    },
+    {
+      "id": "v3-ayuda-141",
+      "date": "2026-12-12",
+      "auto": true,
+      "buffer_post": "6b1cc035669944ad5fb07972"
+    }
+  ]
+}
