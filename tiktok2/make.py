@@ -73,13 +73,13 @@ def build(v, people):
 
 
 def due_for(slot):
-    """Horario del slot de hoy en Argentina (UTC-3); si ya pasó, en unos minutos."""
+    """Horario del slot de hoy en Argentina (UTC-3); si ya pasó, una hora después del anterior."""
     now = dt.datetime.now(dt.timezone.utc)
     art = now - dt.timedelta(hours=3)
     due = dt.datetime(art.year, art.month, art.day, SLOTS[(slot - 1) % len(SLOTS)], tzinfo=dt.timezone.utc)
     due += dt.timedelta(hours=3)
     if due < now + dt.timedelta(minutes=15):
-        due = now + dt.timedelta(minutes=15 + 20 * slot)
+        due = now + dt.timedelta(minutes=15 + 60 * slot)  # separados, no todos juntos
     return due.strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
