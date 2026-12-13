@@ -19,4 +19,5 @@ python tiktok2/make.py --preview 6
 ```
 
 Publicación: `.github/workflows/tiktok2.yml`, 5 por día (10, 13, 16, 19 y 22 h). Solo publica en el canal
-de Buffer que diga la variable `TIKTOK2_CHANNEL`; si falta, no hace nada.
+de Buffer que diga la variable `TIKTOK2_CHANNEL`, con la clave del secreto `BUFFER2_API_KEY` (la cuenta de
+Buffer de la cuenta 2, separada de la de la cuenta 1); si falta alguno, no hace nada.

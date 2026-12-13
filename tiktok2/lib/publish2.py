@@ -4,7 +4,7 @@ Usa las mismas funciones que marketing/publish.py, pero NUNCA elige "el primer c
 TikTok": si no sabe cuál es la cuenta 2, no publica. Así no se cruza con la cuenta 1.
 
   TIKTOK2_CHANNEL  -> id del canal en Buffer, o el nombre de la cuenta (ej. "drinkingwrapped2")
-  BUFFER_API_KEY   -> la misma de la cuenta 1
+  BUFFER_API_KEY   -> la clave de la cuenta de Buffer de la cuenta 2 (en GitHub: secreto BUFFER2_API_KEY)
 
   python tiktok2/lib/publish2.py --channels      # lista los canales conectados en Buffer
 """
