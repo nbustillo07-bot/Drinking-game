@@ -1,7 +1,7 @@
 # Cuenta 2 de TikTok: genera videos (chat del grupo, resumen del año, nota del celu) y los
 # deja programados en Buffer, SOLO en el canal de la cuenta 2. No hace nada hasta que existan
 # el secreto BUFFER2_API_KEY (clave de la cuenta de Buffer de la cuenta 2) y la variable
-# TIKTOK2_CHANNEL (nombre o id del canal en Buffer).
+# TIKTOK2_CHANNEL (nombre o id del canal en Buffer; por defecto, el de thedrinkingapp8).
 name: TikTok cuenta 2
 
 on:
@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 60
     env:
       BUFFER_API_KEY: ${{ secrets.BUFFER2_API_KEY }}
-      TIKTOK2_CHANNEL: ${{ vars.TIKTOK2_CHANNEL }}
+      TIKTOK2_CHANNEL: ${{ vars.TIKTOK2_CHANNEL || '6b1e0be7ce80d47a49959b66' }}  # thedrinkingapp8 en Buffer
       PER_DAY: ${{ vars.TIKTOK2_PER_DAY || '5' }}
     steps:
       - name: Ver si está configurado
@@ -43,7 +43,7 @@ jobs:
       - name: Traer qué videos ya salieron (rama tiktok2-state)
         if: steps.cfg.outputs.ok == 'true' || github.event.inputs.preview != ''
         run: |
-          git fetch origin tiktok2-state && git show origin/tiktok2-state:state.json > tiktok2/content/state.json || echo '{"done": []}' > tiktok2/content/state.json
+          git fetch origin tiktok2-state && git show FETCH_HEAD:state.json > tiktok2/content/state.json || echo '{"done": []}' > tiktok2/content/state.json
       - name: Instalar
         if: steps.cfg.outputs.ok == 'true' || github.event.inputs.preview != ''
         run: |
