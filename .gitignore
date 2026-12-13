@@ -8,3 +8,5 @@ marketing/out/
 marketing/.env
 __pycache__/
 marketing/.broll/
+tiktok2/out/
+tiktok2/content/state.json
