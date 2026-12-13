@@ -1,259 +1,447 @@
 {
- "videos": [
-  {
-   "id": "wr-el-colo",
-   "hook": "salió el wrapped de tragos del grupo y el colo no está bien 💀",
-   "slides": [
+  "videos": [
     {
-     "label": "el colo tomó en 2026",
-     "big": "96 tragos",
-     "sub": "y juró que eran \"como 40\""
+      "id": "wr-el-colo",
+      "hook": "salió el wrapped de tragos del grupo y el colo no está bien 💀",
+      "slides": [
+        {
+          "label": "el colo tomó en 2026",
+          "big": "96 tragos",
+          "sub": "y juró que eran \"como 40\""
+        },
+        {
+          "label": "su trago del año",
+          "big": "fernet",
+          "sub": "41 veces. el segundo fue agua (3)",
+          "count": false
+        },
+        {
+          "label": "su día favorito",
+          "big": "martes",
+          "sub": "nadie sabe por qué",
+          "count": false
+        },
+        {
+          "label": "frase más repetida",
+          "big": "\"la última\"",
+          "sub": "nunca fue la última",
+          "count": false
+        },
+        {
+          "label": "racha sin tomar",
+          "big": "2 días",
+          "sub": "(estaba con gripe)"
+        }
+      ],
+      "caption": "todos tenemos un Colo 💀 ¿cuántos tragos te da a vos el año?",
+      "hashtags": [
+        "#wrapped",
+        "#resumendelaño",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ]
     },
     {
-     "label": "su trago del año",
-     "big": "fernet",
-     "sub": "41 veces. el segundo fue agua (3)",
-     "count": false
+      "id": "wr-ingenieria",
+      "hook": "mi wrapped de tragos estudiando ingeniería 🤓",
+      "slides": [
+        {
+          "label": "previas en época de finales",
+          "big": "0",
+          "sub": "cero. ni una."
+        },
+        {
+          "label": "festejos post final",
+          "big": "9",
+          "sub": "uno por materia aprobada 🎉"
+        },
+        {
+          "label": "festejo cuando aprobé análisis",
+          "big": "épico",
+          "sub": "hay fotos, no las voy a mostrar",
+          "count": false
+        },
+        {
+          "label": "mes más fiestero",
+          "big": "diciembre",
+          "sub": "terminan las cursadas, arranca la vida",
+          "count": false
+        },
+        {
+          "label": "después del último final",
+          "big": "3 días",
+          "sub": "de festejo seguidos"
+        }
+      ],
+      "end_label": "¿y tu carrera?",
+      "caption": "estudiar ingeniería es aguantar 4 meses para festejar 4 días 🎉 ¿qué estudiás vos?",
+      "hashtags": [
+        "#ingenieria",
+        "#facultad",
+        "#finales",
+        "#wrapped",
+        "#estudiantes"
+      ]
     },
     {
-     "label": "su día favorito",
-     "big": "martes",
-     "sub": "nadie sabe por qué",
-     "count": false
+      "id": "wr-mi-2026",
+      "hook": "POV: hiciste tu wrapped de tragos y te expuso",
+      "slides": [
+        {
+          "label": "tragos en todo el año",
+          "big": "84",
+          "sub": "yo hubiera dicho 30"
+        },
+        {
+          "label": "tu trago del año",
+          "big": "birra",
+          "sub": "37 veces",
+          "count": false
+        },
+        {
+          "label": "mes más movido",
+          "big": "diciembre",
+          "sub": "fiestas, recibidas y \"un martes\"",
+          "count": false
+        },
+        {
+          "label": "hora del primero (promedio)",
+          "big": "23:40",
+          "sub": "puntual como nunca en la vida",
+          "count": false
+        },
+        {
+          "label": "lugar donde más tomé",
+          "big": "lo de mati",
+          "sub": "14 previas, perdón a su vieja",
+          "count": false
+        }
+      ],
+      "caption": "lo peor es que es todo verdad 📊 ¿te animás a hacer el tuyo?",
+      "hashtags": [
+        "#wrapped",
+        "#resumendelaño",
+        "#2026",
+        "#humor",
+        "#argentina"
+      ]
     },
     {
-     "label": "frase más repetida",
-     "big": "\"la última\"",
-     "sub": "nunca fue la última",
-     "count": false
+      "id": "wr-previa-grupo",
+      "hook": "el wrapped de la previa de mi grupo de amigos",
+      "slides": [
+        {
+          "label": "previas en el año",
+          "big": "47",
+          "sub": "casi una por semana"
+        },
+        {
+          "label": "lugar más repetido",
+          "big": "lo de mati",
+          "sub": "perdón a la mamá de mati",
+          "count": false
+        },
+        {
+          "label": "el que más tomó",
+          "big": "el colo",
+          "sub": "nadie se sorprendió",
+          "count": false
+        },
+        {
+          "label": "el que menos",
+          "big": "juli",
+          "sub": "y es la que más se divierte",
+          "count": false
+        },
+        {
+          "label": "veces que alguien dijo \"una y nos vamos\"",
+          "big": "47",
+          "sub": "nos fuimos 0 veces"
+        }
+      ],
+      "caption": "47 previas y nunca nos fuimos temprano 🫠 ¿cuántas hicieron ustedes?",
+      "hashtags": [
+        "#previa",
+        "#amigos",
+        "#wrapped",
+        "#humor",
+        "#argentina"
+      ]
     },
     {
-     "label": "racha sin tomar",
-     "big": "2 días",
-     "sub": "(estaba con gripe)"
+      "id": "wr-verano",
+      "hook": "el resumen de mi verano según la app de tragos",
+      "slides": [
+        {
+          "label": "días de verano",
+          "big": "90",
+          "sub": "de diciembre a marzo"
+        },
+        {
+          "label": "previas",
+          "big": "26",
+          "sub": "y 2 casamientos"
+        },
+        {
+          "label": "trago del verano",
+          "big": "fernet",
+          "sub": "con mucho hielo",
+          "count": false
+        },
+        {
+          "label": "after más largo",
+          "big": "9:40 am",
+          "sub": "con desayuno incluido ☕",
+          "count": false
+        },
+        {
+          "label": "lugar favorito",
+          "big": "la playa",
+          "sub": "al atardecer, obvio",
+          "count": false
+        }
+      ],
+      "end_label": "¿y tu verano?",
+      "caption": "el verano en números 🌞 ¿cuántas previas hiciste vos?",
+      "hashtags": [
+        "#verano",
+        "#vacaciones",
+        "#wrapped",
+        "#amigos",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "wr-pareja",
+      "hook": "mi novia y yo comparamos el wrapped de tragos 😳",
+      "slides": [
+        {
+          "label": "ella dijo que tomaba",
+          "big": "\"poco\"",
+          "sub": "",
+          "count": false
+        },
+        {
+          "label": "ella tomó",
+          "big": "71",
+          "sub": "en el año"
+        },
+        {
+          "label": "yo dije que tomaba",
+          "big": "\"normal\"",
+          "sub": "",
+          "count": false
+        },
+        {
+          "label": "yo tomé",
+          "big": "69",
+          "sub": "le gané por 2"
+        },
+        {
+          "label": "lo que más tomamos juntos",
+          "big": "vino",
+          "sub": "los domingos con pastas",
+          "count": false
+        }
+      ],
+      "end_label": "¿y ustedes?",
+      "caption": "en esta casa se discute con datos 📊 etiquetá a tu pareja",
+      "hashtags": [
+        "#parejas",
+        "#novios",
+        "#wrapped",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "wr-tomi-agua",
+      "hook": "el wrapped de tragos de mi amigo que nunca toma 💧",
+      "slides": [
+        {
+          "label": "tomi tomó en 2026",
+          "big": "184 aguas",
+          "sub": "es el remis oficial del grupo"
+        },
+        {
+          "label": "su trago del año",
+          "big": "agua con gas",
+          "sub": "\"para variar\"",
+          "count": false
+        },
+        {
+          "label": "previas a las que fue",
+          "big": "52",
+          "sub": "no faltó a ninguna"
+        },
+        {
+          "label": "amigos que llevó a casa",
+          "big": "141",
+          "sub": "leyenda"
+        },
+        {
+          "label": "su título del año",
+          "big": "MVP",
+          "sub": "sin él no volvía nadie",
+          "count": false
+        }
+      ],
+      "caption": "un aplauso para el amigo que maneja 👏 etiquetalo",
+      "hashtags": [
+        "#wrapped",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#resumendelaño"
+      ]
+    },
+    {
+      "id": "wr-diciembre",
+      "hook": "lo que dice la app de mi diciembre (todavía no terminó)",
+      "slides": [
+        {
+          "label": "despedidas de año",
+          "big": "9",
+          "sub": "facu, gym, inglés, el grupo del colegio..."
+        },
+        {
+          "label": "brindis",
+          "big": "47",
+          "sub": "y faltan las fiestas"
+        },
+        {
+          "label": "trago del mes",
+          "big": "sidra",
+          "sub": "diciembre no perdona",
+          "count": false
+        },
+        {
+          "label": "días libres",
+          "big": "2",
+          "sub": "uno lo usé para dormir"
+        }
+      ],
+      "caption": "diciembre en argentina es otra cosa 🎄 ¿cuántas despedidas llevás?",
+      "hashtags": [
+        "#diciembre",
+        "#fiestas",
+        "#humor",
+        "#argentina",
+        "#despedida"
+      ]
+    },
+    {
+      "id": "wr-grupo-premios",
+      "hook": "los premios del año de mi grupo según la app 🏆",
+      "slides": [
+        {
+          "label": "el que más previas organizó",
+          "big": "Caro",
+          "sub": "12 en su casa. perdón vecinos",
+          "count": false
+        },
+        {
+          "label": "el que más dijo \"la última\"",
+          "big": "Colo",
+          "sub": "lo dijo 63 veces",
+          "count": false
+        },
+        {
+          "label": "el que siempre manejó",
+          "big": "Tomi",
+          "sub": "un santo",
+          "count": false
+        },
+        {
+          "label": "el más puntual",
+          "big": "nadie",
+          "sub": "empate en 40 minutos tarde",
+          "count": false
+        }
+      ],
+      "caption": "¿qué premio te toca a vos en tu grupo? 🏆",
+      "hashtags": [
+        "#premios",
+        "#amigos",
+        "#grupodeamigos",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "wr-findeslargos",
+      "hook": "mis findes largos del año en la app",
+      "slides": [
+        {
+          "label": "findes largos en 2026",
+          "big": "14",
+          "sub": "y los usé todos bien"
+        },
+        {
+          "label": "el mejor",
+          "big": "carnaval",
+          "sub": "4 días, 0 fotos buenas",
+          "count": false
+        },
+        {
+          "label": "trago estrella",
+          "big": "cerveza",
+          "sub": "tirada, siempre",
+          "count": false
+        },
+        {
+          "label": "lugar más repetido",
+          "big": "la costa",
+          "sub": "6 veces, nunca me cansa",
+          "count": false
+        }
+      ],
+      "caption": "los findes largos son sagrados 🙏 ¿cuál fue tu mejor?",
+      "hashtags": [
+        "#findelargo",
+        "#verano",
+        "#humor",
+        "#argentina",
+        "#amigos"
+      ]
+    },
+    {
+      "id": "wr-primer-ano",
+      "hook": "mi primer año usando la app de tragos, resumido",
+      "slides": [
+        {
+          "label": "días que anoté algo",
+          "big": "71",
+          "sub": "los otros 294 fui un santo"
+        },
+        {
+          "label": "con quién más brindé",
+          "big": "Juli",
+          "sub": "28 veces",
+          "count": false
+        },
+        {
+          "label": "mes más tranquilo",
+          "big": "junio",
+          "sub": "finales. no pregunten",
+          "count": false
+        },
+        {
+          "label": "mes más movido",
+          "big": "diciembre",
+          "sub": "y todavía no terminó",
+          "count": false
+        }
+      ],
+      "caption": "el resumen del año que no sabías que necesitabas 📊",
+      "hashtags": [
+        "#wrapped",
+        "#resumendelaño",
+        "#humor",
+        "#argentina",
+        "#app"
+      ]
     }
-   ],
-   "caption": "todos tenemos un Colo 💀 ¿cuántos tragos te da a vos el año?",
-   "hashtags": [
-    "#wrapped",
-    "#resumendelaño",
-    "#amigos",
-    "#humor",
-    "#argentina"
-   ]
-  },
-  {
-   "id": "wr-ingenieria",
-   "hook": "mi wrapped de tragos estudiando ingeniería 🤓",
-   "slides": [
-    {
-     "label": "previas en época de finales",
-     "big": "0",
-     "sub": "cero. ni una."
-    },
-    {
-     "label": "festejos post final",
-     "big": "9",
-     "sub": "uno por materia aprobada 🎉"
-    },
-    {
-     "label": "festejo cuando aprobé análisis",
-     "big": "épico",
-     "sub": "hay fotos, no las voy a mostrar",
-     "count": false
-    },
-    {
-     "label": "mes más fiestero",
-     "big": "diciembre",
-     "sub": "terminan las cursadas, arranca la vida",
-     "count": false
-    },
-    {
-     "label": "después del último final",
-     "big": "3 días",
-     "sub": "de festejo seguidos"
-    }
-   ],
-   "end_label": "¿y tu carrera?",
-   "caption": "estudiar ingeniería es aguantar 4 meses para festejar 4 días 🎉 ¿qué estudiás vos?",
-   "hashtags": [
-    "#ingenieria",
-    "#facultad",
-    "#finales",
-    "#wrapped",
-    "#estudiantes"
-   ]
-  },
-  {
-   "id": "wr-mi-2026",
-   "hook": "POV: hiciste tu wrapped de tragos y te expuso",
-   "slides": [
-    {
-     "label": "tragos en todo el año",
-     "big": "84",
-     "sub": "yo hubiera dicho 30"
-    },
-    {
-     "label": "tu trago del año",
-     "big": "birra",
-     "sub": "37 veces",
-     "count": false
-    },
-    {
-     "label": "mes más movido",
-     "big": "diciembre",
-     "sub": "fiestas, recibidas y \"un martes\"",
-     "count": false
-    },
-    {
-     "label": "hora del primero (promedio)",
-     "big": "23:40",
-     "sub": "puntual como nunca en la vida",
-     "count": false
-    },
-    {
-     "label": "lugar donde más tomé",
-     "big": "lo de mati",
-     "sub": "14 previas, perdón a su vieja",
-     "count": false
-    }
-   ],
-   "caption": "lo peor es que es todo verdad 📊 ¿te animás a hacer el tuyo?",
-   "hashtags": [
-    "#wrapped",
-    "#resumendelaño",
-    "#2026",
-    "#humor",
-    "#argentina"
-   ]
-  },
-  {
-   "id": "wr-previa-grupo",
-   "hook": "el wrapped de la previa de mi grupo de amigos",
-   "slides": [
-    {
-     "label": "previas en el año",
-     "big": "47",
-     "sub": "casi una por semana"
-    },
-    {
-     "label": "lugar más repetido",
-     "big": "lo de mati",
-     "sub": "perdón a la mamá de mati",
-     "count": false
-    },
-    {
-     "label": "el que más tomó",
-     "big": "el colo",
-     "sub": "nadie se sorprendió",
-     "count": false
-    },
-    {
-     "label": "el que menos",
-     "big": "juli",
-     "sub": "y es la que más se divierte",
-     "count": false
-    },
-    {
-     "label": "veces que alguien dijo \"una y nos vamos\"",
-     "big": "47",
-     "sub": "nos fuimos 0 veces"
-    }
-   ],
-   "caption": "47 previas y nunca nos fuimos temprano 🫠 ¿cuántas hicieron ustedes?",
-   "hashtags": [
-    "#previa",
-    "#amigos",
-    "#wrapped",
-    "#humor",
-    "#argentina"
-   ]
-  },
-  {
-   "id": "wr-verano",
-   "hook": "el resumen de mi verano según la app de tragos",
-   "slides": [
-    {
-     "label": "días de verano",
-     "big": "90",
-     "sub": "de diciembre a marzo"
-    },
-    {
-     "label": "previas",
-     "big": "26",
-     "sub": "y 2 casamientos"
-    },
-    {
-     "label": "trago del verano",
-     "big": "fernet",
-     "sub": "con mucho hielo",
-     "count": false
-    },
-    {
-     "label": "after más largo",
-     "big": "9:40 am",
-     "sub": "con desayuno incluido ☕",
-     "count": false
-    },
-    {
-     "label": "lugar favorito",
-     "big": "la playa",
-     "sub": "al atardecer, obvio",
-     "count": false
-    }
-   ],
-   "end_label": "¿y tu verano?",
-   "caption": "el verano en números 🌞 ¿cuántas previas hiciste vos?",
-   "hashtags": [
-    "#verano",
-    "#vacaciones",
-    "#wrapped",
-    "#amigos",
-    "#argentina"
-   ]
-  },
-  {
-   "id": "wr-pareja",
-   "hook": "mi novia y yo comparamos el wrapped de tragos 😳",
-   "slides": [
-    {
-     "label": "ella dijo que tomaba",
-     "big": "\"poco\"",
-     "sub": "",
-     "count": false
-    },
-    {
-     "label": "ella tomó",
-     "big": "71",
-     "sub": "en el año"
-    },
-    {
-     "label": "yo dije que tomaba",
-     "big": "\"normal\"",
-     "sub": "",
-     "count": false
-    },
-    {
-     "label": "yo tomé",
-     "big": "69",
-     "sub": "le gané por 2"
-    },
-    {
-     "label": "lo que más tomamos juntos",
-     "big": "vino",
-     "sub": "los domingos con pastas",
-     "count": false
-    }
-   ],
-   "end_label": "¿y ustedes?",
-   "caption": "en esta casa se discute con datos 📊 etiquetá a tu pareja",
-   "hashtags": [
-    "#parejas",
-    "#novios",
-    "#wrapped",
-    "#humor",
-    "#argentina"
-   ]
-  }
- ]
+  ]
 }

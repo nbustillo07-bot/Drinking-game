@@ -1,475 +1,746 @@
 {
- "people": {
-  "yo": {
-   "name": "Vos"
-  },
-  "colo": {
-   "name": "Colo"
-  },
-  "juli": {
-   "name": "Juli"
-  },
-  "mati": {
-   "name": "Mati"
-  },
-  "caro": {
-   "name": "Caro"
-  },
-  "tomi": {
-   "name": "Tomi"
-  }
- },
- "chats": [
-  {
-   "id": "chat-tome-dos",
-   "group": "Los de siempre 🍻",
-   "me": "yo",
-   "hook": "el grupo el domingo a las 11 am 💀",
-   "messages": [
-    {
-     "from": "colo",
-     "text": "che anoche re tranqui eh, tomé dos y me fui"
+  "people": {
+    "yo": {
+      "name": "Vos"
     },
-    {
-     "from": "juli",
-     "text": "dos?? te vi bailando arriba del sillón"
+    "colo": {
+      "name": "Colo"
     },
-    {
-     "from": "colo",
-     "text": "estaba probando si aguantaba"
+    "juli": {
+      "name": "Juli"
     },
-    {
-     "type": "react",
-     "emoji": "💀"
+    "mati": {
+      "name": "Mati"
     },
-    {
-     "from": "yo",
-     "text": "lo tengo anotado eh"
+    "caro": {
+      "name": "Caro"
     },
-    {
-     "from": "yo",
-     "type": "card",
-     "title": "Colo · sábado",
-     "big": "4 TRAGOS",
-     "sub": "el primero a las 23:10 🍺"
+    "tomi": {
+      "name": "Tomi"
     },
-    {
-     "from": "colo",
-     "text": "QUIÉN TE DIO PERMISO"
-    },
-    {
-     "from": "yo",
-     "text": "vos me dijiste \"anotá todo que yo no me acuerdo\""
-    },
-    {
-     "type": "system",
-     "text": "Colo salió del grupo"
+    "mama": {
+      "name": "Mamá"
     }
-   ],
-   "caption": "todos tenemos un amigo que \"tomó dos\" 😭 etiquetalo",
-   "hashtags": [
-    "#amigos",
-    "#previa",
-    "#humor",
-    "#argentina",
-    "#grupodeamigos"
-   ]
   },
-  {
-   "id": "chat-la-cuenta",
-   "group": "Cumple de Caro 🎂",
-   "me": "yo",
-   "hook": "POV: llega la cuenta y nadie tomó nada",
-   "messages": [
+  "chats": [
     {
-     "from": "caro",
-     "text": "bueno la cuenta: 84 lucas, somos 6, 14 cada uno"
+      "id": "chat-tome-dos",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "el grupo el domingo a las 11 am 💀",
+      "messages": [
+        {
+          "from": "colo",
+          "text": "che anoche re tranqui eh, tomé dos y me fui"
+        },
+        {
+          "from": "juli",
+          "text": "dos?? te vi bailando arriba del sillón"
+        },
+        {
+          "from": "colo",
+          "text": "estaba probando si aguantaba"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "yo",
+          "text": "lo tengo anotado eh"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Colo · sábado",
+          "big": "4 TRAGOS",
+          "sub": "el primero a las 23:10 🍺"
+        },
+        {
+          "from": "colo",
+          "text": "QUIÉN TE DIO PERMISO"
+        },
+        {
+          "from": "yo",
+          "text": "vos me dijiste \"anotá todo que yo no me acuerdo\""
+        },
+        {
+          "type": "system",
+          "text": "Colo salió del grupo"
+        }
+      ],
+      "caption": "todos tenemos un amigo que \"tomó dos\" 😭 etiquetalo",
+      "hashtags": [
+        "#amigos",
+        "#previa",
+        "#humor",
+        "#argentina",
+        "#grupodeamigos"
+      ]
     },
     {
-     "from": "mati",
-     "text": "pará yo tomé solo agua"
+      "id": "chat-la-cuenta",
+      "group": "Cumple de Caro 🎂",
+      "me": "yo",
+      "hook": "POV: llega la cuenta y nadie tomó nada",
+      "messages": [
+        {
+          "from": "caro",
+          "text": "bueno la cuenta: 84 lucas, somos 6, 14 cada uno"
+        },
+        {
+          "from": "mati",
+          "text": "pará yo tomé solo agua"
+        },
+        {
+          "from": "juli",
+          "text": "agua con hielo y limón en vaso de fernet?"
+        },
+        {
+          "type": "react",
+          "emoji": "😬"
+        },
+        {
+          "from": "mati",
+          "text": "era agua saborizada"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Mati · viernes",
+          "big": "3 FERNETS",
+          "sub": "y 1 agua, a las 3:40 🥤"
+        },
+        {
+          "from": "mati",
+          "text": "ves que el agua la tomé"
+        },
+        {
+          "from": "caro",
+          "text": "Mati 20, el resto 12"
+        },
+        {
+          "type": "react",
+          "emoji": "✅"
+        },
+        {
+          "from": "mati",
+          "text": "me siento perseguido"
+        }
+      ],
+      "caption": "dividir en partes iguales debería ser ilegal 💸 ¿quién es el Mati de tu grupo?",
+      "hashtags": [
+        "#amigos",
+        "#cumpleaños",
+        "#humor",
+        "#argentina",
+        "#lacuenta"
+      ]
     },
     {
-     "from": "juli",
-     "text": "agua con hielo y limón en vaso de fernet?"
+      "id": "chat-ranking",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "salió el ranking semanal del grupo y se pudrió todo",
+      "messages": [
+        {
+          "from": "juli",
+          "text": "chicos miren el ranking de esta semana jajaja"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Ranking semanal · 1°",
+          "big": "MATI",
+          "sub": "11 tragos en 3 salidas 🏆"
+        },
+        {
+          "from": "mati",
+          "text": "es un error del sistema"
+        },
+        {
+          "from": "juli",
+          "text": "el sistema sos vos"
+        },
+        {
+          "type": "react",
+          "emoji": "😂"
+        },
+        {
+          "from": "mati",
+          "text": "el miércoles fue un cumpleaños, no cuenta"
+        },
+        {
+          "from": "colo",
+          "text": "el jueves también era un cumpleaños?"
+        },
+        {
+          "from": "mati",
+          "text": "de un amigo de un amigo, sí"
+        },
+        {
+          "from": "caro",
+          "text": "Mati campeón invicto, no hay con qué darle"
+        },
+        {
+          "from": "mati",
+          "text": "el sábado defiendo el título 😈"
+        },
+        {
+          "type": "react",
+          "emoji": "🏆"
+        }
+      ],
+      "caption": "el ranking semanal es lo más competitivo de este grupo 🏆 ¿quién sale primero en el tuyo?",
+      "hashtags": [
+        "#amigos",
+        "#ranking",
+        "#humor",
+        "#argentina",
+        "#previa"
+      ]
     },
     {
-     "type": "react",
-     "emoji": "😬"
+      "id": "chat-hoy-tranqui",
+      "group": "Viernes 🔥",
+      "me": "yo",
+      "hook": "nadie:\nTomi cada viernes: \"hoy tranqui\"",
+      "messages": [
+        {
+          "from": "tomi",
+          "text": "hoy tranqui eh, mañana tengo partido"
+        },
+        {
+          "from": "caro",
+          "text": "lo mismo dijiste la semana pasada"
+        },
+        {
+          "from": "tomi",
+          "text": "y fui tranqui"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Tomi · viernes pasado",
+          "big": "4 TRAGOS",
+          "sub": "y volviste a las 4:12 🌙"
+        },
+        {
+          "from": "tomi",
+          "text": "eso es tranqui para un viernes"
+        },
+        {
+          "type": "react",
+          "emoji": "🤡"
+        },
+        {
+          "from": "juli",
+          "text": "y el partido?"
+        },
+        {
+          "from": "tomi",
+          "text": "perdimos 4 a 0 pero no fue mi culpa"
+        },
+        {
+          "from": "caro",
+          "text": "eras el arquero"
+        }
+      ],
+      "caption": "\"hoy tranqui\" la mentira más dicha de la historia 🤡",
+      "hashtags": [
+        "#viernes",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#futbol"
+      ]
     },
     {
-     "from": "mati",
-     "text": "era agua saborizada"
+      "id": "chat-donde-previa",
+      "group": "Sábado 🔥",
+      "me": "yo",
+      "hook": "el grupo intentando decidir dónde es la previa",
+      "messages": [
+        {
+          "from": "caro",
+          "text": "dónde es la previa hoy?"
+        },
+        {
+          "from": "colo",
+          "text": "en lo de mati"
+        },
+        {
+          "from": "mati",
+          "text": "otra vez en lo mío??"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Previa más repetida",
+          "big": "LO DE MATI",
+          "sub": "14 veces este año 🏠"
+        },
+        {
+          "from": "mati",
+          "text": "mi vieja encontró un limón en el lavarropas"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "juli",
+          "text": "bueno pero tenés el mejor parlante"
+        },
+        {
+          "from": "mati",
+          "text": "ok pero el hielo lo traen ustedes"
+        },
+        {
+          "type": "react",
+          "emoji": "✅"
+        }
+      ],
+      "caption": "siempre es en lo del mismo 🏠 ¿quién pone la casa en tu grupo?",
+      "hashtags": [
+        "#previa",
+        "#amigos",
+        "#sabado",
+        "#humor",
+        "#argentina"
+      ]
     },
     {
-     "from": "yo",
-     "type": "card",
-     "title": "Mati · viernes",
-     "big": "3 FERNETS",
-     "sub": "y 1 agua, a las 3:40 🥤"
+      "id": "chat-wrapped-grupo",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "salió el resumen del año del grupo y nadie está preparado",
+      "messages": [
+        {
+          "from": "juli",
+          "text": "AYUDA salió el wrapped del grupo"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Mes más movido del Colo",
+          "big": "MARZO",
+          "sub": "3 cumples, 1 despedida y \"un martes\""
+        },
+        {
+          "from": "colo",
+          "text": "qué pasó un martes"
+        },
+        {
+          "from": "caro",
+          "text": "vos sabrás 😶"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Previas del grupo en 2026",
+          "big": "47",
+          "sub": "la mejor: el cumple de Caro 🎉"
+        },
+        {
+          "type": "react",
+          "emoji": "🔥"
+        },
+        {
+          "from": "caro",
+          "text": "obvio que fue mi cumple"
+        },
+        {
+          "from": "mati",
+          "text": "47 y no me arrepiento de ninguna"
+        },
+        {
+          "from": "colo",
+          "text": "de la del martes un poco"
+        }
+      ],
+      "caption": "el wrapped pero de la previa 📊 ¿quién es el Colo de tu grupo?",
+      "hashtags": [
+        "#wrapped",
+        "#amigos",
+        "#resumendelaño",
+        "#humor",
+        "#argentina"
+      ]
     },
     {
-     "from": "mati",
-     "text": "ves que el agua la tomé"
+      "id": "chat-anotame",
+      "group": "Previa en lo de Mati 🏠",
+      "me": "yo",
+      "hook": "POV: tu amigo se quedó sin batería y te pide que le anotes todo",
+      "messages": [
+        {
+          "from": "colo",
+          "text": "me quedé sin batería, anotame vos los tragos"
+        },
+        {
+          "from": "yo",
+          "text": "dale cuántos llevás"
+        },
+        {
+          "from": "colo",
+          "text": "uno"
+        },
+        {
+          "from": "mati",
+          "text": "tres"
+        },
+        {
+          "from": "caro",
+          "text": "tres y medio, el medio es el que tiraste"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "colo",
+          "text": "ese no cuenta, fue un accidente"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Colo · hoy (lo anotó Vos)",
+          "big": "3 TRAGOS",
+          "sub": "+ 1 accidente en la alfombra de Mati"
+        },
+        {
+          "from": "mati",
+          "text": "la alfombra de mi vieja colo"
+        }
+      ],
+      "caption": "el que te deja anotando por él y después discute los números 😭",
+      "hashtags": [
+        "#previa",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#grupodeamigos"
+      ]
     },
     {
-     "from": "caro",
-     "text": "Mati 20, el resto 12"
+      "id": "chat-fotos",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "el domingo: \"alguien tiene fotos de anoche?\"",
+      "messages": [
+        {
+          "from": "colo",
+          "text": "alguien tiene fotos de anoche?"
+        },
+        {
+          "from": "juli",
+          "text": "para qué"
+        },
+        {
+          "from": "colo",
+          "text": "para subir al close friends"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Sábado · Colo",
+          "big": "4 LUGARES",
+          "sub": "previa, bar, boliche y un pancho a las 5:40 🌭"
+        },
+        {
+          "from": "colo",
+          "text": "el pancho fue lo mejor de la noche"
+        },
+        {
+          "from": "caro",
+          "text": "le pusiste salsa de todo y le sacaste 14 fotos"
+        },
+        {
+          "type": "react",
+          "emoji": "😂"
+        },
+        {
+          "from": "colo",
+          "text": "se merecía una sesión de fotos"
+        }
+      ],
+      "caption": "la mejor parte de la noche siempre es el pancho de las 5 am 🌭",
+      "hashtags": [
+        "#sabado",
+        "#boliche",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ]
     },
     {
-     "type": "react",
-     "emoji": "✅"
+      "id": "chat-quien-maneja",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "el grupo decidiendo quién maneja el sábado 🚗",
+      "messages": [
+        {
+          "from": "mati",
+          "text": "bueno quién maneja el sábado"
+        },
+        {
+          "from": "colo",
+          "text": "yo manejé en 2019"
+        },
+        {
+          "from": "juli",
+          "text": "eso no cuenta colo"
+        },
+        {
+          "from": "tomi",
+          "text": "yo puedo, total no tomo"
+        },
+        {
+          "type": "react",
+          "emoji": "😳"
+        },
+        {
+          "from": "yo",
+          "text": "tomi la app dice otra cosa"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Tomi · último sábado",
+          "big": "0 TRAGOS",
+          "sub": "agua, agua y agua 💧"
+        },
+        {
+          "from": "caro",
+          "text": "ah no, es verdad. ídolo"
+        },
+        {
+          "from": "colo",
+          "text": "tomi presidente"
+        },
+        {
+          "type": "system",
+          "text": "Tomi cambió el nombre del grupo a \"Remis Tomi 🚗\""
+        }
+      ],
+      "caption": "siempre hay uno que lleva a todos 🙌 etiquetá a tu Tomi",
+      "hashtags": [
+        "#amigos",
+        "#sabado",
+        "#humor",
+        "#argentina",
+        "#grupodeamigos"
+      ]
     },
     {
-     "from": "mati",
-     "text": "me siento perseguido"
+      "id": "chat-asado-domingo",
+      "group": "Asado domingo 🔥",
+      "me": "yo",
+      "hook": "armando el asado del domingo con el grupo",
+      "messages": [
+        {
+          "from": "juli",
+          "text": "asado el domingo en lo de caro?"
+        },
+        {
+          "from": "caro",
+          "text": "dale pero alguien trae algo que no sea fernet"
+        },
+        {
+          "from": "colo",
+          "text": "traigo fernet"
+        },
+        {
+          "from": "caro",
+          "text": "colo"
+        },
+        {
+          "from": "colo",
+          "text": "y coca. ves que escucho"
+        },
+        {
+          "from": "yo",
+          "text": "el último asado se tomaron 3 de fernet y 0 de vino, lo tengo anotado"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Asado en lo de Caro",
+          "big": "3 FERNET",
+          "sub": "vino: sin abrir 🍷"
+        },
+        {
+          "from": "mati",
+          "text": "llevo vino y nadie lo toma de nuevo"
+        },
+        {
+          "type": "react",
+          "emoji": "😭"
+        }
+      ],
+      "caption": "el vino del asado siempre vuelve cerrado 😭",
+      "hashtags": [
+        "#asado",
+        "#domingo",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "chat-mama",
+      "group": "Mamá ❤️",
+      "me": "yo",
+      "hook": "mi vieja descubrió la app de tragos",
+      "messages": [
+        {
+          "from": "mama",
+          "text": "hijo me instalé esa app que dijiste"
+        },
+        {
+          "from": "yo",
+          "text": "jaja dale, cuál?"
+        },
+        {
+          "from": "mama",
+          "text": "la de anotar. anoté la copa de vino del cumple de la tía"
+        },
+        {
+          "from": "mama",
+          "type": "card",
+          "title": "Mamá · sábado",
+          "big": "1 COPA",
+          "sub": "malbec, cumple de la tía 🎂"
+        },
+        {
+          "from": "mama",
+          "text": "cuántas tenés vos el sábado?"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "yo",
+          "text": "ma se cortó la señal"
+        },
+        {
+          "from": "mama",
+          "text": "te veo en línea"
+        }
+      ],
+      "caption": "no le muestren la app a sus viejos 💀",
+      "hashtags": [
+        "#mama",
+        "#humor",
+        "#argentina",
+        "#familia",
+        "#app"
+      ]
+    },
+    {
+      "id": "chat-cumple-juli",
+      "group": "Cumple Juli 🎉",
+      "me": "yo",
+      "hook": "el grupo del cumple, el día después",
+      "messages": [
+        {
+          "from": "juli",
+          "text": "GRACIAS POR VENIR AL CUMPLE LOS AMO"
+        },
+        {
+          "from": "mati",
+          "text": "feliz cumple de nuevo 🎂"
+        },
+        {
+          "from": "colo",
+          "text": "alguien vio mi campera"
+        },
+        {
+          "from": "caro",
+          "text": "colo viniste sin campera"
+        },
+        {
+          "from": "colo",
+          "text": "entonces de quién es esta"
+        },
+        {
+          "from": "yo",
+          "text": "para que sepan, el cumple quedó así en la app"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Cumple Juli",
+          "big": "38 BRINDIS",
+          "sub": "22 personas, 1 torta 🎂"
+        },
+        {
+          "from": "juli",
+          "text": "el mejor cumple de la historia"
+        }
+      ],
+      "caption": "siempre aparece una campera de nadie 😂",
+      "hashtags": [
+        "#cumpleaños",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#fiesta"
+      ]
+    },
+    {
+      "id": "chat-boliche",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "el grupo a las 2 am decidiendo si van al boliche",
+      "messages": [
+        {
+          "from": "tomi",
+          "text": "vamos al boliche o qué"
+        },
+        {
+          "from": "caro",
+          "text": "yo estoy en pijama"
+        },
+        {
+          "from": "colo",
+          "text": "yo ya estoy en la fila"
+        },
+        {
+          "from": "juli",
+          "text": "COLO SON LAS 2"
+        },
+        {
+          "from": "colo",
+          "text": "por eso, está corta"
+        },
+        {
+          "from": "mati",
+          "text": "bueno voy"
+        },
+        {
+          "from": "caro",
+          "text": "me cambio y voy"
+        },
+        {
+          "type": "system",
+          "text": "Todos compartieron su ubicación"
+        },
+        {
+          "from": "yo",
+          "text": "y yo que dije que hoy me quedaba"
+        }
+      ],
+      "caption": "\"hoy me quedo\" y a las 2 estás en la fila 😂",
+      "hashtags": [
+        "#boliche",
+        "#sabado",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ]
     }
-   ],
-   "caption": "dividir en partes iguales debería ser ilegal 💸 ¿quién es el Mati de tu grupo?",
-   "hashtags": [
-    "#amigos",
-    "#cumpleaños",
-    "#humor",
-    "#argentina",
-    "#lacuenta"
-   ]
-  },
-  {
-   "id": "chat-ranking",
-   "group": "Los de siempre 🍻",
-   "me": "yo",
-   "hook": "salió el ranking semanal del grupo y se pudrió todo",
-   "messages": [
-    {
-     "from": "juli",
-     "text": "chicos miren el ranking de esta semana jajaja"
-    },
-    {
-     "from": "yo",
-     "type": "card",
-     "title": "Ranking semanal · 1°",
-     "big": "MATI",
-     "sub": "11 tragos en 3 salidas 🏆"
-    },
-    {
-     "from": "mati",
-     "text": "es un error del sistema"
-    },
-    {
-     "from": "juli",
-     "text": "el sistema sos vos"
-    },
-    {
-     "type": "react",
-     "emoji": "😂"
-    },
-    {
-     "from": "mati",
-     "text": "el miércoles fue un cumpleaños, no cuenta"
-    },
-    {
-     "from": "colo",
-     "text": "el jueves también era un cumpleaños?"
-    },
-    {
-     "from": "mati",
-     "text": "de un amigo de un amigo, sí"
-    },
-    {
-     "from": "caro",
-     "text": "Mati campeón invicto, no hay con qué darle"
-    },
-    {
-     "from": "mati",
-     "text": "el sábado defiendo el título 😈"
-    },
-    {
-     "type": "react",
-     "emoji": "🏆"
-    }
-   ],
-   "caption": "el ranking semanal es lo más competitivo de este grupo 🏆 ¿quién sale primero en el tuyo?",
-   "hashtags": [
-    "#amigos",
-    "#ranking",
-    "#humor",
-    "#argentina",
-    "#previa"
-   ]
-  },
-  {
-   "id": "chat-hoy-tranqui",
-   "group": "Viernes 🔥",
-   "me": "yo",
-   "hook": "nadie:\nTomi cada viernes: \"hoy tranqui\"",
-   "messages": [
-    {
-     "from": "tomi",
-     "text": "hoy tranqui eh, mañana tengo partido"
-    },
-    {
-     "from": "caro",
-     "text": "lo mismo dijiste la semana pasada"
-    },
-    {
-     "from": "tomi",
-     "text": "y fui tranqui"
-    },
-    {
-     "from": "yo",
-     "type": "card",
-     "title": "Tomi · viernes pasado",
-     "big": "4 TRAGOS",
-     "sub": "y volviste a las 4:12 🌙"
-    },
-    {
-     "from": "tomi",
-     "text": "eso es tranqui para un viernes"
-    },
-    {
-     "type": "react",
-     "emoji": "🤡"
-    },
-    {
-     "from": "juli",
-     "text": "y el partido?"
-    },
-    {
-     "from": "tomi",
-     "text": "perdimos 4 a 0 pero no fue mi culpa"
-    },
-    {
-     "from": "caro",
-     "text": "eras el arquero"
-    }
-   ],
-   "caption": "\"hoy tranqui\" la mentira más dicha de la historia 🤡",
-   "hashtags": [
-    "#viernes",
-    "#amigos",
-    "#humor",
-    "#argentina",
-    "#futbol"
-   ]
-  },
-  {
-   "id": "chat-donde-previa",
-   "group": "Sábado 🔥",
-   "me": "yo",
-   "hook": "el grupo intentando decidir dónde es la previa",
-   "messages": [
-    {
-     "from": "caro",
-     "text": "dónde es la previa hoy?"
-    },
-    {
-     "from": "colo",
-     "text": "en lo de mati"
-    },
-    {
-     "from": "mati",
-     "text": "otra vez en lo mío??"
-    },
-    {
-     "from": "yo",
-     "type": "card",
-     "title": "Previa más repetida",
-     "big": "LO DE MATI",
-     "sub": "14 veces este año 🏠"
-    },
-    {
-     "from": "mati",
-     "text": "mi vieja encontró un limón en el lavarropas"
-    },
-    {
-     "type": "react",
-     "emoji": "💀"
-    },
-    {
-     "from": "juli",
-     "text": "bueno pero tenés el mejor parlante"
-    },
-    {
-     "from": "mati",
-     "text": "ok pero el hielo lo traen ustedes"
-    },
-    {
-     "type": "react",
-     "emoji": "✅"
-    }
-   ],
-   "caption": "siempre es en lo del mismo 🏠 ¿quién pone la casa en tu grupo?",
-   "hashtags": [
-    "#previa",
-    "#amigos",
-    "#sabado",
-    "#humor",
-    "#argentina"
-   ]
-  },
-  {
-   "id": "chat-wrapped-grupo",
-   "group": "Los de siempre 🍻",
-   "me": "yo",
-   "hook": "salió el resumen del año del grupo y nadie está preparado",
-   "messages": [
-    {
-     "from": "juli",
-     "text": "AYUDA salió el wrapped del grupo"
-    },
-    {
-     "from": "yo",
-     "type": "card",
-     "title": "Mes más movido del Colo",
-     "big": "MARZO",
-     "sub": "3 cumples, 1 despedida y \"un martes\""
-    },
-    {
-     "from": "colo",
-     "text": "qué pasó un martes"
-    },
-    {
-     "from": "caro",
-     "text": "vos sabrás 😶"
-    },
-    {
-     "from": "yo",
-     "type": "card",
-     "title": "Previas del grupo en 2026",
-     "big": "47",
-     "sub": "la mejor: el cumple de Caro 🎉"
-    },
-    {
-     "type": "react",
-     "emoji": "🔥"
-    },
-    {
-     "from": "caro",
-     "text": "obvio que fue mi cumple"
-    },
-    {
-     "from": "mati",
-     "text": "47 y no me arrepiento de ninguna"
-    },
-    {
-     "from": "colo",
-     "text": "de la del martes un poco"
-    }
-   ],
-   "caption": "el wrapped pero de la previa 📊 ¿quién es el Colo de tu grupo?",
-   "hashtags": [
-    "#wrapped",
-    "#amigos",
-    "#resumendelaño",
-    "#humor",
-    "#argentina"
-   ]
-  },
-  {
-   "id": "chat-anotame",
-   "group": "Previa en lo de Mati 🏠",
-   "me": "yo",
-   "hook": "POV: tu amigo se quedó sin batería y te pide que le anotes todo",
-   "messages": [
-    {
-     "from": "colo",
-     "text": "me quedé sin batería, anotame vos los tragos"
-    },
-    {
-     "from": "yo",
-     "text": "dale cuántos llevás"
-    },
-    {
-     "from": "colo",
-     "text": "uno"
-    },
-    {
-     "from": "mati",
-     "text": "tres"
-    },
-    {
-     "from": "caro",
-     "text": "tres y medio, el medio es el que tiraste"
-    },
-    {
-     "type": "react",
-     "emoji": "💀"
-    },
-    {
-     "from": "colo",
-     "text": "ese no cuenta, fue un accidente"
-    },
-    {
-     "from": "yo",
-     "type": "card",
-     "title": "Colo · hoy (lo anotó Vos)",
-     "big": "3 TRAGOS",
-     "sub": "+ 1 accidente en la alfombra de Mati"
-    },
-    {
-     "from": "mati",
-     "text": "la alfombra de mi vieja colo"
-    }
-   ],
-   "caption": "el que te deja anotando por él y después discute los números 😭",
-   "hashtags": [
-    "#previa",
-    "#amigos",
-    "#humor",
-    "#argentina",
-    "#grupodeamigos"
-   ]
-  },
-  {
-   "id": "chat-fotos",
-   "group": "Los de siempre 🍻",
-   "me": "yo",
-   "hook": "el domingo: \"alguien tiene fotos de anoche?\"",
-   "messages": [
-    {
-     "from": "colo",
-     "text": "alguien tiene fotos de anoche?"
-    },
-    {
-     "from": "juli",
-     "text": "para qué"
-    },
-    {
-     "from": "colo",
-     "text": "para subir al close friends"
-    },
-    {
-     "from": "yo",
-     "type": "card",
-     "title": "Sábado · Colo",
-     "big": "4 LUGARES",
-     "sub": "previa, bar, boliche y un pancho a las 5:40 🌭"
-    },
-    {
-     "from": "colo",
-     "text": "el pancho fue lo mejor de la noche"
-    },
-    {
-     "from": "caro",
-     "text": "le pusiste salsa de todo y le sacaste 14 fotos"
-    },
-    {
-     "type": "react",
-     "emoji": "😂"
-    },
-    {
-     "from": "colo",
-     "text": "se merecía una sesión de fotos"
-    }
-   ],
-   "caption": "la mejor parte de la noche siempre es el pancho de las 5 am 🌭",
-   "hashtags": [
-    "#sabado",
-    "#boliche",
-    "#amigos",
-    "#humor",
-    "#argentina"
-   ]
-  }
- ]
+  ]
 }
