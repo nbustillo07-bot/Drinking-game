@@ -84,7 +84,9 @@ jobs:
             edge-tts --list-voices | grep -E "^es-|Multilingual" | tee /tmp/prev/voces.txt || true
             python marketing/voice_samples.py "${{ github.event.inputs.preview }}" "$VOICES" /tmp/prev
           else
-            for id in $(echo "${{ github.event.inputs.preview }}" | tr ',' ' '); do python marketing/make_video.py --id "$id"; done
+            for id in $(echo "${{ github.event.inputs.preview }}" | tr ',' ' '); do
+              case "$id" in chat-*) python marketing/chat_video.py --id "$id" ;; *) python marketing/make_video.py --id "$id" ;; esac
+            done
             for d in marketing/out/*/; do n=$(basename "$d"); cp "$d/video.mp4" "/tmp/prev/$n.mp4"; cp "$d/sheet.jpg" "/tmp/prev/$n.jpg"; done
           fi
           git config user.name "tiktok-bot"; git config user.email "tiktok-bot@users.noreply.github.com"

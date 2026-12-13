@@ -1,0 +1,67 @@
+{
+  "me": "tomi",
+  "people": {
+    "tomi": {"name": "Tomi", "color": [255, 212, 59], "voice": "es-AR-TomasNeural", "rate": "+20%", "pitch": "+0Hz"},
+    "colo": {"name": "Colo", "color": [255, 128, 92], "voice": "es-ES-AlvaroNeural", "rate": "+20%", "pitch": "-2Hz"},
+    "juli": {"name": "Juli", "color": [137, 207, 255], "voice": "es-AR-ElenaNeural", "rate": "+20%", "pitch": "+2Hz"},
+    "mati": {"name": "Mati", "color": [134, 232, 160], "voice": "es-MX-JorgeNeural", "rate": "+20%", "pitch": "+0Hz"},
+    "caro": {"name": "Caro", "color": [230, 150, 255], "voice": "es-MX-DaliaNeural", "rate": "+20%", "pitch": "+0Hz"}
+  },
+  "chats": [
+    {
+      "id": "chat-tome-dos",
+      "group": "Los de siempre 🍻",
+      "hook": "El grupo el domingo a la mañana",
+      "caption": "Siempre hay uno que \"tomó dos\" 💀 Etiquetá al Colo de tu grupo",
+      "messages": [
+        {"from": "colo", "text": "che anoche re tranqui eh, tomé dos y me fui"},
+        {"from": "juli", "text": "dos?? te vi abrazando al de seguridad"},
+        {"from": "colo", "text": "fue un abrazo de amistad"},
+        {"type": "react", "emoji": "💀"},
+        {"from": "tomi", "type": "card", "title": "Colo · sábado", "big": "7 TRAGOS", "sub": "El primero a las 23:10 🍺", "say": "Según la app fueron siete."},
+        {"from": "colo", "text": "QUIÉN TE DIO PERMISO DE ANOTARME"},
+        {"from": "tomi", "text": "vos me dijiste \"anotá todo que yo no me acuerdo\""},
+        {"from": "mati", "text": "jajaja el abrazo fue el trago 6"},
+        {"type": "system", "text": "Colo salió del grupo"},
+        {"type": "system", "text": "Tomi añadió a Colo", "pause": 1.0},
+        {"from": "colo", "text": "ok pasame la app"}
+      ]
+    },
+    {
+      "id": "chat-la-cuenta",
+      "group": "Cumple de Caro 🎂",
+      "hook": "Cuando llega la cuenta y nadie tomó nada",
+      "caption": "Dividir la cuenta en partes iguales debería ser ilegal 💸",
+      "messages": [
+        {"from": "caro", "text": "bueno la cuenta: 84 lucas, somos 6, son 14 cada uno"},
+        {"from": "mati", "text": "pará yo tomé solo agua"},
+        {"from": "juli", "text": "agua con hielo y limón en vaso de fernet?"},
+        {"type": "react", "emoji": "😬"},
+        {"from": "mati", "text": "era agua saborizada"},
+        {"from": "tomi", "type": "card", "title": "Mati · viernes", "big": "4 FERNETS", "sub": "Y 1 agua, a las 3:40 🥤", "say": "Tengo todo anotado. Cuatro fernets y un agua."},
+        {"from": "mati", "text": "el agua la anotaste igual, ves que soy responsable"},
+        {"from": "caro", "text": "Mati 20, el resto 12"},
+        {"type": "react", "emoji": "✅"},
+        {"from": "mati", "text": "me siento perseguido"}
+      ]
+    },
+    {
+      "id": "chat-wrapped",
+      "group": "Los de siempre 🍻",
+      "hook": "Salió el Wrapped de tragos del grupo",
+      "caption": "El Spotify Wrapped pero de la previa 📊 ¿Quién es el Colo de tu grupo?",
+      "messages": [
+        {"from": "juli", "text": "salió el resumen del año del grupo ayudaaa"},
+        {"from": "tomi", "type": "card", "title": "Tu mes más movido", "big": "MARZO", "sub": "Colo: 3 cumpleaños, 1 despedida y \"un martes\"", "say": "Mes más movido del Colo: marzo."},
+        {"from": "colo", "text": "qué pasó un martes"},
+        {"from": "caro", "text": "vos sabrás 😶"},
+        {"from": "tomi", "type": "card", "title": "Racha más larga", "big": "41 DÍAS", "sub": "Juli, sin tomar nada 💪", "say": "Y Juli, cuarenta y un días sin tomar."},
+        {"type": "react", "emoji": "🏆"},
+        {"from": "juli", "text": "y nadie se dio cuenta"},
+        {"from": "mati", "text": "yo me di cuenta, no me prestaste más plata"},
+        {"from": "colo", "text": "el año que viene gano yo la racha"},
+        {"from": "juli", "text": "dijiste lo mismo en enero 😂"}
+      ]
+    }
+  ]
+}
