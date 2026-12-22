@@ -12,11 +12,18 @@ Reglas de escritura: titular en minúscula y en primera persona, estructura vira
 el domingo"), remate al final, la app nunca en la primera pantalla. Tono fiestero pero dentro de las normas
 de TikTok sobre alcohol: nada de retos, de incitar a tomar más ni de mostrar exceso.
 
+Los guiones de fecha especial llevan `"desde"` y/o `"hasta"` (AAAA-MM-DD): fuera de esas fechas se saltean.
+Se gastan 5 por día. Cuando se acaban, el workflow falla con "No quedan guiones nuevos": hay que agregar
+más en `content/`.
+
 ```bash
 pip install pillow numpy          # y ffmpeg
 python tiktok2/make.py --list
 python tiktok2/make.py --preview 6
+python tiktok2/estado.py            # qué pasó en Buffer/TikTok con los últimos videos
 ```
+
+En GitHub, el workflow con `estado=true` corre solo ese último chequeo, sin publicar nada.
 
 Publicación: `.github/workflows/tiktok2.yml`, 5 por día (10, 13, 16, 19 y 22 h). Solo publica en el canal
 de Buffer que diga la variable `TIKTOK2_CHANNEL`, con la clave del secreto `BUFFER2_API_KEY` (la cuenta de

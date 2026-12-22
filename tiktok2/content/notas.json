@@ -242,6 +242,459 @@
         "#argentina",
         "#grupodeamigos"
       ]
+    },
+    {
+      "id": "no-24-regalos",
+      "hook": "la lista de regalos que hizo el colo a último momento",
+      "date": "miércoles 19:40",
+      "title": "regalos (cierra todo a las 8)",
+      "items": [
+        "mamá: vela",
+        "papá: vela",
+        "juli: vela (otra)",
+        "mati: medias",
+        "tomi: algo bueno, nos lleva siempre",
+        "para mí: hielo"
+      ],
+      "caption": "el colo compró 3 velas en 10 minutos 🕯️ ¿ya tenés todos los regalos?",
+      "hashtags": [
+        "#navidad",
+        "#regalos",
+        "#humor",
+        "#argentina",
+        "#notas"
+      ],
+      "hasta": "2026-12-24"
+    },
+    {
+      "id": "no-preguntas-tias",
+      "hook": "preguntas que me van a hacer en nochebuena (con respuestas)",
+      "date": "martes 23:18",
+      "title": "machete para el 24 🎄",
+      "items": [
+        "¿y la novia? → bien, es de otra provincia",
+        "¿cuánto te falta? → poquito",
+        "¿estás comiendo? → mucho",
+        "¿ese es tu primer vaso? → el primero de agua sí",
+        "¿te acordás de mí? → obvio (no)",
+        "¿cantás algo? → no"
+      ],
+      "caption": "guardalo que mañana lo necesitás 🎄 ¿cuál te hacen siempre?",
+      "hashtags": [
+        "#nochebuena",
+        "#navidad",
+        "#familia",
+        "#humor",
+        "#argentina"
+      ],
+      "hasta": "2026-12-24"
+    },
+    {
+      "id": "no-tipos-mesa",
+      "hook": "los 6 que hay en toda mesa de navidad argentina",
+      "date": "jueves 22:15",
+      "title": "personajes del 24 🎅",
+      "items": [
+        "el tío que hace el asado con 38 grados",
+        "la tía que pregunta por la novia",
+        "el primo que creció 2 metros",
+        "la abuela que dice \"no comiste nada\"",
+        "el que brinda 5 minutos antes",
+        "el que ya mira la hora para irse"
+      ],
+      "caption": "¿cuál sos vos? 🎅",
+      "hashtags": [
+        "#navidad",
+        "#familia",
+        "#tiposdepersonas",
+        "#humor",
+        "#argentina"
+      ],
+      "hasta": "2026-12-25"
+    },
+    {
+      "id": "no-kit-fiestas",
+      "hook": "lo que siempre me olvido en las fiestas",
+      "date": "martes 20:05",
+      "title": "kit para sobrevivir las fiestas ✅",
+      "items": [
+        "cargador (el cable NO es de tu primo)",
+        "agua entre brindis y brindis",
+        "un abrigo que sea tuyo",
+        "plata para el uber de vuelta",
+        "saber quién maneja y no toma",
+        "paciencia para la sobremesa"
+      ],
+      "caption": "la 5 se define antes de salir 🚗 ¿qué le agregás?",
+      "hashtags": [
+        "#fiestas",
+        "#navidad",
+        "#añonuevo",
+        "#argentina",
+        "#tips"
+      ],
+      "hasta": "2026-12-31"
+    },
+    {
+      "id": "no-25-estado",
+      "hook": "mi nota del 25 de diciembre a la tarde",
+      "date": "viernes 16:32",
+      "title": "parte médico del 25 🫠",
+      "items": [
+        "hambre: no",
+        "comiendo igual: sí",
+        "vitel toné: tercera ronda",
+        "pantalón: desabrochado",
+        "familia: durmiendo siesta en serie",
+        "agua: la mejor bebida de la navidad"
+      ],
+      "caption": "¿cuántas rondas de sobras llevás? 🫠",
+      "hashtags": [
+        "#navidad",
+        "#25dediciembre",
+        "#humor",
+        "#argentina",
+        "#notas"
+      ],
+      "desde": "2026-12-25",
+      "hasta": "2026-12-26"
+    },
+    {
+      "id": "no-mensajes-3am",
+      "hook": "mensajes que tendrían que bloquearse después de las 3 am",
+      "date": "sábado 3:22",
+      "title": "no mandar 🚫",
+      "items": [
+        "\"estás despierta?\"",
+        "\"te quiero amigo posta\"",
+        "\"jajaja nada\" (después de borrar uno)",
+        "un audio",
+        "una canción sin contexto",
+        "cualquier cosa al grupo de la facu"
+      ],
+      "caption": "¿cuál mandaste alguna vez? sin mentir 📱",
+      "hashtags": [
+        "#mensajes",
+        "#humor",
+        "#argentina",
+        "#sabado",
+        "#notas"
+      ]
+    },
+    {
+      "id": "no-previa-sin",
+      "hook": "cosas que hacen buena una previa y no son el trago",
+      "date": "viernes 20:48",
+      "title": "previa 10/10 ✨",
+      "items": [
+        "que haya donde sentarse",
+        "papas de más, nunca de menos",
+        "música que nadie discuta",
+        "hielo (también para la gaseosa)",
+        "un baño con papel",
+        "que esté Tomi"
+      ],
+      "caption": "la 5 es subestimada 🧻 ¿qué no puede faltar?",
+      "hashtags": [
+        "#previa",
+        "#viernes",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "no-idioma-amigos",
+      "hook": "traductor de lo que dicen mis amigos",
+      "date": "jueves 21:12",
+      "title": "diccionario del grupo 📖",
+      "items": [
+        "\"ya salgo\" = me estoy por bañar",
+        "\"llego en 5\" = 40",
+        "\"una y me voy\" = cierro yo",
+        "\"tranqui hoy\" = 5 am",
+        "\"te transfiero mañana\" = nunca",
+        "\"llegué\" = el mejor mensaje de la noche"
+      ],
+      "caption": "¿cuál usan más en tu grupo? 📖",
+      "hashtags": [
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#diccionario",
+        "#grupodeamigos"
+      ]
+    },
+    {
+      "id": "no-propositos-colo",
+      "hook": "los propósitos 2027 del colo (lo dejó abierto en mi celu)",
+      "date": "miércoles 22:47",
+      "title": "2027 va a ser MI año",
+      "items": [
+        "devolver la campera",
+        "encontrar MI campera",
+        "aprender a cocinar algo que no sea fideos",
+        "pagarle a juli los ubers",
+        "un finde al mes sin tomar",
+        "no irme del grupo cuando me enojo"
+      ],
+      "caption": "la 5 lo banco ❤️ ¿cuál es el tuyo?",
+      "hashtags": [
+        "#propositos",
+        "#2027",
+        "#añonuevo",
+        "#humor",
+        "#argentina"
+      ],
+      "desde": "2026-12-26",
+      "hasta": "2027-01-05"
+    },
+    {
+      "id": "no-31-checklist",
+      "hook": "checklist del 31 para que no sea un desastre",
+      "date": "martes 18:30",
+      "title": "31 de diciembre ✅",
+      "items": [
+        "hielo: comprar el DOBLE",
+        "definir quién maneja (y que no tome)",
+        "comer antes de las 12",
+        "cargar el celu",
+        "abrazar primero, filmar después",
+        "guardar un agua para el 1"
+      ],
+      "caption": "mandalo al grupo antes del 31 ✅",
+      "hashtags": [
+        "#añonuevo",
+        "#31dediciembre",
+        "#tips",
+        "#amigos",
+        "#argentina"
+      ],
+      "desde": "2026-12-27",
+      "hasta": "2026-12-31"
+    },
+    {
+      "id": "no-cosas-perdidas",
+      "hook": "inventario de cosas que perdió mi grupo este año",
+      "date": "domingo 15:10",
+      "title": "objetos perdidos 2026 🔍",
+      "items": [
+        "camperas: 5",
+        "llaves: 4 juegos",
+        "una zapatilla (una sola)",
+        "la dignidad del colo: varias veces",
+        "el parlante de mati",
+        "amigos: ninguno"
+      ],
+      "caption": "¿qué fue lo más raro que perdiste? 🔍",
+      "hashtags": [
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#notas",
+        "#findeaño"
+      ]
+    },
+    {
+      "id": "no-1-enero",
+      "hook": "la nota que escribí el 1 de enero a las 6 am",
+      "date": "viernes 6:02",
+      "title": "año nuevo yo nuevo ✨",
+      "items": [
+        "tomar más agua",
+        "llamar más a la abuela",
+        "no discutir con mati por la música",
+        "ver más amaneceres (este está bueno)",
+        "aprender a hacer hielo",
+        "dormir. ya."
+      ],
+      "caption": "la 6 fue la única que cumplí ✨ ¿tu primera nota del año?",
+      "hashtags": [
+        "#añonuevo",
+        "#1deenero",
+        "#humor",
+        "#argentina",
+        "#notas"
+      ],
+      "desde": "2027-01-01",
+      "hasta": "2027-01-04"
+    },
+    {
+      "id": "no-tipos-uber",
+      "hook": "los 5 que van en el uber de vuelta",
+      "date": "domingo 5:14",
+      "title": "uber de las 5 am 🚕",
+      "items": [
+        "el que se hace amigo del chofer",
+        "el que se duerme en 2 cuadras",
+        "la que pide pasar por un pancho",
+        "el que \"se baja antes\" y no paga",
+        "el que avisa en el grupo que llegaron todos"
+      ],
+      "caption": "¿cuál sos? 🚕",
+      "hashtags": [
+        "#uber",
+        "#amigos",
+        "#tiposdeamigos",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "no-reglas-playa",
+      "hook": "reglas para ir a la playa con mi grupo",
+      "date": "lunes 10:20",
+      "title": "reglas de la costa 🏖️",
+      "items": [
+        "el que se levanta último hace el mate",
+        "protector cada 2 horas, mati",
+        "nadie toca la heladerita sin reponer",
+        "ducha de 7 minutos. SIETE.",
+        "al mar solo si no tomaste",
+        "prohibido hablar del laburo"
+      ],
+      "caption": "la 5 va en serio 🌊 ¿cuál agregás?",
+      "hashtags": [
+        "#playa",
+        "#vacaciones",
+        "#verano",
+        "#amigos",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "no-senales-amigo",
+      "hook": "señales de que tenés un buen grupo de amigos",
+      "date": "domingo 19:45",
+      "title": "mi grupo es así ❤️",
+      "items": [
+        "te guardan una silla",
+        "te preguntan si llegaste",
+        "no te joden si hoy no tomás",
+        "te dicen que mandaste cualquiera",
+        "te devuelven la campera (a veces)",
+        "siguen ahí"
+      ],
+      "caption": "etiquetá a los tuyos ❤️",
+      "hashtags": [
+        "#amigos",
+        "#amistad",
+        "#argentina",
+        "#grupodeamigos",
+        "#notas"
+      ]
+    },
+    {
+      "id": "no-pileta",
+      "hook": "códigos de conducta para la pileta de juli",
+      "date": "sábado 13:05",
+      "title": "reglamento de pileta 🏊",
+      "items": [
+        "no se entra comiendo",
+        "bomba solo si avisás",
+        "el flota-flota se comparte",
+        "colo: el short es obligatorio",
+        "vasos de plástico y lejos del borde",
+        "el que viene solo por la pileta, trae hielo"
+      ],
+      "caption": "la 4 tiene una historia 🩳 ¿quién pone la pileta en tu grupo?",
+      "hashtags": [
+        "#pileta",
+        "#verano",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "no-decir-no",
+      "hook": "cómo decir \"hoy no tomo\" sin dar explicaciones",
+      "date": "viernes 21:02",
+      "title": "frases que funcionan 🧊",
+      "items": [
+        "\"hoy manejo yo\"",
+        "\"hoy no, gracias\"",
+        "\"mañana juego al fútbol\"",
+        "\"estoy bien con esto\" (gaseosa con hielo y limón)",
+        "\"quiero acordarme de todo\"",
+        "\"porque no\" (la mejor)"
+      ],
+      "caption": "si un amigo dice hoy no, es no 🙌 ¿cuál usás?",
+      "hashtags": [
+        "#amigos",
+        "#tips",
+        "#argentina",
+        "#previa",
+        "#notas"
+      ]
+    },
+    {
+      "id": "no-playlist",
+      "hook": "canciones que NO pueden sonar en la previa",
+      "date": "sábado 22:33",
+      "title": "lista negra 🎧",
+      "items": [
+        "la que puso el DJ que nadie eligió",
+        "la que dura 9 minutos",
+        "la que le recuerda a su ex a mati",
+        "la que obliga a hacer una coreo",
+        "la misma de recién",
+        "cualquiera después de \"escuchen esta\""
+      ],
+      "caption": "¿qué tema prohibís vos? 🎧",
+      "hashtags": [
+        "#musica",
+        "#previa",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "no-carta-reyes",
+      "hook": "la carta a los reyes que escribió mi grupo",
+      "date": "martes 21:50",
+      "title": "queridos reyes 🐪",
+      "items": [
+        "para mati: puntualidad",
+        "para caro: vacaciones de nosotros",
+        "para juli: que le paguen los ubers",
+        "para tomi: un monumento",
+        "para el colo: SU campera",
+        "para todos: hielo que no se derrita"
+      ],
+      "caption": "¿qué piden para tu grupo? 🐪",
+      "hashtags": [
+        "#reyesmagos",
+        "#enero",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ],
+      "desde": "2027-01-03",
+      "hasta": "2027-01-06"
+    },
+    {
+      "id": "no-domingo-plan",
+      "hook": "plan perfecto para un domingo después de salir",
+      "date": "domingo 12:40",
+      "title": "domingo ideal 🌤️",
+      "items": [
+        "agua",
+        "ducha",
+        "ñoquis de alguien que no sea yo",
+        "siesta sin alarma",
+        "ver las fotos (con cuidado)",
+        "hoy no se sale. hoy NO se sale"
+      ],
+      "caption": "la 6 dura hasta las 8 de la noche 🌤️",
+      "hashtags": [
+        "#domingo",
+        "#humor",
+        "#argentina",
+        "#finde",
+        "#notas"
+      ]
     }
   ]
 }

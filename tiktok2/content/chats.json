@@ -741,6 +741,1072 @@
         "#humor",
         "#argentina"
       ]
+    },
+    {
+      "id": "chat-amigo-invisible",
+      "group": "Amigo invisible 🎁",
+      "me": "yo",
+      "hook": "el amigo invisible del grupo salió para cualquier lado",
+      "messages": [
+        {
+          "from": "caro",
+          "text": "bueno quién le regaló a mati un vaso medidor"
+        },
+        {
+          "from": "mati",
+          "text": "lo peor es que venía con instrucciones"
+        },
+        {
+          "from": "colo",
+          "text": "anónimo es anónimo"
+        },
+        {
+          "from": "juli",
+          "text": "colo lo envolviste con el ticket adentro"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "yo",
+          "text": "el regalo tiene fundamento eh"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Fernets servidos por Mati",
+          "big": "90/10",
+          "sub": "promedio de todo el año 📏"
+        },
+        {
+          "from": "mati",
+          "text": "es mano pesada, no es delito"
+        },
+        {
+          "from": "caro",
+          "text": "la coca de tu fernet es decorativa"
+        }
+      ],
+      "caption": "todos conocemos a uno que sirve el fernet así 📏 etiquetalo",
+      "hashtags": [
+        "#amigoinvisible",
+        "#navidad",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ],
+      "hasta": "2026-12-25"
+    },
+    {
+      "id": "chat-24-despues",
+      "group": "24 después de las 12 🎄",
+      "me": "yo",
+      "hook": "el grupo el 24 después del brindis con la familia",
+      "messages": [
+        {
+          "from": "tomi",
+          "text": "ya brindé, ya saludé a todos, dónde están"
+        },
+        {
+          "from": "juli",
+          "text": "yo sigo en la mesa, mi tío está contando lo del 98"
+        },
+        {
+          "from": "mati",
+          "text": "yo estoy encerrado en el baño con un turrón"
+        },
+        {
+          "type": "react",
+          "emoji": "😂"
+        },
+        {
+          "from": "colo",
+          "text": "yo ya salí"
+        },
+        {
+          "from": "caro",
+          "text": "colo son las 12:04"
+        },
+        {
+          "from": "yo",
+          "text": "tomi venís en auto?"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Tomi · nochebuena",
+          "big": "0 TRAGOS",
+          "sub": "brindó con gaseosa, maneja él 🚗"
+        },
+        {
+          "from": "tomi",
+          "text": "salgo a buscarlos. el del turrón primero"
+        },
+        {
+          "from": "mati",
+          "text": "ídolo"
+        }
+      ],
+      "caption": "el que brinda con gaseosa y te pasa a buscar vale oro 🎄",
+      "hashtags": [
+        "#navidad",
+        "#nochebuena",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ],
+      "hasta": "2026-12-25"
+    },
+    {
+      "id": "chat-tia-navidad",
+      "group": "Familia 🎄",
+      "me": "yo",
+      "hook": "mi tía mandó un audio de 7 minutos al grupo de navidad",
+      "messages": [
+        {
+          "from": "mama",
+          "text": "quién trae qué el 24?"
+        },
+        {
+          "from": "yo",
+          "text": "yo llevo hielo"
+        },
+        {
+          "from": "mama",
+          "text": "el año pasado también dijiste hielo"
+        },
+        {
+          "from": "yo",
+          "text": "y llegó"
+        },
+        {
+          "from": "mama",
+          "text": "llegó agua hijo"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Nochebuena 2025",
+          "big": "2 SIDRAS",
+          "sub": "y 1 bolsa de agua fría 🧊"
+        },
+        {
+          "from": "mama",
+          "text": "este año traé la ensalada"
+        },
+        {
+          "from": "yo",
+          "text": "la rusa?"
+        },
+        {
+          "from": "mama",
+          "text": "la que no se derrita"
+        }
+      ],
+      "caption": "el encargado del hielo siempre falla 🧊 ¿a vos qué te toca llevar?",
+      "hashtags": [
+        "#navidad",
+        "#familia",
+        "#humor",
+        "#argentina",
+        "#nochebuena"
+      ],
+      "hasta": "2026-12-25"
+    },
+    {
+      "id": "chat-25-sobras",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "el 25 a las 4 de la tarde en cualquier grupo",
+      "messages": [
+        {
+          "from": "colo",
+          "text": "alguien más comiendo vitel toné de parado frente a la heladera"
+        },
+        {
+          "from": "juli",
+          "text": "yo, con la mano"
+        },
+        {
+          "from": "mati",
+          "text": "desayuné pan dulce"
+        },
+        {
+          "from": "caro",
+          "text": "son las 4 de la tarde mati"
+        },
+        {
+          "from": "mati",
+          "text": "por eso, desayuné"
+        },
+        {
+          "type": "react",
+          "emoji": "😂"
+        },
+        {
+          "from": "yo",
+          "text": "resumen de anoche"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Navidad del grupo",
+          "big": "6 BRINDIS",
+          "sub": "y 11 porciones de vitel toné 🍽️"
+        },
+        {
+          "from": "colo",
+          "text": "el vitel no se cuenta"
+        },
+        {
+          "from": "juli",
+          "text": "el vitel es lo ÚNICO que se cuenta"
+        }
+      ],
+      "caption": "el 25 no se cocina, se sobrevive con sobras 🍽️ ¿qué estás comiendo?",
+      "hashtags": [
+        "#navidad",
+        "#25dediciembre",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ],
+      "desde": "2026-12-25",
+      "hasta": "2026-12-27"
+    },
+    {
+      "id": "chat-plan-31",
+      "group": "31 de diciembre ✨",
+      "me": "yo",
+      "hook": "organizando el 31 con el grupo (spoiler: nadie organiza nada)",
+      "messages": [
+        {
+          "from": "caro",
+          "text": "che qué hacemos el 31"
+        },
+        {
+          "from": "mati",
+          "text": "falta un montón"
+        },
+        {
+          "from": "caro",
+          "text": "falta una semana mati"
+        },
+        {
+          "from": "mati",
+          "text": "un montón"
+        },
+        {
+          "from": "juli",
+          "text": "yo pongo la casa"
+        },
+        {
+          "from": "colo",
+          "text": "yo pongo la onda"
+        },
+        {
+          "type": "react",
+          "emoji": "🤡"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "31 del año pasado",
+          "big": "2 HIELOS",
+          "sub": "para 19 personas 🧊"
+        },
+        {
+          "from": "juli",
+          "text": "este año el hielo es prioridad nacional"
+        },
+        {
+          "type": "system",
+          "text": "Juli cambió el nombre del grupo a \"HIELO ✨\""
+        }
+      ],
+      "caption": "el 31 siempre se resuelve a las 9 de la noche 🫠 ¿ya tenés plan?",
+      "hashtags": [
+        "#añonuevo",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#findeaño"
+      ],
+      "hasta": "2026-12-31"
+    },
+    {
+      "id": "chat-colo-dieta",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "el colo arrancó la dieta un 26 de diciembre",
+      "messages": [
+        {
+          "from": "colo",
+          "text": "arranqué la dieta"
+        },
+        {
+          "from": "juli",
+          "text": "hoy?"
+        },
+        {
+          "from": "colo",
+          "text": "hoy. vida nueva"
+        },
+        {
+          "from": "mati",
+          "text": "te acabo de ver en la panadería"
+        },
+        {
+          "from": "colo",
+          "text": "fui a despedirme"
+        },
+        {
+          "type": "react",
+          "emoji": "😭"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Colo · día 1",
+          "big": "4 MEDIALUNAS",
+          "sub": "y 2 litros de agua 💧"
+        },
+        {
+          "from": "caro",
+          "text": "bueno lo del agua es verdad"
+        },
+        {
+          "from": "colo",
+          "text": "gracias caro. alguien que ve el proceso"
+        }
+      ],
+      "caption": "el que arranca la dieta entre navidad y año nuevo no está bien 😭",
+      "hashtags": [
+        "#dieta",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#diciembre"
+      ],
+      "desde": "2026-12-26",
+      "hasta": "2026-12-31"
+    },
+    {
+      "id": "chat-vecina",
+      "group": "Previa en lo de Mati 🏠",
+      "me": "yo",
+      "hook": "la vecina de mati se metió en el grupo de la previa",
+      "messages": [
+        {
+          "from": "mati",
+          "text": "chicos bajen la música que está la vecina"
+        },
+        {
+          "from": "colo",
+          "text": "que venga"
+        },
+        {
+          "from": "mati",
+          "text": "no entendés, está EN EL GRUPO"
+        },
+        {
+          "type": "system",
+          "text": "Norma 4B se unió al grupo"
+        },
+        {
+          "from": "juli",
+          "text": "hola norma 😶"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "mati",
+          "text": "la agregué para avisarle cuando terminamos"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Previas en lo de Mati",
+          "big": "14",
+          "sub": "Norma se quejó en 13 📋"
+        },
+        {
+          "from": "caro",
+          "text": "y la que falta?"
+        },
+        {
+          "from": "mati",
+          "text": "esa noche vino"
+        }
+      ],
+      "caption": "toda previa tiene su Norma del 4B 📋 ¿cómo se llama la tuya?",
+      "hashtags": [
+        "#previa",
+        "#vecinos",
+        "#humor",
+        "#argentina",
+        "#amigos"
+      ]
+    },
+    {
+      "id": "chat-audio-largo",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "el audio de 4 minutos que manda el colo un domingo",
+      "messages": [
+        {
+          "from": "colo",
+          "text": "les mando un audio que es largo de escribir"
+        },
+        {
+          "from": "caro",
+          "text": "no"
+        },
+        {
+          "from": "juli",
+          "text": "por favor no"
+        },
+        {
+          "type": "system",
+          "text": "Colo envió un audio de 4:12"
+        },
+        {
+          "from": "mati",
+          "text": "alguien que lo resuma"
+        },
+        {
+          "from": "yo",
+          "text": "perdió las llaves"
+        },
+        {
+          "type": "react",
+          "emoji": "😂"
+        },
+        {
+          "from": "juli",
+          "text": "4 minutos para eso??"
+        },
+        {
+          "from": "yo",
+          "text": "los otros 3 son contando el pancho que comió"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Colo · sábado",
+          "big": "2 TRAGOS",
+          "sub": "1 pancho, 0 llaves 🔑"
+        },
+        {
+          "from": "colo",
+          "text": "el pancho era importante para la historia"
+        }
+      ],
+      "caption": "siempre hay uno que manda podcasts 🎙️ etiquetalo",
+      "hashtags": [
+        "#amigos",
+        "#audios",
+        "#humor",
+        "#argentina",
+        "#domingo"
+      ]
+    },
+    {
+      "id": "chat-resumen-31",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "cerrando el año en el grupo como corresponde",
+      "messages": [
+        {
+          "from": "juli",
+          "text": "bueno gente, último día del año. algo para decir?"
+        },
+        {
+          "from": "colo",
+          "text": "perdón por lo de marzo"
+        },
+        {
+          "from": "mati",
+          "text": "perdón por lo de la alfombra"
+        },
+        {
+          "from": "caro",
+          "text": "esa alfombra era TUYA mati"
+        },
+        {
+          "from": "mati",
+          "text": "me perdono entonces"
+        },
+        {
+          "type": "react",
+          "emoji": "😂"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "El grupo en 2026",
+          "big": "365 DÍAS",
+          "sub": "y nadie se fue del grupo ❤️"
+        },
+        {
+          "from": "tomi",
+          "text": "el colo se fue 4 veces"
+        },
+        {
+          "from": "colo",
+          "text": "pero siempre volví"
+        }
+      ],
+      "caption": "por otro año con los mismos impresentables ❤️ etiquetalos",
+      "hashtags": [
+        "#añonuevo",
+        "#amigos",
+        "#findeaño",
+        "#humor",
+        "#argentina"
+      ],
+      "desde": "2026-12-31",
+      "hasta": "2027-01-01"
+    },
+    {
+      "id": "chat-primero-enero",
+      "group": "HIELO ✨",
+      "me": "yo",
+      "hook": "el grupo el 1 de enero a las 3 de la tarde",
+      "messages": [
+        {
+          "from": "mati",
+          "text": "feliz año"
+        },
+        {
+          "from": "juli",
+          "text": "ya lo dijiste 9 veces anoche"
+        },
+        {
+          "from": "mati",
+          "text": "no me acuerdo de haberlo dicho"
+        },
+        {
+          "from": "caro",
+          "text": "lo dijiste en un audio, cantando"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Mati · 31 a la noche",
+          "big": "9 \"FELIZ AÑO\"",
+          "sub": "4 fueron al mismo señor 🎆"
+        },
+        {
+          "from": "mati",
+          "text": "qué señor"
+        },
+        {
+          "from": "colo",
+          "text": "el del kiosco. te regaló un agua"
+        },
+        {
+          "from": "mati",
+          "text": "gran persona. feliz año para él"
+        }
+      ],
+      "caption": "el 1 de enero es un domingo pero peor 🫠 ¿cómo arrancaste el año?",
+      "hashtags": [
+        "#añonuevo",
+        "#1deenero",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ],
+      "desde": "2027-01-01",
+      "hasta": "2027-01-04"
+    },
+    {
+      "id": "chat-vacas-costa",
+      "group": "Costa 2027 🏖️",
+      "me": "yo",
+      "hook": "POV: 6 amigos intentando alquilar una casa en la costa",
+      "messages": [
+        {
+          "from": "caro",
+          "text": "encontré una para 6, a 2 cuadras del mar"
+        },
+        {
+          "from": "mati",
+          "text": "cuántos baños"
+        },
+        {
+          "from": "caro",
+          "text": "uno"
+        },
+        {
+          "from": "juli",
+          "text": "no"
+        },
+        {
+          "from": "tomi",
+          "text": "no"
+        },
+        {
+          "from": "colo",
+          "text": "yo me adapto"
+        },
+        {
+          "type": "react",
+          "emoji": "😬"
+        },
+        {
+          "from": "juli",
+          "text": "colo el año pasado te duchaste 50 minutos"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Costa 2026",
+          "big": "6 AMIGOS",
+          "sub": "1 baño y 0 paciencia 🚿"
+        },
+        {
+          "from": "colo",
+          "text": "tenía arena"
+        },
+        {
+          "from": "caro",
+          "text": "busco con dos baños"
+        }
+      ],
+      "caption": "la cantidad de baños define la amistad 🚿 ¿con quién te vas este verano?",
+      "hashtags": [
+        "#vacaciones",
+        "#verano",
+        "#costa",
+        "#amigos",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "chat-propositos-rotos",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "día 4 de enero: revisando los propósitos del grupo",
+      "messages": [
+        {
+          "from": "juli",
+          "text": "cómo vienen los propósitos"
+        },
+        {
+          "from": "mati",
+          "text": "dije que iba a correr"
+        },
+        {
+          "from": "juli",
+          "text": "y?"
+        },
+        {
+          "from": "mati",
+          "text": "corrí el bondi"
+        },
+        {
+          "type": "react",
+          "emoji": "😂"
+        },
+        {
+          "from": "caro",
+          "text": "yo leí un libro"
+        },
+        {
+          "from": "colo",
+          "text": "yo leí el menú entero del bar"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Colo · enero",
+          "big": "3 DÍAS",
+          "sub": "sin tomar nada, récord personal 👏"
+        },
+        {
+          "from": "juli",
+          "text": "PARÁ eso está buenísimo"
+        },
+        {
+          "from": "colo",
+          "text": "nadie me preguntó. estoy orgulloso"
+        },
+        {
+          "type": "react",
+          "emoji": "❤️"
+        }
+      ],
+      "caption": "orgullo por el colo 👏 ¿cuál cumpliste vos hasta ahora?",
+      "hashtags": [
+        "#propositos",
+        "#enero",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ],
+      "desde": "2027-01-02",
+      "hasta": "2027-01-20"
+    },
+    {
+      "id": "chat-equivocado",
+      "group": "Mamá ❤️",
+      "me": "yo",
+      "hook": "le mandé a mi vieja un mensaje que era para el grupo",
+      "messages": [
+        {
+          "from": "yo",
+          "text": "traé hielo que el colo ya se puso a cantar"
+        },
+        {
+          "from": "mama",
+          "text": "quién es el colo"
+        },
+        {
+          "from": "yo",
+          "text": "un compañero de la facu"
+        },
+        {
+          "from": "mama",
+          "text": "y qué canta"
+        },
+        {
+          "type": "react",
+          "emoji": "😭"
+        },
+        {
+          "from": "yo",
+          "text": "ma era para otro grupo"
+        },
+        {
+          "from": "mama",
+          "type": "card",
+          "title": "Mi hijo · hoy",
+          "big": "EN LÍNEA",
+          "sub": "desde las 23:15 👀"
+        },
+        {
+          "from": "mama",
+          "text": "tomá agua y avisá cuando llegás"
+        },
+        {
+          "from": "yo",
+          "text": "dale ma"
+        },
+        {
+          "from": "mama",
+          "text": "y decile al colo que afine"
+        }
+      ],
+      "caption": "avisale a tu vieja cuando llegás ❤️ ¿a quién le mandaste un mensaje equivocado?",
+      "hashtags": [
+        "#mama",
+        "#humor",
+        "#argentina",
+        "#familia",
+        "#mensajes"
+      ]
+    },
+    {
+      "id": "chat-uber",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "dividir un uber entre 5 a las 5 am",
+      "messages": [
+        {
+          "from": "juli",
+          "text": "son 9 lucas, 1800 cada uno"
+        },
+        {
+          "from": "mati",
+          "text": "yo me bajé antes"
+        },
+        {
+          "from": "juli",
+          "text": "te bajaste a 3 cuadras mati"
+        },
+        {
+          "from": "mati",
+          "text": "igual es antes"
+        },
+        {
+          "type": "react",
+          "emoji": "🤡"
+        },
+        {
+          "from": "tomi",
+          "text": "yo no fui ni en el uber"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Vuelta del sábado",
+          "big": "5 EN 1 UBER",
+          "sub": "nadie manejó, todos bien 🙌"
+        },
+        {
+          "from": "juli",
+          "text": "eso es lo importante"
+        },
+        {
+          "from": "colo",
+          "text": "lo importante es que nadie me transfirió"
+        }
+      ],
+      "caption": "el que se bajó antes también paga 😤 etiquetalo",
+      "hashtags": [
+        "#uber",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#sabado"
+      ]
+    },
+    {
+      "id": "chat-nuevo-grupo",
+      "group": "Los de siempre 2 🍻",
+      "me": "yo",
+      "hook": "cuando alguien arma un segundo grupo sin uno",
+      "messages": [
+        {
+          "from": "caro",
+          "text": "este grupo es para organizar el cumple sorpresa del colo"
+        },
+        {
+          "from": "mati",
+          "text": "perfecto, él no sospecha nada"
+        },
+        {
+          "from": "juli",
+          "text": "bueno qué le compramos"
+        },
+        {
+          "type": "system",
+          "text": "Mati agregó a Colo"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "caro",
+          "text": "MATI"
+        },
+        {
+          "from": "colo",
+          "text": "qué cumple"
+        },
+        {
+          "from": "yo",
+          "text": "el tuyo colo"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Sorpresa del Colo",
+          "big": "0% SORPRESA",
+          "sub": "duró 40 segundos ⏱️"
+        },
+        {
+          "from": "colo",
+          "text": "igual voy a hacer cara de sorprendido"
+        }
+      ],
+      "caption": "nunca le cuentes un secreto al Mati del grupo 😭",
+      "hashtags": [
+        "#cumpleaños",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#grupodeamigos"
+      ]
+    },
+    {
+      "id": "chat-pileta",
+      "group": "Pileta domingo 🏊",
+      "me": "yo",
+      "hook": "el grupo cuando uno solo tiene pileta",
+      "messages": [
+        {
+          "from": "colo",
+          "text": "hola juli cómo estás tanto tiempo"
+        },
+        {
+          "from": "juli",
+          "text": "nos vimos ayer colo"
+        },
+        {
+          "from": "colo",
+          "text": "te extrañé"
+        },
+        {
+          "from": "mati",
+          "text": "juli linda tu casa eh"
+        },
+        {
+          "from": "juli",
+          "text": "quieren venir a la pileta"
+        },
+        {
+          "from": "colo",
+          "text": "si insistís"
+        },
+        {
+          "type": "react",
+          "emoji": "😂"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Pileta en lo de Juli",
+          "big": "8 AMIGOS",
+          "sub": "en invierno eran 2 ☀️"
+        },
+        {
+          "from": "juli",
+          "text": "los que no trajeron protector no entran"
+        },
+        {
+          "from": "caro",
+          "text": "ni los que no traen agua"
+        }
+      ],
+      "caption": "en enero todos somos amigos del que tiene pileta ☀️",
+      "hashtags": [
+        "#pileta",
+        "#verano",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "chat-colo-abstemio",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "el colo dijo que hoy no toma y el grupo no lo superó",
+      "messages": [
+        {
+          "from": "colo",
+          "text": "hoy voy pero no tomo"
+        },
+        {
+          "from": "mati",
+          "text": "quién sos"
+        },
+        {
+          "from": "caro",
+          "text": "colo parpadeá dos veces si te secuestraron"
+        },
+        {
+          "type": "react",
+          "emoji": "😂"
+        },
+        {
+          "from": "colo",
+          "text": "quiero ver cómo es la noche entera"
+        },
+        {
+          "from": "juli",
+          "text": "y?"
+        },
+        {
+          "from": "colo",
+          "text": "mati baila horrible"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Colo · sábado",
+          "big": "0 TRAGOS",
+          "sub": "y se acuerda de TODO 👀"
+        },
+        {
+          "from": "mati",
+          "text": "no me gusta esta versión del colo"
+        },
+        {
+          "from": "colo",
+          "text": "tengo videos"
+        }
+      ],
+      "caption": "el amigo que no toma tiene todo el material 👀",
+      "hashtags": [
+        "#amigos",
+        "#sabado",
+        "#humor",
+        "#argentina",
+        "#previa"
+      ]
+    },
+    {
+      "id": "chat-reyes",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "le explicamos al colo que reyes ya no es para nosotros",
+      "messages": [
+        {
+          "from": "colo",
+          "text": "qué piden para reyes"
+        },
+        {
+          "from": "caro",
+          "text": "colo tenés 24 años"
+        },
+        {
+          "from": "colo",
+          "text": "y los zapatos ya los dejé"
+        },
+        {
+          "type": "react",
+          "emoji": "😭"
+        },
+        {
+          "from": "mati",
+          "text": "yo dejé las ojotas"
+        },
+        {
+          "from": "juli",
+          "text": "no lo alienten"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Pedido del Colo",
+          "big": "1 CAMPERA",
+          "sub": "para devolver la ajena 🐪"
+        },
+        {
+          "from": "colo",
+          "text": "los camellos toman agua, yo también"
+        },
+        {
+          "from": "tomi",
+          "text": "lo más responsable que dijiste en tu vida"
+        }
+      ],
+      "caption": "¿vos también dejaste los zapatos? 🐪",
+      "hashtags": [
+        "#reyesmagos",
+        "#enero",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ],
+      "desde": "2027-01-03",
+      "hasta": "2027-01-06"
     }
   ]
 }
