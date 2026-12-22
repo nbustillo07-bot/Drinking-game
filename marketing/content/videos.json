@@ -2401,7 +2401,7 @@
           "emoji": "🚫",
           "broll": [
             "shower water",
-            "bathroom mirror"
+            "hallway door"
           ]
         },
         {
@@ -3183,7 +3183,7 @@
           "emoji": "🥶",
           "broll": [
             "campfire night",
-            "cold winter breath"
+            "winter mountains"
           ]
         },
         {
@@ -3296,8 +3296,8 @@
       "say": "Primera cita, en la casa de ella. Me quedé encerrado en el baño.",
       "emoji": "🚪",
       "broll": [
-        "bathroom door",
-        "bathroom mirror"
+        "door handle",
+        "hallway door"
       ],
       "beats": [
         {
@@ -3307,7 +3307,7 @@
           "emoji": "😰",
           "broll": [
             "clock",
-            "bathroom door"
+            "door handle"
           ]
         },
         {
