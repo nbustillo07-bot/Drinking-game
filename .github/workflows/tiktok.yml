@@ -71,10 +71,14 @@ jobs:
           restore-keys: broll-
       - name: Instalar
         if: steps.cfg.outputs.ok == 'true'
+        timeout-minutes: 20
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -r marketing/requirements.txt
-          python -m playwright install --with-deps chromium
+          # a veces la descarga se cuelga: se corta y se reintenta
+          retry() { for n in 1 2 3; do timeout -k 10 300 "$@" && return 0; echo "Intento $n falló: $*"; sleep 5; done; return 1; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get -o DPkg::Lock::Timeout=60 install -y -qq ffmpeg
+          retry pip install -r marketing/requirements.txt
+          retry python -m playwright install --with-deps chromium
       - name: Muestras para revisar (sin publicar)
         if: steps.cfg.outputs.ok == 'true' && github.event.inputs.preview != ''
         run: |
