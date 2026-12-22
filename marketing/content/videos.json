@@ -1,5 +1,5 @@
 {
-  "_info": "Banco v3 (basado en el análisis de virales: voz + video real que cambia cada 1-2 s, 13-20 s, 30-50 palabras, hook contrario en el primer segundo, demostraciones concretas, línea de tiempo, preguntas que generan comentarios). 'broll' = búsquedas en inglés de objetos y ambientes (nunca gente borracha). Datos: OMS 2023, IARC grupo 1, trago estándar 10 g, 7 kcal/g, ~1 trago estándar por hora, Ley 27.714, 141 SEDRONAR, 107 emergencias. Nunca fomentar tomar. generated.py suma quizzes automáticos.",
+  "_info": "Banco v3 (basado en el análisis de virales: voz + video real que cambia cada 1-2 s, 13-20 s, 30-50 palabras, hook contrario en el primer segundo, demostraciones concretas, línea de tiempo, preguntas que generan comentarios). 'broll' = búsquedas en inglés de objetos y ambientes (nunca gente borracha). Datos: OMS 2023, IARC grupo 1, trago estándar 10 g, 7 kcal/g, ~1 trago estándar por hora, Ley 27.714, 141 SEDRONAR, 107 emergencias. Nunca fomentar tomar. generated.py suma quizzes automáticos. Los v4-* son historias y debates con giro, sin cierre de la app (no_cta), que es el tono que pidió Nico; van antes que los v3 que quedaban.",
   "ctas": [
     "Contá lo tuyo gratis. Link en el perfil.",
     "¿Te animás a ver tus números? Link en el perfil.",
@@ -1343,6 +1343,2166 @@
         "#sabiasque",
         "#humor",
         "#argentina"
+      ]
+    },
+    {
+      "id": "v4-campera",
+      "tag": "Storytime",
+      "hook": "Me llevé una campera ajena y arruiné una relación",
+      "say": "Me llevé una campera que no era mía. Y terminé arruinando una relación.",
+      "emoji": "🧥",
+      "broll": [
+        "jacket hanging",
+        "party lights"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Al otro día reviso el bolsillo. Hay un ticket de un restaurante. Cena para dos.",
+          "big": "CENA PARA 2",
+          "emoji": "🧾",
+          "broll": [
+            "restaurant table night",
+            "receipt paper"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Subo una foto al grupo: ¿de quién es esta campera? La novia de mi amigo contesta primero.",
+          "big": "\"ES DE ÉL\"",
+          "emoji": "📱",
+          "broll": [
+            "phone message night",
+            "phone screen night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Y después pregunta: ¿qué cena para dos?",
+          "big": "UH.",
+          "emoji": "😳",
+          "broll": [
+            "woman looking phone",
+            "empty street night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Él dice que cenó con la madre. La madre está en el grupo familiar. Nunca cenó.",
+          "big": "LA MADRE NO",
+          "emoji": "💀",
+          "broll": [
+            "phone scrolling night",
+            "kitchen night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Hoy no me hablan ninguno de los dos. Y yo sigo con la campera.",
+          "big": "¿LA DEVUELVO?",
+          "emoji": "👇",
+          "broll": [
+            "jacket hanging",
+            "city night lights"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Hice mal en preguntar en el grupo? 👇",
+      "hashtags": [
+        "#storytime",
+        "#amigos",
+        "#chisme",
+        "#argentina",
+        "#humor"
+      ]
+    },
+    {
+      "id": "v4-cuenta-ensalada",
+      "tag": "¿Quién tiene razón?",
+      "hook": "Comió una ensalada y le cobraron 30 lucas",
+      "say": "Ella comió una ensalada y tomó agua. Le cobraron treinta mil pesos.",
+      "emoji": "🥗",
+      "broll": [
+        "salad plate restaurant",
+        "restaurant friends"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Eran ocho. Siete pidieron parrilla, postre y tragos.",
+          "big": "8 PERSONAS",
+          "emoji": "🥩",
+          "broll": [
+            "barbecue grill meat",
+            "restaurant friends"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Llega la cuenta y uno dice: dividimos en partes iguales, es más fácil.",
+          "big": "PARTES IGUALES",
+          "emoji": "💸",
+          "broll": [
+            "restaurant bill",
+            "money counting"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Ella dice que paga lo suyo. Y se hace un silencio terrible.",
+          "big": "SILENCIO",
+          "emoji": "😶",
+          "broll": [
+            "empty restaurant",
+            "restaurant table night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "El que propuso dividir le dice rata adelante de todos. Él había pedido tres platos.",
+          "big": "\"RATA\"",
+          "emoji": "😳",
+          "broll": [
+            "restaurant night",
+            "friends laughing bar"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Ella pagó, se fue, y salió del grupo.",
+          "big": "SALIÓ DEL GRUPO",
+          "emoji": "👇",
+          "broll": [
+            "phone message night",
+            "woman walking night"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Se divide o cada uno paga lo suyo? Se pudre en comentarios 👇",
+      "hashtags": [
+        "#lacuenta",
+        "#amigos",
+        "#debate",
+        "#argentina",
+        "#storytime"
+      ]
+    },
+    {
+      "id": "v4-ex-boda",
+      "tag": "Storytime",
+      "hook": "Mi ex me invitó a su casamiento. Fui.",
+      "say": "Mi ex me invitó a su casamiento. Y yo fui.",
+      "emoji": "💍",
+      "broll": [
+        "wedding party",
+        "wedding table"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Me sentaron en la mesa del fondo, con un tío y tres primos que no conocía.",
+          "big": "MESA 14",
+          "emoji": "🪑",
+          "broll": [
+            "wedding table",
+            "wedding hall"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "El tío me pregunta de dónde conozco a la novia. Le digo: de la facultad.",
+          "big": "\"DE LA FACU\"",
+          "emoji": "😅",
+          "broll": [
+            "wedding guests",
+            "champagne glasses"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Saca el celular y me muestra una foto. Estoy yo, abrazándola, en la casa de él. Tres navidades seguidas.",
+          "big": "3 NAVIDADES",
+          "emoji": "📸",
+          "broll": [
+            "christmas family",
+            "phone screen night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Me dice: yo quería que fueras vos, pibe.",
+          "big": "\"ERAS VOS\"",
+          "emoji": "💔",
+          "broll": [
+            "old man smiling",
+            "wedding lights"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Nos pasamos la noche hablando. Hoy es mi socio.",
+          "big": "MI SOCIO",
+          "emoji": "🤝",
+          "broll": [
+            "handshake",
+            "sunrise city"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Irías al casamiento de tu ex? Sí o no 👇",
+      "hashtags": [
+        "#storytime",
+        "#ex",
+        "#casamiento",
+        "#argentina",
+        "#pov"
+      ]
+    },
+    {
+      "id": "v4-mejor-amigo-ex",
+      "tag": "¿Quién tiene razón?",
+      "hook": "Tu mejor amigo sale con tu ex. ¿Se puede?",
+      "say": "Tu mejor amigo está saliendo con tu ex. ¿Se puede o no se puede?",
+      "emoji": "😳",
+      "broll": [
+        "two friends talking",
+        "couple walking night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Pasaron dos años. Vos ya estás en otra.",
+          "big": "2 AÑOS",
+          "emoji": "📅",
+          "broll": [
+            "calendar",
+            "city street people"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Él te lo cuenta de frente, antes de que te enteres por otro.",
+          "big": "DE FRENTE",
+          "emoji": "🗣️",
+          "broll": [
+            "two friends talking",
+            "coffee table friends"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Vos le decís que está todo bien. Pero dejás de contestarle.",
+          "big": "VISTO",
+          "emoji": "📱",
+          "broll": [
+            "phone message night",
+            "phone screen night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Tus amigos se dividen. La mitad dice código de amigos. La otra mitad: ya fue, superalo.",
+          "big": "50 / 50",
+          "emoji": "⚔️",
+          "broll": [
+            "friends laughing bar",
+            "friends arguing bar"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Y llega el cumple del grupo. Van los tres.",
+          "big": "¿VAS?",
+          "emoji": "👇",
+          "broll": [
+            "birthday cake party",
+            "birthday candles"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Código de amigos o ya fue. Elegí un bando 👇",
+      "hashtags": [
+        "#codigodeamigos",
+        "#debate",
+        "#ex",
+        "#argentina",
+        "#amigos"
+      ]
+    },
+    {
+      "id": "v4-audio-jefe",
+      "tag": "Storytime",
+      "hook": "Le mandé a mi jefe el audio que era para el grupo",
+      "say": "Le mandé a mi jefe un audio que era para el grupo de amigos.",
+      "emoji": "🎙️",
+      "broll": [
+        "phone message",
+        "office night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Domingo a la noche. Audio de un minuto diciendo que el lunes no iba ni loco.",
+          "big": "1:04",
+          "emoji": "🎙️",
+          "broll": [
+            "phone call night",
+            "microphone"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Lo escucho para reírme. Miro arriba. Dice el nombre de mi jefe.",
+          "big": "ERA EL JEFE",
+          "emoji": "💀",
+          "broll": [
+            "shocked face",
+            "phone screen night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Dos tildes. Azules.",
+          "big": "VISTO",
+          "emoji": "👀",
+          "broll": [
+            "phone message night",
+            "phone scrolling night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Me contesta a las once de la noche: yo tampoco tengo ganas. Vení a las once.",
+          "big": "\"VENÍ A LAS 11\"",
+          "emoji": "😂",
+          "broll": [
+            "laptop office morning",
+            "coffee office"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "El mejor jefe que tuve. Renunció al mes.",
+          "big": "RENUNCIÓ",
+          "emoji": "👇",
+          "broll": [
+            "empty office",
+            "office desk"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Qué es lo peor que mandaste al chat equivocado? 👇",
+      "hashtags": [
+        "#storytime",
+        "#trabajo",
+        "#jefe",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-uber-llorando",
+      "tag": "Storytime",
+      "hook": "El chofer del Uber me cambió la noche",
+      "say": "Me subí al Uber llorando, y el chofer me cambió la noche.",
+      "emoji": "🚕",
+      "broll": [
+        "taxi night city",
+        "car window night rain"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Me habían dejado. En mi cumpleaños. Adelante de todos.",
+          "big": "EN MI CUMPLE",
+          "emoji": "🎂",
+          "broll": [
+            "birthday candles",
+            "birthday cake party"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "El chofer no dijo nada. Apagó la app, y paró en una heladería.",
+          "big": "APAGÓ LA APP",
+          "emoji": "🍦",
+          "broll": [
+            "ice cream shop",
+            "ice cream"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Me dice: a mi hija le pasó lo mismo, y me hubiese gustado que alguien le comprara un helado.",
+          "big": "UN HELADO",
+          "emoji": "🥹",
+          "broll": [
+            "ice cream",
+            "street lamp night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Me dejó en la puerta y esperó a que entrara.",
+          "big": "ESPERÓ",
+          "emoji": "🚗",
+          "broll": [
+            "house door night",
+            "car headlights night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Cinco estrellas no alcanzan.",
+          "big": "⭐ x 1000",
+          "emoji": "👇",
+          "broll": [
+            "stars night sky",
+            "sunrise city"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Contame de un desconocido que te salvó la noche 👇",
+      "hashtags": [
+        "#storytime",
+        "#uber",
+        "#argentina",
+        "#historias",
+        "#emocion"
+      ]
+    },
+    {
+      "id": "v4-primo-dj",
+      "tag": "Storytime",
+      "hook": "Contratamos a mi primo de DJ. Error.",
+      "say": "Contratamos a mi primo de DJ para ahorrar plata. Error.",
+      "emoji": "🎧",
+      "broll": [
+        "dj mixing",
+        "dj party"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Cobraba la mitad. Pidió comida para él y para cuatro amigos.",
+          "big": "+4 AMIGOS",
+          "emoji": "🍕",
+          "broll": [
+            "pizza table",
+            "friends eating pizza"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Primera canción: un tema de él. Que hizo él. Que canta él.",
+          "big": "UN TEMA DE ÉL",
+          "emoji": "💀",
+          "broll": [
+            "microphone singer",
+            "recording studio"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "La gente empezó a irse a las doce y media.",
+          "big": "00:30",
+          "emoji": "🚪",
+          "broll": [
+            "empty dance floor",
+            "exit door"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Mi abuela agarró el celular, puso cumbia, y se llenó la pista.",
+          "big": "LA ABUELA",
+          "emoji": "🔥",
+          "broll": [
+            "people dancing party",
+            "dance floor lights"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "El sábado que viene toca ella.",
+          "big": "DJ ABUELA",
+          "emoji": "👑",
+          "broll": [
+            "dj party",
+            "party lights"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "La abuela salvó la fiesta 👑 ¿Qué tema no falla nunca?",
+      "hashtags": [
+        "#storytime",
+        "#dj",
+        "#fiesta",
+        "#abuela",
+        "#humor"
+      ]
+    },
+    {
+      "id": "v4-plata-prestada",
+      "tag": "¿Quién tiene razón?",
+      "hook": "Me debe 200 lucas y se fue de viaje",
+      "say": "Mi amigo me debe doscientas lucas. Y se fue de viaje.",
+      "emoji": "💸",
+      "broll": [
+        "money counting",
+        "airport"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Me dijo que no llegaba a fin de mes. Se las presté el mismo día.",
+          "big": "$200.000",
+          "emoji": "🤝",
+          "broll": [
+            "money counting",
+            "two friends talking"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "A las tres semanas sube una historia. Playa. Trago con sombrillita.",
+          "big": "LA PLAYA",
+          "emoji": "🏖️",
+          "broll": [
+            "beach sunset",
+            "tropical beach"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Le contesto la historia: qué lindo. Me pone un corazón.",
+          "big": "❤️",
+          "emoji": "😐",
+          "broll": [
+            "phone message night",
+            "phone scrolling night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Se lo digo en el grupo, en chiste. Se ofende y dice que lo expuse.",
+          "big": "\"ME EXPUSISTE\"",
+          "emoji": "😳",
+          "broll": [
+            "friends laughing bar",
+            "friends arguing bar"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Ahora el malo soy yo.",
+          "big": "¿SOY EL MALO?",
+          "emoji": "👇",
+          "broll": [
+            "city night lights",
+            "person alone room night"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Se reclama en privado o en el grupo? 👇",
+      "hashtags": [
+        "#amigos",
+        "#plata",
+        "#debate",
+        "#argentina",
+        "#storytime"
+      ]
+    },
+    {
+      "id": "v4-sin-tomar-video",
+      "tag": "Storytime",
+      "hook": "No tomé en toda la noche y tengo todos los videos",
+      "say": "Fui a una fiesta sin tomar nada. Y ahora tengo todos los videos.",
+      "emoji": "📹",
+      "broll": [
+        "party lights",
+        "phone recording concert"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "A la una, el más serio del grupo abrazó a una planta. Le dijo hermano.",
+          "big": "\"HERMANO\"",
+          "emoji": "🪴",
+          "broll": [
+            "house plant",
+            "living room night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "A las dos, dos amigos se juraron amistad eterna. Se habían conocido esa noche.",
+          "big": "AMISTAD ETERNA",
+          "emoji": "🤝",
+          "broll": [
+            "friends hug",
+            "friends laughing bar"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "A las tres, uno le explicó la economía a un perro.",
+          "big": "AL PERRO",
+          "emoji": "🐶",
+          "broll": [
+            "dog looking",
+            "dog couch"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Al otro día, nadie se acordaba de nada.",
+          "big": "NADIE",
+          "emoji": "🤷",
+          "broll": [
+            "morning bed sunlight",
+            "messy room"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Tengo catorce videos. ¿Los subo al grupo o pido rescate?",
+          "big": "14 VIDEOS",
+          "emoji": "👇",
+          "broll": [
+            "phone screen night",
+            "city night lights"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Los subo o pido rescate? 😈 Te leo",
+      "hashtags": [
+        "#storytime",
+        "#amigos",
+        "#fiesta",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-novia-anota",
+      "tag": "Pelea",
+      "hook": "Ella anotó todas las veces que él dijo 'ya salgo'",
+      "say": "Ella anotó durante un mes todas las veces que él dijo: ya salgo.",
+      "emoji": "📋",
+      "broll": [
+        "couple talking kitchen",
+        "phone clock"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Él jura que es puntual. Que ella exagera.",
+          "big": "\"EXAGERÁS\"",
+          "emoji": "🙄",
+          "broll": [
+            "couple arguing",
+            "couple talking kitchen"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Ella saca la lista. Veintiséis veces.",
+          "big": "26 VECES",
+          "emoji": "📋",
+          "broll": [
+            "writing notebook",
+            "notebook pen"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Promedio de demora real: cuarenta y ocho minutos.",
+          "big": "48 MIN",
+          "emoji": "⏰",
+          "broll": [
+            "clock",
+            "hourglass sand"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Récord histórico: el casamiento de la hermana. Llegó al vals.",
+          "big": "LLEGÓ AL VALS",
+          "emoji": "💀",
+          "broll": [
+            "wedding dance",
+            "wedding party"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Él dice que contar eso es de obsesiva. Ella dice que son datos.",
+          "big": "¿QUIÉN TIENE RAZÓN?",
+          "emoji": "👇",
+          "broll": [
+            "couple arguing",
+            "couple sofa"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Etiquetá al del \"ya salgo\" ⏰ ¿Quién tiene razón?",
+      "hashtags": [
+        "#parejas",
+        "#pelea",
+        "#humor",
+        "#argentina",
+        "#puntualidad"
+      ]
+    },
+    {
+      "id": "v4-perro-previa",
+      "tag": "Storytime",
+      "hook": "El vecino vino a quejarse y se quedó hasta las 5",
+      "say": "El vecino vino a quejarse por la música. Y se quedó hasta las cinco.",
+      "emoji": "🚪",
+      "broll": [
+        "knocking door",
+        "apartment building night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Doce y media. Tocan la puerta. Bajamos todo. Nadie respira.",
+          "big": "NADIE RESPIRA",
+          "emoji": "🤫",
+          "broll": [
+            "door hallway",
+            "knocking door"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Es el del sexto. Sesenta años, pantuflas, cara de pocos amigos.",
+          "big": "EL DEL 6TO",
+          "emoji": "😠",
+          "broll": [
+            "apartment hallway",
+            "old man portrait"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Mira para adentro y dice: ¿eso es una guitarra?",
+          "big": "¿UNA GUITARRA?",
+          "emoji": "🎸",
+          "broll": [
+            "acoustic guitar",
+            "guitar player"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Tocó dos horas. Había tenido una banda en los ochenta. Sonaba tremendo.",
+          "big": "TREMENDO",
+          "emoji": "🔥",
+          "broll": [
+            "guitar concert",
+            "vinyl record"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Ahora el que se queja del ruido es el del quinto.",
+          "big": "EL DEL 5TO",
+          "emoji": "👇",
+          "broll": [
+            "apartment building night",
+            "city night lights"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Cómo es tu vecino? Contame lo peor 👇",
+      "hashtags": [
+        "#storytime",
+        "#vecinos",
+        "#musica",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-test-amigos",
+      "tag": "Test",
+      "hook": "4 amigos te llaman a las 4 AM. ¿A quién atendés?",
+      "say": "Cuatro de la mañana. Te llaman cuatro amigos a la vez. Atendés a uno solo.",
+      "emoji": "📞",
+      "broll": [
+        "phone ringing night",
+        "clock night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Uno: perdió las llaves y está en la puerta de su casa.",
+          "big": "1 · LAS LLAVES",
+          "emoji": "🔑",
+          "broll": [
+            "house door night",
+            "keys"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Dos: volvió a hablar con la ex y necesita contarlo.",
+          "big": "2 · LA EX",
+          "emoji": "💔",
+          "broll": [
+            "person alone bench night",
+            "phone message night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Tres: está en la guardia, dice que no es nada.",
+          "big": "3 · LA GUARDIA",
+          "emoji": "🏥",
+          "broll": [
+            "hospital corridor",
+            "ambulance night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Cuatro: tiene un pancho de más y piensa en vos.",
+          "big": "4 · EL PANCHO",
+          "emoji": "🌭",
+          "broll": [
+            "hot dog",
+            "street food night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Todos dicen el tres. Mentira. Sé sincero.",
+          "big": "SÉ SINCERO",
+          "emoji": "👇",
+          "broll": [
+            "city night lights",
+            "phone ringing night"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "1, 2, 3 o 4. Sin mentir 👇",
+      "hashtags": [
+        "#test",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#elegí"
+      ]
+    },
+    {
+      "id": "v4-tres-anos-grupo",
+      "tag": "Storytime",
+      "hook": "Salí del grupo y nadie se dio cuenta en 11 días",
+      "say": "Me fui del grupo de amigos. Tardaron once días en darse cuenta.",
+      "emoji": "👻",
+      "broll": [
+        "phone scrolling night",
+        "person alone couch night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Me cansé de proponer planes y que me claven el visto.",
+          "big": "VISTO",
+          "emoji": "👀",
+          "broll": [
+            "phone message night",
+            "phone screen night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Día uno: nada. Día tres: nada. Día siete: nada.",
+          "big": "DÍA 7: NADA",
+          "emoji": "📅",
+          "broll": [
+            "calendar",
+            "empty room"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Día once. Me escribe uno: che, ¿vos traés el parlante el sábado?",
+          "big": "EL PARLANTE",
+          "emoji": "🔊",
+          "broll": [
+            "speaker music",
+            "bluetooth speaker"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "No preguntó cómo estaba. Preguntó por el parlante.",
+          "big": "NI CÓMO ESTÁS",
+          "emoji": "💔",
+          "broll": [
+            "person alone room night",
+            "rain window night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "¿Le contesto, o le vendo el parlante?",
+          "big": "¿QUÉ HAGO?",
+          "emoji": "👇",
+          "broll": [
+            "speaker music",
+            "city night lights"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Contestás o vendés el parlante? 👇",
+      "hashtags": [
+        "#storytime",
+        "#amigos",
+        "#grupo",
+        "#argentina",
+        "#pov"
+      ]
+    },
+    {
+      "id": "v4-profe",
+      "tag": "Storytime",
+      "hook": "Me crucé a mi profe de matemática en un boliche",
+      "say": "Me crucé a mi profe de matemática en el boliche. Al que me llevó a marzo.",
+      "emoji": "🤓",
+      "broll": [
+        "nightclub",
+        "disco lights"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Me ve. Me reconoce. Me señala desde la otra punta de la pista.",
+          "big": "ME SEÑALÓ",
+          "emoji": "👉",
+          "broll": [
+            "dance floor lights",
+            "nightclub"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Se acerca y me grita al oído: ¿aprendiste a factorizar?",
+          "big": "¿FACTORIZAR?",
+          "emoji": "💀",
+          "broll": [
+            "blackboard math",
+            "math formulas"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Le digo que no. Me dice: yo tampoco, lo leía del libro.",
+          "big": "\"YO TAMPOCO\"",
+          "emoji": "😳",
+          "broll": [
+            "old books",
+            "open book"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Bailamos tres temas. Me presentó a la profe de lengua.",
+          "big": "LA DE LENGUA",
+          "emoji": "🕺",
+          "broll": [
+            "people dancing party",
+            "disco lights"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Resulta que están casados. Todo el secundario sin saberlo.",
+          "big": "CASADOS",
+          "emoji": "💍",
+          "broll": [
+            "wedding rings",
+            "school hallway"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿A qué profe te cruzaste donde no esperabas? 👇",
+      "hashtags": [
+        "#storytime",
+        "#profesores",
+        "#secundaria",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-gana-discusion",
+      "tag": "Debate",
+      "hook": "Si llegás tarde, ¿pagás vos?",
+      "say": "Propuesta para tu grupo de amigos: el que llega tarde, paga.",
+      "emoji": "⏰",
+      "broll": [
+        "clock",
+        "restaurant friends"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Diez minutos: tolerancia. Es Argentina.",
+          "big": "10 MIN: OK",
+          "emoji": "😇",
+          "broll": [
+            "clock",
+            "city street people"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Media hora: pagás las papas.",
+          "big": "30 MIN: PAPAS",
+          "emoji": "🍟",
+          "broll": [
+            "french fries",
+            "bar table food"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Una hora: pagás las papas y pedís perdón parado.",
+          "big": "1 HORA: PERDÓN",
+          "emoji": "🧎",
+          "broll": [
+            "friends laughing bar",
+            "restaurant friends"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Si dijiste estoy a cinco, y estabas en la ducha: expulsión.",
+          "big": "EXPULSIÓN",
+          "emoji": "🚫",
+          "broll": [
+            "shower water",
+            "bathroom mirror"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "¿Se aprueba la ley, o el que la rompe sos vos?",
+          "big": "¿SE APRUEBA?",
+          "emoji": "👇",
+          "broll": [
+            "voting hands",
+            "city night lights"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Mandáselo al que siempre dice \"estoy a 5\" ⏰",
+      "hashtags": [
+        "#amigos",
+        "#puntualidad",
+        "#debate",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-mapa-ubicacion",
+      "tag": "Storytime",
+      "hook": "Me compartió la ubicación y se olvidó de apagarla",
+      "say": "Me compartió la ubicación para que llegue a la fiesta. Y se olvidó de apagarla.",
+      "emoji": "📍",
+      "broll": [
+        "map phone",
+        "phone screen night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Al otro día dice en el grupo: hoy me quedo en casa, estoy muerto.",
+          "big": "\"ESTOY MUERTO\"",
+          "emoji": "🛌",
+          "broll": [
+            "bed bedroom",
+            "phone message night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Miro el puntito. El puntito está en la costa.",
+          "big": "EN LA COSTA",
+          "emoji": "🏖️",
+          "broll": [
+            "beach waves",
+            "highway drive"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Le pregunto qué hace. Me dice: viendo una serie.",
+          "big": "\"UNA SERIE\"",
+          "emoji": "📺",
+          "broll": [
+            "television night",
+            "couch tv"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Le mando: qué lindo el mar, ¿no?",
+          "big": "¿Y EL MAR?",
+          "emoji": "🌊",
+          "broll": [
+            "ocean waves",
+            "beach sunset"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Se quedó en línea cuatro minutos sin contestar. Estaba con mi hermana.",
+          "big": "MI HERMANA",
+          "emoji": "💀",
+          "broll": [
+            "couple beach",
+            "shocked face"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Contás o te hacés el que no viste nada? 👇",
+      "hashtags": [
+        "#storytime",
+        "#ubicacion",
+        "#chisme",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-abuela-truco",
+      "tag": "Storytime",
+      "hook": "Mi abuela le sacó 40 lucas al truco a mis amigos",
+      "say": "Mi abuela les sacó cuarenta lucas al truco a mis amigos.",
+      "emoji": "🃏",
+      "broll": [
+        "playing cards",
+        "cards table"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Vinieron a casa. Ella pregunta, con voz de buenita: ¿me enseñan?",
+          "big": "\"¿ME ENSEÑAN?\"",
+          "emoji": "👵",
+          "broll": [
+            "old woman smiling",
+            "kitchen table"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Le explicaron las señas. Le explicaron el envido. La dejaron ganar una.",
+          "big": "LA DEJARON GANAR",
+          "emoji": "😇",
+          "broll": [
+            "playing cards",
+            "cards hands"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Después cantó falta envido con veinte. Mirándolos a los ojos.",
+          "big": "FALTA ENVIDO",
+          "emoji": "😳",
+          "broll": [
+            "poker face",
+            "cards table"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Se achicaron los dos.",
+          "big": "SE ACHICARON",
+          "emoji": "💀",
+          "broll": [
+            "friends table",
+            "money counting"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Había sido campeona del club del barrio. Once años.",
+          "big": "11 AÑOS",
+          "emoji": "👑",
+          "broll": [
+            "trophy",
+            "old photo album"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Nunca subestimes a una abuela 👵 ¿A qué juega la tuya?",
+      "hashtags": [
+        "#storytime",
+        "#truco",
+        "#abuela",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-asado-vegana",
+      "tag": "¿Quién tiene razón?",
+      "hook": "Llevó a su novia vegana al asado y nadie avisó",
+      "say": "Llevó a la novia vegana al asado. Y no le avisó a nadie.",
+      "emoji": "🥕",
+      "broll": [
+        "barbecue grill meat",
+        "barbecue friends"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "El asador estaba desde las diez de la mañana con el fuego.",
+          "big": "DESDE LAS 10",
+          "emoji": "🔥",
+          "broll": [
+            "fire embers",
+            "barbecue grill meat"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Ella dice: yo no como carne. Se escuchó el ruido de las brasas.",
+          "big": "LAS BRASAS",
+          "emoji": "😶",
+          "broll": [
+            "fire embers",
+            "smoke grill"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "El asador agarra un morrón, un huevo, y dice: dejame a mí. Le dicen que el huevo tampoco.",
+          "big": "EL HUEVO TAMPOCO",
+          "emoji": "💀",
+          "broll": [
+            "grilled vegetables",
+            "red pepper"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Le hizo unas berenjenas a la parrilla que se terminaron antes que el vacío.",
+          "big": "LAS BERENJENAS",
+          "emoji": "🔥",
+          "broll": [
+            "eggplant grill",
+            "grilled vegetables"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Ahora las piden todos los domingos. ¿Tenía que avisar, sí o no?",
+          "big": "¿AVISAR?",
+          "emoji": "👇",
+          "broll": [
+            "friends eating outdoors",
+            "barbecue friends"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Se avisa o no se avisa? 👇",
+      "hashtags": [
+        "#asado",
+        "#vegano",
+        "#debate",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-99-porciento",
+      "tag": "Test",
+      "hook": "El 99% de los grupos tiene a estos 5",
+      "say": "Tu grupo de amigos tiene a estos cinco. Decime cuál sos.",
+      "emoji": "👥",
+      "broll": [
+        "friends laughing bar",
+        "friends walking night city"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "El que organiza todo, y se enoja porque nadie contesta.",
+          "big": "1 · EL QUE ORGANIZA",
+          "emoji": "📋",
+          "broll": [
+            "writing notebook",
+            "phone message"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "El que dice voy, y no va.",
+          "big": "2 · EL \"VOY\"",
+          "emoji": "👻",
+          "broll": [
+            "empty chair",
+            "empty street night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "El que no toma, maneja, y conoce todos los secretos.",
+          "big": "3 · EL QUE MANEJA",
+          "emoji": "🚗",
+          "broll": [
+            "car driving night city",
+            "car keys"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "El que desaparece a la una y manda foto desde otro cumpleaños.",
+          "big": "4 · EL FANTASMA",
+          "emoji": "🌫️",
+          "broll": [
+            "birthday cake party",
+            "city street people"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Y el que está viendo este video, y no se hace cargo.",
+          "big": "5 · VOS",
+          "emoji": "👇",
+          "broll": [
+            "phone message night",
+            "city night lights"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Etiquetá uno por uno 👇 ¿Cuál sos?",
+      "hashtags": [
+        "#tiposdeamigos",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#test"
+      ]
+    },
+    {
+      "id": "v4-cumple-olvidado",
+      "tag": "Storytime",
+      "hook": "Nadie se acordó de mi cumple. Hasta las 23:50.",
+      "say": "Nadie se acordó de mi cumpleaños. Hasta las once y cincuenta de la noche.",
+      "emoji": "🎂",
+      "broll": [
+        "birthday candles",
+        "person alone room night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Todo el día mirando el celular. Mi vieja y el banco.",
+          "big": "MI VIEJA Y EL BANCO",
+          "emoji": "🏦",
+          "broll": [
+            "phone scrolling night",
+            "coffee kitchen"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "A la tarde escribo en el grupo: qué hacen hoy. Nada, todos ocupados.",
+          "big": "\"OCUPADOS\"",
+          "emoji": "💔",
+          "broll": [
+            "phone message night",
+            "rain window"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Once y cincuenta, tocan timbre. Pienso: el delivery.",
+          "big": "23:50",
+          "emoji": "🔔",
+          "broll": [
+            "house door night",
+            "knocking door"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Eran quince. Con una torta que decía el nombre de otro.",
+          "big": "DE OTRO",
+          "emoji": "😭",
+          "broll": [
+            "birthday cake party",
+            "birthday cake"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Era la única que quedaba. Feliz cumple, Ramiro.",
+          "big": "FELIZ CUMPLE RAMIRO",
+          "emoji": "🎉",
+          "broll": [
+            "birthday candles",
+            "friends hug"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Feliz cumple Ramiro 🎂 ¿Alguna vez se olvidaron del tuyo?",
+      "hashtags": [
+        "#storytime",
+        "#cumpleaños",
+        "#amigos",
+        "#argentina",
+        "#humor"
+      ]
+    },
+    {
+      "id": "v4-30-dias-apuesta",
+      "tag": "Storytime",
+      "hook": "Apostamos un mes sin tomar. Perdió el menos pensado.",
+      "say": "Apostamos con mis amigos un mes sin tomar. Perdió el que menos pensás.",
+      "emoji": "🏆",
+      "broll": [
+        "friends handshake",
+        "calendar"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Somos cinco. El que pierde lava los platos de todos los asados del año.",
+          "big": "LOS PLATOS",
+          "emoji": "🍽️",
+          "broll": [
+            "washing dishes",
+            "barbecue friends"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Semana uno: todos crecidos. Semana dos: todos conociendo gaseosas nuevas.",
+          "big": "SEMANA 2",
+          "emoji": "🥤",
+          "broll": [
+            "soda glass ice",
+            "lemonade"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "El más fiestero llega invicto. Dice que nunca durmió tan bien.",
+          "big": "INVICTO",
+          "emoji": "😴",
+          "broll": [
+            "man sleeping bed",
+            "morning bed sunlight"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Día veintinueve. Cae el que anotaba. El árbitro.",
+          "big": "EL ÁRBITRO",
+          "emoji": "💀",
+          "broll": [
+            "whistle referee",
+            "notebook pen"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Fue con la sidra del cumple de la tía. Y se anotó solo.",
+          "big": "SE ANOTÓ SOLO",
+          "emoji": "🫡",
+          "broll": [
+            "washing dishes",
+            "birthday cake"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Quién cae primero en tu grupo? Etiquetalo 👇",
+      "hashtags": [
+        "#apuesta",
+        "#amigos",
+        "#retosano",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-mozo-secreto",
+      "tag": "Storytime",
+      "hook": "Fui mozo 3 años. Esto pasa en tu mesa.",
+      "say": "Fui mozo tres años. Te cuento lo que vemos cuando salís con tus amigos.",
+      "emoji": "🤵",
+      "broll": [
+        "waiter restaurant",
+        "restaurant night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Sabemos quién va a pagar antes de que se sienten.",
+          "big": "QUIÉN PAGA",
+          "emoji": "💳",
+          "broll": [
+            "credit card payment",
+            "restaurant table night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Sabemos cuándo es primera cita. Los dos piden lo que se come sin ensuciarse.",
+          "big": "PRIMERA CITA",
+          "emoji": "🍝",
+          "broll": [
+            "couple dinner restaurant",
+            "pasta plate"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Sabemos cuándo se van a pelear. Uno deja de comer pan.",
+          "big": "DEJA EL PAN",
+          "emoji": "🥖",
+          "broll": [
+            "bread basket",
+            "couple arguing"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Y siempre hay uno que ayuda a juntar los platos. Ese es el que más propina deja.",
+          "big": "EL QUE AYUDA",
+          "emoji": "🙌",
+          "broll": [
+            "stacked plates",
+            "waiter restaurant"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "¿Vos qué hacés: ayudás, o mirás el celu?",
+          "big": "¿VOS?",
+          "emoji": "👇",
+          "broll": [
+            "phone table restaurant",
+            "restaurant friends"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Ayudás a juntar los platos? Sin mentir 👇",
+      "hashtags": [
+        "#mozo",
+        "#restaurante",
+        "#storytime",
+        "#argentina",
+        "#trabajo"
+      ]
+    },
+    {
+      "id": "v4-foto-close",
+      "tag": "¿Quién tiene razón?",
+      "hook": "Subió una foto donde salió bien solo ella",
+      "say": "Subió una foto del grupo donde la única que salió bien es ella.",
+      "emoji": "📸",
+      "broll": [
+        "friends selfie",
+        "taking photo phone"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Vos salís con los ojos cerrados. Tu amigo, masticando.",
+          "big": "MASTICANDO",
+          "emoji": "😑",
+          "broll": [
+            "friends selfie",
+            "eating burger"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Le pedís que la borre. Dice: pero si salieron re lindos.",
+          "big": "\"RE LINDOS\"",
+          "emoji": "🙄",
+          "broll": [
+            "phone message night",
+            "phone screen night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Tenía otras cuarenta fotos. En doce salían bien todos.",
+          "big": "12 BUENAS",
+          "emoji": "📸",
+          "broll": [
+            "taking photo phone",
+            "photo gallery"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Tu venganza: subís una donde salís bien solo vos.",
+          "big": "VENGANZA",
+          "emoji": "😈",
+          "broll": [
+            "phone screen night",
+            "friends selfie"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Se bloquearon. Son amigas desde jardín. ¿Quién empezó?",
+          "big": "¿QUIÉN EMPEZÓ?",
+          "emoji": "👇",
+          "broll": [
+            "two friends talking",
+            "city night lights"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Etiquetá a la amiga que hace esto 📸",
+      "hashtags": [
+        "#amigas",
+        "#fotos",
+        "#debate",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-carpooling",
+      "tag": "Storytime",
+      "hook": "Se subió al auto equivocado y se hizo amigo",
+      "say": "Mi amigo salió del boliche y se subió al auto equivocado.",
+      "emoji": "🚙",
+      "broll": [
+        "car door night",
+        "car headlights night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Se sentó atrás, se puso el cinturón, y dijo: cuando quieran.",
+          "big": "\"CUANDO QUIERAN\"",
+          "emoji": "😌",
+          "broll": [
+            "car interior night",
+            "seat belt"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Adelante iba una familia volviendo de un casamiento.",
+          "big": "UNA FAMILIA",
+          "emoji": "👪",
+          "broll": [
+            "family car",
+            "wedding party"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "En vez de asustarse, el padre le pregunta: ¿para dónde vas, pibe?",
+          "big": "¿PARA DÓNDE?",
+          "emoji": "🥹",
+          "broll": [
+            "car driving night city",
+            "highway night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Lo dejaron en la puerta de su casa. Con una bolsita de souvenirs.",
+          "big": "CON SOUVENIR",
+          "emoji": "🎁",
+          "broll": [
+            "gift bag",
+            "house door night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Ese domingo comió ravioles con ellos.",
+          "big": "LOS RAVIOLES",
+          "emoji": "🍝",
+          "broll": [
+            "pasta plate",
+            "family dinner"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Esto solo pasa en Argentina 🇦🇷 ¿Te pasó algo así?",
+      "hashtags": [
+        "#storytime",
+        "#argentina",
+        "#humor",
+        "#boliche",
+        "#amigos"
+      ]
+    },
+    {
+      "id": "v4-regla-celular",
+      "tag": "Debate",
+      "hook": "Pusimos todos los celulares en el medio de la mesa",
+      "say": "Pusimos todos los celulares en el medio de la mesa. El que toca el suyo, paga.",
+      "emoji": "📵",
+      "broll": [
+        "phone table",
+        "restaurant friends"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Minuto cinco: incómodo. Nadie sabe qué hacer con las manos.",
+          "big": "MINUTO 5",
+          "emoji": "😬",
+          "broll": [
+            "hands table",
+            "restaurant table night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Minuto veinte: alguien cuenta una historia que nadie sabía.",
+          "big": "MINUTO 20",
+          "emoji": "👀",
+          "broll": [
+            "campfire friends",
+            "friends laughing bar"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Vibra un celular. En la pantalla dice: mi amor. Era el soltero.",
+          "big": "\"MI AMOR\"",
+          "emoji": "💀",
+          "broll": [
+            "phone ringing",
+            "shocked face"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Lo dejó sonar. Prefirió no pagar a contestar.",
+          "big": "LO DEJÓ SONAR",
+          "emoji": "😂",
+          "broll": [
+            "phone table",
+            "friends laughing bar"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "¿Tu grupo aguanta una cena así, o paga alguien en dos minutos?",
+          "big": "¿AGUANTÁS?",
+          "emoji": "👇",
+          "broll": [
+            "restaurant friends",
+            "city night lights"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Quién paga primero en tu grupo? Etiquetalo 📵",
+      "hashtags": [
+        "#amigos",
+        "#celular",
+        "#reto",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-viaje-valija",
+      "tag": "¿Quién tiene razón?",
+      "hook": "Viaje de 3 días. Llevó 2 valijas. Le pidió ropa a todos.",
+      "say": "Viaje de tres días. Llevó dos valijas. Y le pidió ropa a todos.",
+      "emoji": "🧳",
+      "broll": [
+        "suitcase travel",
+        "packing suitcase"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "El baúl entero es de ella. Nosotros, con las mochilas en la falda.",
+          "big": "EN LA FALDA",
+          "emoji": "🎒",
+          "broll": [
+            "car trunk luggage",
+            "road trip"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Llegamos. Abre la valija. Cuatro pares de zapatos. Ningún abrigo.",
+          "big": "0 ABRIGOS",
+          "emoji": "👠",
+          "broll": [
+            "shoes",
+            "packing suitcase"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Hacía ocho grados. A la noche tenía mi buzo, y el de mi hermano.",
+          "big": "8 GRADOS",
+          "emoji": "🥶",
+          "broll": [
+            "campfire night",
+            "cold winter breath"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "En las fotos salió mejor que nosotros. Con nuestra ropa.",
+          "big": "CON MI BUZO",
+          "emoji": "📸",
+          "broll": [
+            "friends selfie",
+            "taking photo phone"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Dice que lo lavó. Pasaron cuatro meses.",
+          "big": "4 MESES",
+          "emoji": "👇",
+          "broll": [
+            "laundry",
+            "calendar"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Etiquetá a la persona que tiene tu buzo 🧥",
+      "hashtags": [
+        "#viaje",
+        "#amigas",
+        "#humor",
+        "#argentina",
+        "#vacaciones"
+      ]
+    },
+    {
+      "id": "v4-grito-gol",
+      "tag": "Storytime",
+      "hook": "Grité un gol en un velorio",
+      "say": "Grité un gol en un velorio. Dejame explicar.",
+      "emoji": "⚽",
+      "broll": [
+        "football stadium",
+        "soccer ball"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Era el tío abuelo de un amigo. Fui a acompañar. Jugaba la selección.",
+          "big": "LA SELECCIÓN",
+          "emoji": "🇦🇷",
+          "broll": [
+            "argentina flag",
+            "soccer ball"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Yo tenía el celular en el bolsillo, con un auricular solo.",
+          "big": "1 AURICULAR",
+          "emoji": "🎧",
+          "broll": [
+            "headphones",
+            "phone pocket"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Minuto noventa. Silencio total. Y yo: ¡goool!",
+          "big": "MINUTO 90",
+          "emoji": "💀",
+          "broll": [
+            "football goal",
+            "football stadium"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Se dan vuelta todos. La viuda me mira y pregunta: ¿quién lo hizo?",
+          "big": "¿QUIÉN LO HIZO?",
+          "emoji": "😳",
+          "broll": [
+            "candles dark",
+            "old woman portrait"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Lo pusimos en la tele. Dijo que él hubiese querido eso.",
+          "big": "ÉL LO QUERRÍA",
+          "emoji": "🥹",
+          "broll": [
+            "television football",
+            "argentina flag"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Argentina no lo entenderías 🇦🇷 ¿Dónde gritaste un gol que no debías?",
+      "hashtags": [
+        "#futbol",
+        "#argentina",
+        "#storytime",
+        "#seleccion",
+        "#humor"
+      ]
+    },
+    {
+      "id": "v4-llave-bano",
+      "tag": "Storytime",
+      "hook": "Quedé encerrado en el baño de una primera cita",
+      "say": "Primera cita, en la casa de ella. Me quedé encerrado en el baño.",
+      "emoji": "🚪",
+      "broll": [
+        "bathroom door",
+        "bathroom mirror"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "La puerta no abre. Pasan diez minutos. Ella piensa lo peor.",
+          "big": "10 MINUTOS",
+          "emoji": "😰",
+          "broll": [
+            "clock",
+            "bathroom door"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Le escribo por mensaje, desde el baño: estoy bien, es la puerta.",
+          "big": "\"ES LA PUERTA\"",
+          "emoji": "📱",
+          "broll": [
+            "phone message night",
+            "phone screen"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Llama al padre. El padre viene con la caja de herramientas.",
+          "big": "EL PADRE",
+          "emoji": "🧰",
+          "broll": [
+            "toolbox",
+            "door handle"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Lo conocí por debajo de la puerta. Me pasó un destornillador y me preguntó de qué cuadro era.",
+          "big": "¿DE QUÉ CUADRO?",
+          "emoji": "💀",
+          "broll": [
+            "screwdriver",
+            "soccer ball"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Contesté bien. Llevamos dos años.",
+          "big": "2 AÑOS",
+          "emoji": "❤️",
+          "broll": [
+            "couple walking night",
+            "couple beach"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Cuál fue tu peor primera cita? Te leo 👇",
+      "hashtags": [
+        "#storytime",
+        "#primeracita",
+        "#parejas",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-ranking-mentiras",
+      "tag": "Ranking",
+      "hook": "Las 5 mentiras más dichas un sábado",
+      "say": "Las cinco mentiras más dichas un sábado a la noche.",
+      "emoji": "🤥",
+      "broll": [
+        "city night lights",
+        "friends walking night city"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Cinco: estoy a dos cuadras.",
+          "big": "5 · A 2 CUADRAS",
+          "emoji": "📍",
+          "broll": [
+            "city street night",
+            "walking street night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Cuatro: no le voy a escribir a mi ex.",
+          "big": "4 · NO LE ESCRIBO",
+          "emoji": "📱",
+          "broll": [
+            "phone message night",
+            "person alone bench night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Tres: yo invito la próxima.",
+          "big": "3 · LA PRÓXIMA",
+          "emoji": "💸",
+          "broll": [
+            "restaurant bill",
+            "bar table food"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Dos: tomé dos.",
+          "big": "2 · \"TOMÉ DOS\"",
+          "emoji": "🤥",
+          "broll": [
+            "bar counter",
+            "beer glasses toast"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Y la número uno: mañana arranco el gimnasio. ¿Cuál falta?",
+          "big": "1 · EL GYM",
+          "emoji": "👇",
+          "broll": [
+            "gym weights",
+            "treadmill"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "¿Cuál dijiste el último sábado? 🤥",
+      "hashtags": [
+        "#ranking",
+        "#sabado",
+        "#mentiras",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "v4-hermano-mayor",
+      "tag": "Storytime",
+      "hook": "Mi hermano me fue a buscar y no me dijo nada",
+      "say": "Llamé a mi hermano a las cuatro de la mañana para que me venga a buscar.",
+      "emoji": "🚗",
+      "broll": [
+        "phone ringing night",
+        "empty street night"
+      ],
+      "beats": [
+        {
+          "type": "big",
+          "say": "Hacía un mes que no nos hablábamos. Una pelea tonta.",
+          "big": "1 MES",
+          "emoji": "📅",
+          "broll": [
+            "calendar",
+            "person alone room night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Atendió al primer tono. Dijo: mandame dónde estás.",
+          "big": "PRIMER TONO",
+          "emoji": "📞",
+          "broll": [
+            "phone message night",
+            "car keys"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Llegó en pijama. Con una botella de agua y un paquete de galletitas.",
+          "big": "EN PIJAMA",
+          "emoji": "💧",
+          "broll": [
+            "water bottle",
+            "car headlights night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "Todo el viaje en silencio. Y en la puerta me dice: siempre llamame.",
+          "big": "\"SIEMPRE LLAMAME\"",
+          "emoji": "🥹",
+          "broll": [
+            "car driving night city",
+            "house door night"
+          ]
+        },
+        {
+          "type": "big",
+          "say": "No hablamos nunca más de la pelea.",
+          "big": "NUNCA MÁS",
+          "emoji": "🫂",
+          "broll": [
+            "brothers hug",
+            "sunrise city"
+          ]
+        }
+      ],
+      "no_cta": true,
+      "caption": "Etiquetá a la persona que te iría a buscar a las 4 AM ❤️",
+      "hashtags": [
+        "#storytime",
+        "#hermanos",
+        "#familia",
+        "#argentina",
+        "#emocion"
       ]
     },
     {
