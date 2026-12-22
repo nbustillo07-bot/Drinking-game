@@ -21,6 +21,9 @@ on:
       preview:
         description: "Solo generar los próximos N sin publicar (para revisarlos en Artifacts)"
         default: ""
+      estado:
+        description: "Solo mostrar qué pasó con los últimos videos en Buffer, sin publicar (true/false)"
+        default: "false"
 
 permissions:
   contents: write
@@ -42,12 +45,15 @@ jobs:
           if [ -z "$BUFFER_API_KEY" ] || [ -z "$TIKTOK2_CHANNEL" ]; then echo "Falta el secreto BUFFER2_API_KEY o la variable TIKTOK2_CHANNEL: no hago nada."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.cfg.outputs.ok == 'true' || github.event.inputs.preview != ''
+      - name: Estado en Buffer
+        if: steps.cfg.outputs.ok == 'true' && github.event.inputs.estado == 'true'
+        run: python3 tiktok2/estado.py
       - name: Traer qué videos ya salieron (rama tiktok2-state)
-        if: steps.cfg.outputs.ok == 'true' || github.event.inputs.preview != ''
+        if: steps.cfg.outputs.ok == 'true' && github.event.inputs.estado != 'true' || github.event.inputs.preview != ''
         run: |
           git fetch origin tiktok2-state && git show FETCH_HEAD:state.json > tiktok2/content/state.json || echo '{"done": []}' > tiktok2/content/state.json
       - name: Instalar
-        if: steps.cfg.outputs.ok == 'true' || github.event.inputs.preview != ''
+        if: steps.cfg.outputs.ok == 'true' && github.event.inputs.estado != 'true' || github.event.inputs.preview != ''
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
           pip install pillow numpy
@@ -55,7 +61,7 @@ jobs:
         if: github.event.inputs.preview != ''
         run: python tiktok2/make.py --preview "${{ github.event.inputs.preview }}"
       - name: Generar y programar en Buffer
-        if: steps.cfg.outputs.ok == 'true' && github.event.inputs.preview == ''
+        if: steps.cfg.outputs.ok == 'true' && github.event.inputs.estado != 'true' && github.event.inputs.preview == ''
         run: |
           N="${{ github.event.inputs.count }}"; N="${N:-$PER_DAY}"
           FLAGS=""
@@ -67,14 +73,14 @@ jobs:
           fi
           for i in $(seq "$START" "$N"); do python tiktok2/make.py --publish --slot "$i" $FLAGS; done
       - name: Guardar qué videos salieron
-        if: always() && steps.cfg.outputs.ok == 'true' && github.event.inputs.preview == ''
+        if: always() && steps.cfg.outputs.ok == 'true' && github.event.inputs.estado != 'true' && github.event.inputs.preview == ''
         run: |
           cp tiktok2/content/state.json /tmp/state.json
           git config user.name "tiktok-bot"; git config user.email "tiktok-bot@users.noreply.github.com"
           git checkout --orphan tiktok2-state-tmp && git rm -rfq . && cp /tmp/state.json state.json
           git add state.json && git commit -qm "Videos publicados (cuenta 2)" && git push -f origin HEAD:tiktok2-state
       - uses: actions/upload-artifact@v4
-        if: always() && (steps.cfg.outputs.ok == 'true' || github.event.inputs.preview != '')
+        if: always() && ((steps.cfg.outputs.ok == 'true' && github.event.inputs.estado != 'true') || github.event.inputs.preview != '')
         with:
           name: videos-cuenta-2
           path: tiktok2/out/*/video.mp4

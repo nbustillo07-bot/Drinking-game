@@ -47,6 +47,17 @@ def load_state():
     return json.loads(STATE.read_text()) if STATE.exists() else {"done": []}
 
 
+def hoy():
+    return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date().isoformat()  # Argentina
+
+
+def pendientes(videos, done, dia=None):
+    """Guiones sin publicar que sirven ese día. Los de fecha especial (Navidad, Año Nuevo, Reyes)
+    llevan "desde" y/o "hasta" (AAAA-MM-DD) para que no salgan antes ni después de tiempo."""
+    dia = dia or hoy()
+    return [v for v in videos if v["id"] not in done and v.get("desde", dia) <= dia <= v.get("hasta", dia)]
+
+
 def seed_of(v):
     return sum(map(ord, v["id"]))
 
@@ -101,16 +112,17 @@ def main():
         for v in videos:
             mark = f"✓ {done[v['id']]['date']}" if v["id"] in done else "·"
             print(f"{mark:14} {v['format']:8} {v['id']:26} {v['hook']}")
-        print(f"\nQuedan {sum(v['id'] not in done for v in videos)} sin publicar.")
+        vivos = [v for v in videos if v["id"] not in done and v.get("hasta", hoy()) >= hoy()]
+        print(f"\nQuedan {len(vivos)} sin publicar ({len(pendientes(videos, done))} sirven para hoy).")
         return
     if a.preview:
-        for v in [v for v in videos if v["id"] not in done][: a.preview]:
+        for v in pendientes(videos, done)[: a.preview]:
             build(v, people)
         return
     if a.id:
         v = next(v for v in videos if v["id"] == a.id)
     else:
-        left = [v for v in videos if v["id"] not in done]
+        left = pendientes(videos, done)
         if not left:
             raise SystemExit("No quedan guiones nuevos: pedile a Claude un lote nuevo para tiktok2/content/.")
         v = left[0]

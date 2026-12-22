@@ -442,6 +442,852 @@
         "#argentina",
         "#app"
       ]
+    },
+    {
+      "id": "wr-familia-navidad",
+      "hook": "el wrapped de navidad de mi familia 🎄",
+      "slides": [
+        {
+          "label": "veces que preguntaron \"¿y la novia?\"",
+          "big": "7",
+          "sub": "la tía sola hizo 5"
+        },
+        {
+          "label": "discusiones de política",
+          "big": "3",
+          "sub": "todas empezó el mismo tío"
+        },
+        {
+          "label": "primer plato en terminarse",
+          "big": "vitel toné",
+          "sub": "a las 21:50",
+          "count": false
+        },
+        {
+          "label": "el pan dulce",
+          "big": "sigue ahí",
+          "sub": "va a llegar a marzo",
+          "count": false
+        },
+        {
+          "label": "hora del brindis",
+          "big": "00:03",
+          "sub": "por discutir qué reloj andaba bien",
+          "count": false
+        }
+      ],
+      "caption": "¿a qué hora brindan en tu casa? 🎄",
+      "hashtags": [
+        "#navidad",
+        "#familia",
+        "#wrapped",
+        "#humor",
+        "#argentina"
+      ],
+      "hasta": "2026-12-26",
+      "end_label": "¿y tu familia?"
+    },
+    {
+      "id": "wr-hielo",
+      "hook": "el resumen del año del encargado del hielo 🧊",
+      "slides": [
+        {
+          "label": "bolsas de hielo compradas",
+          "big": "38",
+          "sub": "en un solo año"
+        },
+        {
+          "label": "bolsas que llegaron enteras",
+          "big": "4",
+          "sub": "el resto fue agua fría"
+        },
+        {
+          "label": "veces que dijo \"ya salgo\"",
+          "big": "61",
+          "sub": "desde la cama"
+        },
+        {
+          "label": "su kiosco de confianza",
+          "big": "el de la vuelta",
+          "sub": "ya lo saludan por el nombre",
+          "count": false
+        },
+        {
+          "label": "reconocimiento del grupo",
+          "big": "ninguno",
+          "sub": "gracias por tanto",
+          "count": false
+        }
+      ],
+      "caption": "un aplauso para el del hielo 🧊 etiquetalo",
+      "hashtags": [
+        "#amigos",
+        "#previa",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ]
+    },
+    {
+      "id": "wr-colo-vs-tomi",
+      "hook": "comparé el año del colo con el de tomi 📊",
+      "slides": [
+        {
+          "label": "salidas del colo",
+          "big": "52",
+          "sub": "no faltó a ninguna"
+        },
+        {
+          "label": "salidas de tomi",
+          "big": "52",
+          "sub": "tampoco"
+        },
+        {
+          "label": "campera que perdió el colo",
+          "big": "3",
+          "sub": "una no era de él"
+        },
+        {
+          "label": "cosas que perdió tomi",
+          "big": "0",
+          "sub": "porque se acuerda de todo"
+        },
+        {
+          "label": "el que mejor la pasó",
+          "big": "los dos",
+          "sub": "eso es lo lindo",
+          "count": false
+        }
+      ],
+      "caption": "¿sos más Colo o más Tomi? 👇",
+      "hashtags": [
+        "#amigos",
+        "#wrapped",
+        "#humor",
+        "#argentina",
+        "#resumendelaño"
+      ]
+    },
+    {
+      "id": "wr-24-hora-hora",
+      "hook": "mi 24 a la noche en datos",
+      "slides": [
+        {
+          "label": "hora en que me senté a comer",
+          "big": "21:30",
+          "sub": "con hambre desde las 6",
+          "count": false
+        },
+        {
+          "label": "platos que me serví",
+          "big": "4",
+          "sub": "\"para probar\""
+        },
+        {
+          "label": "vasos de agua",
+          "big": "5",
+          "sub": "el dato que me salvó el 25"
+        },
+        {
+          "label": "abrazos después de las 12",
+          "big": "23",
+          "sub": "a dos no los conocía"
+        },
+        {
+          "label": "hora en que me dormí",
+          "big": "4:40",
+          "sub": "con el celu en la mano",
+          "count": false
+        }
+      ],
+      "caption": "los vasos de agua fueron la decisión del año 💧 ¿y tu 24?",
+      "hashtags": [
+        "#nochebuena",
+        "#navidad",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ],
+      "desde": "2026-12-25",
+      "hasta": "2026-12-27"
+    },
+    {
+      "id": "wr-excusas",
+      "hook": "las excusas más usadas del grupo en 2026",
+      "slides": [
+        {
+          "label": "puesto 3",
+          "big": "\"tengo un cumple\"",
+          "sub": "nunca hubo cumple",
+          "count": false
+        },
+        {
+          "label": "puesto 2",
+          "big": "\"mañana madrugo\"",
+          "sub": "era domingo",
+          "count": false
+        },
+        {
+          "label": "puesto 1",
+          "big": "\"estoy saliendo\"",
+          "sub": "estaba en la ducha",
+          "count": false
+        },
+        {
+          "label": "veces que se usó",
+          "big": "88",
+          "sub": "solo la número 1"
+        },
+        {
+          "label": "el rey de las excusas",
+          "big": "mati",
+          "sub": "vive a 2 cuadras y llega tarde",
+          "count": false
+        }
+      ],
+      "caption": "el \"estoy saliendo\" es la mentira oficial del grupo 🚿",
+      "hashtags": [
+        "#excusas",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ]
+    },
+    {
+      "id": "wr-navidad-numeros",
+      "hook": "lo que dejó la navidad en mi grupo de amigos",
+      "slides": [
+        {
+          "label": "mensajes de \"feliz navidad\"",
+          "big": "143",
+          "sub": "112 eran reenviados"
+        },
+        {
+          "label": "regalos repetidos",
+          "big": "2",
+          "sub": "dos veces las mismas medias"
+        },
+        {
+          "label": "el que se durmió primero",
+          "big": "colo",
+          "sub": "a las 00:20",
+          "count": false
+        },
+        {
+          "label": "el que nos llevó a todos",
+          "big": "tomi",
+          "sub": "con gaseosa y paciencia",
+          "count": false
+        },
+        {
+          "label": "sobras",
+          "big": "3 días",
+          "sub": "de vitel toné"
+        }
+      ],
+      "caption": "¿quién se durmió primero en tu navidad? 😴",
+      "hashtags": [
+        "#navidad",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ],
+      "desde": "2026-12-25",
+      "hasta": "2026-12-28"
+    },
+    {
+      "id": "wr-gym",
+      "hook": "mi año en el gym vs mi año en el bar",
+      "slides": [
+        {
+          "label": "meses que pagué el gym",
+          "big": "12",
+          "sub": "puntual"
+        },
+        {
+          "label": "veces que fui",
+          "big": "31",
+          "sub": "la mitad en enero"
+        },
+        {
+          "label": "veces que fui al bar",
+          "big": "44",
+          "sub": "ahí no pagué cuota"
+        },
+        {
+          "label": "lo que más levanté",
+          "big": "excusas",
+          "sub": "3 series de 12",
+          "count": false
+        },
+        {
+          "label": "objetivo 2027",
+          "big": "empatar",
+          "sub": "con eso me conformo",
+          "count": false
+        }
+      ],
+      "caption": "¿vos cuántas veces fuiste al gym este año? sé honesto 🏋️",
+      "hashtags": [
+        "#gym",
+        "#humor",
+        "#argentina",
+        "#wrapped",
+        "#resumendelaño"
+      ]
+    },
+    {
+      "id": "wr-plata",
+      "hook": "la app me mostró en qué se fue mi plata este año 💸",
+      "slides": [
+        {
+          "label": "salidas",
+          "big": "46",
+          "sub": "me parecían 20"
+        },
+        {
+          "label": "taxis y ubers",
+          "big": "39",
+          "sub": "plata mejor gastada"
+        },
+        {
+          "label": "panchos de las 5 am",
+          "big": "27",
+          "sub": "sin arrepentimientos"
+        },
+        {
+          "label": "lo que me debe el colo",
+          "big": "no se habla",
+          "sub": "es un tema sensible",
+          "count": false
+        },
+        {
+          "label": "ahorros",
+          "big": "jaja",
+          "sub": "siguiente pregunta",
+          "count": false
+        }
+      ],
+      "caption": "los ubers son la única plata bien gastada 🚕 ¿vos en qué gastaste más?",
+      "hashtags": [
+        "#plata",
+        "#humor",
+        "#argentina",
+        "#wrapped",
+        "#amigos"
+      ]
+    },
+    {
+      "id": "wr-2026-grupo-final",
+      "hook": "el cierre 2026 de mi grupo, en 5 datos",
+      "slides": [
+        {
+          "label": "juntadas en el año",
+          "big": "58",
+          "sub": "más que con mi familia"
+        },
+        {
+          "label": "veces que el grupo cambió de nombre",
+          "big": "21",
+          "sub": "ahora se llama \"HIELO\""
+        },
+        {
+          "label": "lugar del año",
+          "big": "lo de mati",
+          "sub": "perdón Norma del 4B",
+          "count": false
+        },
+        {
+          "label": "frase del año",
+          "big": "\"ya salgo\"",
+          "sub": "nadie salió nunca",
+          "count": false
+        },
+        {
+          "label": "amigos que siguen",
+          "big": "todos",
+          "sub": "eso es lo que importa ❤️",
+          "count": false
+        }
+      ],
+      "caption": "mandáselo a tu grupo antes de que termine el año ❤️",
+      "hashtags": [
+        "#findeaño",
+        "#amigos",
+        "#wrapped",
+        "#argentina",
+        "#resumendelaño"
+      ],
+      "desde": "2026-12-27",
+      "hasta": "2027-01-01",
+      "end_label": "¿y tu grupo?"
+    },
+    {
+      "id": "wr-audios",
+      "hook": "el resumen de mi año según mis notas de voz 🎙️",
+      "slides": [
+        {
+          "label": "audios que mandé",
+          "big": "1.204",
+          "sub": "perdón a todos",
+          "count": false
+        },
+        {
+          "label": "el más largo",
+          "big": "6:40",
+          "sub": "contaba lo de un pancho",
+          "count": false
+        },
+        {
+          "label": "escuchados enteros",
+          "big": "2",
+          "sub": "uno por mi vieja"
+        },
+        {
+          "label": "palabra más usada",
+          "big": "\"tipo\"",
+          "sub": "tipo, muchas veces",
+          "count": false
+        },
+        {
+          "label": "hora favorita para mandar",
+          "big": "3:15 am",
+          "sub": "nada bueno salió de ahí",
+          "count": false
+        }
+      ],
+      "caption": "nunca mandes audios después de las 3 🎙️ etiquetá al de los podcasts",
+      "hashtags": [
+        "#audios",
+        "#humor",
+        "#argentina",
+        "#wrapped",
+        "#amigos"
+      ]
+    },
+    {
+      "id": "wr-31-hora",
+      "hook": "un 31 de diciembre argentino, minuto a minuto",
+      "slides": [
+        {
+          "label": "19:00",
+          "big": "\"¿quién trae hielo?\"",
+          "sub": "nadie contesta",
+          "count": false
+        },
+        {
+          "label": "21:45",
+          "big": "llega el hielo",
+          "sub": "ya es agua",
+          "count": false
+        },
+        {
+          "label": "23:58",
+          "big": "todos corriendo",
+          "sub": "buscando una copa",
+          "count": false
+        },
+        {
+          "label": "00:00",
+          "big": "abrazos",
+          "sub": "y un vecino con pirotecnia",
+          "count": false
+        },
+        {
+          "label": "00:15",
+          "big": "\"¿a dónde vamos?\"",
+          "sub": "y Tomi busca las llaves 🚗",
+          "count": false
+        }
+      ],
+      "caption": "¿en qué parte de la noche estás? ✨",
+      "hashtags": [
+        "#añonuevo",
+        "#31dediciembre",
+        "#humor",
+        "#argentina",
+        "#amigos"
+      ],
+      "desde": "2026-12-30",
+      "hasta": "2027-01-01",
+      "end_label": "feliz año ✨",
+      "end_sub": "y si tomaste, no manejes"
+    },
+    {
+      "id": "wr-sin-tomar",
+      "hook": "una semana sin tomar: mis números 👀",
+      "slides": [
+        {
+          "label": "días",
+          "big": "7",
+          "sub": "sí, incluido el sábado"
+        },
+        {
+          "label": "horas de sueño por noche",
+          "big": "8",
+          "sub": "no sabía que existían"
+        },
+        {
+          "label": "plata que no gasté",
+          "big": "un montón",
+          "sub": "se la presté al colo",
+          "count": false
+        },
+        {
+          "label": "chistes del grupo",
+          "big": "34",
+          "sub": "aguanté todos"
+        },
+        {
+          "label": "resacas",
+          "big": "0",
+          "sub": "el domingo es largo eh"
+        }
+      ],
+      "caption": "el domingo sin resaca es otro día de la semana 🌞 ¿lo probaste?",
+      "hashtags": [
+        "#domingo",
+        "#humor",
+        "#argentina",
+        "#wrapped",
+        "#amigos"
+      ]
+    },
+    {
+      "id": "wr-primer-dia",
+      "hook": "mi 1 de enero en números",
+      "slides": [
+        {
+          "label": "hora en que me desperté",
+          "big": "14:20",
+          "sub": "horario de otro país",
+          "count": false
+        },
+        {
+          "label": "vasos de agua",
+          "big": "9",
+          "sub": "récord histórico"
+        },
+        {
+          "label": "mensajes sin leer",
+          "big": "212",
+          "sub": "todos \"feliz año\""
+        },
+        {
+          "label": "almuerzo",
+          "big": "sobras",
+          "sub": "frías y de parado",
+          "count": false
+        },
+        {
+          "label": "propósitos cumplidos",
+          "big": "0",
+          "sub": "recién arranca, tranqui"
+        }
+      ],
+      "caption": "¿a qué hora te levantaste hoy? 😴",
+      "hashtags": [
+        "#1deenero",
+        "#añonuevo",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ],
+      "desde": "2027-01-01",
+      "hasta": "2027-01-03"
+    },
+    {
+      "id": "wr-dj",
+      "hook": "el año del amigo que pone la música 🎧",
+      "slides": [
+        {
+          "label": "canciones que puso",
+          "big": "1.930",
+          "sub": "nadie le pidió ninguna",
+          "count": false
+        },
+        {
+          "label": "veces que le sacaron el celu",
+          "big": "26",
+          "sub": "volvió siempre"
+        },
+        {
+          "label": "tema más repetido",
+          "big": "el mismo",
+          "sub": "desde 2014",
+          "count": false
+        },
+        {
+          "label": "\"escuchen esta parte\"",
+          "big": "71 veces",
+          "sub": "nadie escuchó",
+          "count": false
+        },
+        {
+          "label": "puntaje del grupo",
+          "big": "6",
+          "sub": "sube a 9 después de la 1"
+        }
+      ],
+      "caption": "todos tenemos un DJ que nadie contrató 🎧 etiquetalo",
+      "hashtags": [
+        "#musica",
+        "#amigos",
+        "#previa",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "wr-vacaciones",
+      "hook": "lo que va a pasar en las vacaciones con tus amigos 🏖️",
+      "slides": [
+        {
+          "label": "discusiones por el baño",
+          "big": "14",
+          "sub": "es uno solo para 6"
+        },
+        {
+          "label": "el que cocina",
+          "big": "siempre juli",
+          "sub": "los demás \"ayudan\"",
+          "count": false
+        },
+        {
+          "label": "protector solar",
+          "big": "1",
+          "sub": "para todo el grupo"
+        },
+        {
+          "label": "el que se va a quemar",
+          "big": "mati",
+          "sub": "todos los años",
+          "count": false
+        },
+        {
+          "label": "ganas de volver a ir",
+          "big": "todas",
+          "sub": "ya estamos mirando fechas",
+          "count": false
+        }
+      ],
+      "caption": "mandáselo a los que se van con vos 🏖️",
+      "hashtags": [
+        "#vacaciones",
+        "#verano",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "wr-mozo",
+      "hook": "el año de mi grupo, visto por el mozo del bar",
+      "slides": [
+        {
+          "label": "mesas que juntamos",
+          "big": "31",
+          "sub": "\"somos 5\" (éramos 11)"
+        },
+        {
+          "label": "veces que pidieron la cuenta",
+          "big": "31",
+          "sub": "y se quedaron 2 horas más"
+        },
+        {
+          "label": "lo más pedido",
+          "big": "papas",
+          "sub": "con todo",
+          "count": false
+        },
+        {
+          "label": "formas de pago",
+          "big": "9",
+          "sub": "en una sola mesa"
+        },
+        {
+          "label": "propina",
+          "big": "buena",
+          "sub": "menos mal",
+          "count": false
+        }
+      ],
+      "caption": "un aplauso para los mozos que nos aguantan 👏",
+      "hashtags": [
+        "#bar",
+        "#mozo",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "wr-enero-arranque",
+      "hook": "cómo viene mi enero según la app",
+      "slides": [
+        {
+          "label": "días que anoté agua",
+          "big": "6",
+          "sub": "estoy irreconocible"
+        },
+        {
+          "label": "salidas",
+          "big": "2",
+          "sub": "tranqui de verdad"
+        },
+        {
+          "label": "trago del mes",
+          "big": "limonada",
+          "sub": "hace 35 grados",
+          "count": false
+        },
+        {
+          "label": "invitaciones a piletas",
+          "big": "4",
+          "sub": "amistades estratégicas"
+        },
+        {
+          "label": "estado",
+          "big": "renovado",
+          "sub": "veremos en febrero",
+          "count": false
+        }
+      ],
+      "caption": "enero tranqui, ¿no? 🍋 ¿cómo viene el tuyo?",
+      "hashtags": [
+        "#enero",
+        "#verano",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ],
+      "desde": "2027-01-02",
+      "hasta": "2027-01-31"
+    },
+    {
+      "id": "wr-cita",
+      "hook": "mi primera cita resumida en datos 😅",
+      "slides": [
+        {
+          "label": "minutos que llegué antes",
+          "big": "25",
+          "sub": "para parecer casual"
+        },
+        {
+          "label": "tragos",
+          "big": "1",
+          "sub": "duró toda la noche",
+          "count": false
+        },
+        {
+          "label": "veces que dije \"qué loco\"",
+          "big": "18",
+          "sub": "no era loco nada"
+        },
+        {
+          "label": "silencios incómodos",
+          "big": "2",
+          "sub": "en uno habló el mozo"
+        },
+        {
+          "label": "segunda cita",
+          "big": "sí",
+          "sub": "el mozo ayudó",
+          "count": false
+        }
+      ],
+      "caption": "¿cuál fue tu peor primera cita? 😅",
+      "hashtags": [
+        "#cita",
+        "#humor",
+        "#argentina",
+        "#wrapped",
+        "#parejas"
+      ]
+    },
+    {
+      "id": "wr-domingos",
+      "hook": "todos mis domingos de 2026, resumidos",
+      "slides": [
+        {
+          "label": "domingos en el año",
+          "big": "52",
+          "sub": "los sentí todos"
+        },
+        {
+          "label": "\"no salgo nunca más\"",
+          "big": "29",
+          "sub": "lo dije en serio cada vez"
+        },
+        {
+          "label": "siestas",
+          "big": "47",
+          "sub": "la más larga: 4 horas"
+        },
+        {
+          "label": "delivery",
+          "big": "33",
+          "sub": "el del reparto me tutea"
+        },
+        {
+          "label": "productividad",
+          "big": "no aplica",
+          "sub": "es domingo",
+          "count": false
+        }
+      ],
+      "caption": "el domingo no se hace nada, es ley 🛋️",
+      "hashtags": [
+        "#domingo",
+        "#humor",
+        "#argentina",
+        "#wrapped",
+        "#finde"
+      ]
+    },
+    {
+      "id": "wr-llegaste-bien",
+      "hook": "el dato más importante del año de mi grupo",
+      "slides": [
+        {
+          "label": "salidas",
+          "big": "58",
+          "sub": "de todo tipo"
+        },
+        {
+          "label": "\"avisen cuando llegan\"",
+          "big": "58",
+          "sub": "lo escribe siempre Caro"
+        },
+        {
+          "label": "respuestas",
+          "big": "todas",
+          "sub": "a veces a las 6 am",
+          "count": false
+        },
+        {
+          "label": "veces que manejó alguien que tomó",
+          "big": "0",
+          "sub": "esa no se negocia"
+        },
+        {
+          "label": "la frase más linda",
+          "big": "\"llegué\"",
+          "sub": "❤️",
+          "count": false
+        }
+      ],
+      "caption": "mandale esto a la persona que siempre pregunta si llegaste ❤️",
+      "hashtags": [
+        "#amigos",
+        "#llegastebien",
+        "#argentina",
+        "#wrapped",
+        "#grupodeamigos"
+      ],
+      "end_label": "avisá cuando llegás"
     }
   ]
 }
