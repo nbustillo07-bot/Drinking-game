@@ -62,9 +62,10 @@ def bubble(text, who, mine, color):
 @lru_cache(maxsize=32)
 def system_pill(text):
     fnt = font(32, "SemiBold")
-    w = int(fnt.getlength(text)) + 50
-    img = rounded((w, 62), 31, (44, 40, 50, 255))
-    ImageDraw.Draw(img).text((w / 2, 31), text, font=fnt, fill=MUTED, anchor="mm")
+    lines, widest = layout(text, fnt, W - 120)
+    img = rounded((int(widest) + 50, 42 * len(lines) + 20), 31, (44, 40, 50, 255))
+    for i, ln in enumerate(lines):
+        draw_line(img, (img.width - line_width(ln, fnt)) / 2, 11 + i * 42, ln, fnt, MUTED)
     return img
 
 
