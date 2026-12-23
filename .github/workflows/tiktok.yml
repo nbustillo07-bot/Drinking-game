@@ -47,7 +47,7 @@ jobs:
       BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-      PER_DAY: ${{ vars.TIKTOK_PER_DAY || '5' }}
+      PER_DAY: ${{ vars.TIKTOK_PER_DAY || '1' }}  # 1 por día desde el 22/12: TikTok bloqueó la cuenta del 10 al 13/12
     steps:
       - name: Ver si está configurado
         id: cfg
