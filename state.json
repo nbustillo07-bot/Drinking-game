@@ -1,0 +1,355 @@
+{
+  "done": [
+    {
+      "id": "chat-tome-dos",
+      "date": "2026-12-13",
+      "buffer_post": "manual"
+    },
+    {
+      "id": "wr-el-colo",
+      "date": "2026-12-13",
+      "buffer_post": "manual"
+    },
+    {
+      "id": "no-tipos-previa",
+      "date": "2026-12-13",
+      "buffer_post": "manual"
+    },
+    {
+      "id": "no-4am",
+      "date": "2026-12-13",
+      "buffer_post": "6b1ee69d409ff9579888c8c8",
+      "auto": true
+    },
+    {
+      "id": "chat-la-cuenta",
+      "date": "2026-12-13",
+      "buffer_post": "6b1ee6ad5764005428949de1",
+      "auto": true
+    },
+    {
+      "id": "wr-ingenieria",
+      "date": "2026-12-13",
+      "buffer_post": "6b1ee6bc576400542894a24a",
+      "auto": true
+    },
+    {
+      "id": "no-reglas",
+      "date": "2026-12-13",
+      "buffer_post": "6b1ee6d7409ff9579888d45b",
+      "auto": true
+    },
+    {
+      "id": "chat-ranking",
+      "date": "2026-12-13",
+      "buffer_post": "6b1ee6f0cc218f1d97c0edb0",
+      "auto": true
+    },
+    {
+      "id": "wr-mi-2026",
+      "date": "2026-12-14",
+      "buffer_post": "6b1f55c15764005428b550eb",
+      "auto": true
+    },
+    {
+      "id": "chat-hoy-tranqui",
+      "date": "2026-12-14",
+      "buffer_post": "6b1f55ce5764005428b552cb",
+      "auto": true
+    },
+    {
+      "id": "wr-previa-grupo",
+      "date": "2026-12-14",
+      "buffer_post": "6b1f55dcbee0e9daae194bcc",
+      "auto": true
+    },
+    {
+      "id": "no-excusas",
+      "date": "2026-12-14",
+      "buffer_post": "6b1f55f5cc218f1d97e1341c",
+      "auto": true
+    },
+    {
+      "id": "chat-donde-previa",
+      "date": "2026-12-14",
+      "buffer_post": "6b1f56025f81751efe439c3e",
+      "auto": true
+    },
+    {
+      "id": "wr-verano",
+      "date": "2026-12-15",
+      "buffer_post": "6b20fee89694cc336628fefd",
+      "auto": true
+    },
+    {
+      "id": "no-colo-tercer",
+      "date": "2026-12-15",
+      "buffer_post": "6b20fefa22004fc1aaa6e36d",
+      "auto": true
+    },
+    {
+      "id": "chat-wrapped-grupo",
+      "date": "2026-12-15",
+      "buffer_post": "6b20ff062c565a3e24d4d004",
+      "auto": true
+    },
+    {
+      "id": "wr-pareja",
+      "date": "2026-12-15",
+      "buffer_post": "6b20ff1122004fc1aaa6ea65",
+      "auto": true
+    },
+    {
+      "id": "no-propositos",
+      "date": "2026-12-15",
+      "buffer_post": "6b20ff232c565a3e24d4d4f7",
+      "auto": true
+    },
+    {
+      "id": "chat-anotame",
+      "date": "2026-12-16",
+      "buffer_post": "6b221c65ff6a6920646e54cc",
+      "auto": true
+    },
+    {
+      "id": "wr-tomi-agua",
+      "date": "2026-12-16",
+      "buffer_post": "6b221c723bd148c2c9acff42",
+      "auto": true
+    },
+    {
+      "id": "no-lista-super",
+      "date": "2026-12-16",
+      "buffer_post": "6b221c7c3926306790426c84",
+      "auto": true
+    },
+    {
+      "id": "chat-fotos",
+      "date": "2026-12-16",
+      "buffer_post": "6b221c8915fab30c3c58db0b",
+      "auto": true
+    },
+    {
+      "id": "wr-diciembre",
+      "date": "2026-12-16",
+      "buffer_post": "6b221c943bd148c2c9ad1f89",
+      "auto": true
+    },
+    {
+      "id": "no-red-flags",
+      "date": "2026-12-17",
+      "buffer_post": "6b2418e76bf7ea72c23b5676",
+      "auto": true
+    },
+    {
+      "id": "chat-quien-maneja",
+      "date": "2026-12-17",
+      "buffer_post": "6b2418f06941deaf20fe2ba3",
+      "auto": true
+    },
+    {
+      "id": "wr-grupo-premios",
+      "date": "2026-12-17",
+      "buffer_post": "6b2418f8706febf85d0817e1",
+      "auto": true
+    },
+    {
+      "id": "no-domingo",
+      "date": "2026-12-17",
+      "buffer_post": "6b241904f3cc4cb5c3ace0d6",
+      "auto": true
+    },
+    {
+      "id": "chat-asado-domingo",
+      "date": "2026-12-17",
+      "buffer_post": "6b2419146941deaf20fe3218",
+      "auto": true
+    },
+    {
+      "id": "wr-findeslargos",
+      "date": "2026-12-18",
+      "buffer_post": "6b2564a8a836adf36faae475",
+      "auto": true
+    },
+    {
+      "id": "no-fiestas",
+      "date": "2026-12-18",
+      "buffer_post": "6b2564b7a03edf1240c81223",
+      "auto": true
+    },
+    {
+      "id": "chat-mama",
+      "date": "2026-12-18",
+      "buffer_post": "6b2564c0968b653692b886f4",
+      "auto": true
+    },
+    {
+      "id": "wr-primer-ano",
+      "date": "2026-12-18",
+      "buffer_post": "6b2564c9b0080467bdb94e48",
+      "auto": true
+    },
+    {
+      "id": "no-tipos-amigos",
+      "date": "2026-12-18",
+      "buffer_post": "6b2564d7a03edf1240c81dec",
+      "auto": true
+    },
+    {
+      "id": "chat-cumple-juli",
+      "date": "2026-12-19",
+      "buffer_post": "6b26a987ba690c34a1e191be",
+      "auto": true
+    },
+    {
+      "id": "chat-boliche",
+      "date": "2026-12-19",
+      "buffer_post": "6b26a992ba690c34a1e192a3",
+      "auto": true
+    },
+    {
+      "id": "wr-familia-navidad",
+      "date": "2026-12-22",
+      "buffer_post": "6b2afac1a30292cd832962f0",
+      "auto": true
+    },
+    {
+      "id": "no-24-regalos",
+      "date": "2026-12-22",
+      "buffer_post": "6b2afacaa7f3c17585991a5a",
+      "auto": true
+    },
+    {
+      "id": "wr-hielo",
+      "date": "2026-12-22",
+      "buffer_post": "6b2afad5e4cc67a486c61990",
+      "auto": true
+    },
+    {
+      "id": "no-preguntas-tias",
+      "date": "2026-12-22",
+      "buffer_post": "6b2afae90e2d6912ecb0e3b9",
+      "auto": true
+    },
+    {
+      "id": "chat-amigo-invisible",
+      "date": "2026-12-23",
+      "buffer_post": "6b2ba81f17fd51e0afd2f48f",
+      "auto": true
+    },
+    {
+      "id": "wr-colo-vs-tomi",
+      "date": "2026-12-23",
+      "buffer_post": "6b2ba82d17fd51e0afd2f68b",
+      "auto": true
+    },
+    {
+      "id": "no-tipos-mesa",
+      "date": "2026-12-23",
+      "buffer_post": "6b2ba843d2c51bc3825ca9eb",
+      "auto": true
+    },
+    {
+      "id": "chat-24-despues",
+      "date": "2026-12-23",
+      "buffer_post": "6b2ba852b205fc5c2e3a3a16",
+      "auto": true
+    },
+    {
+      "id": "no-kit-fiestas",
+      "date": "2026-12-23",
+      "buffer_post": "6b2ba865d2c51bc3825cb213",
+      "auto": true
+    },
+    {
+      "id": "chat-tia-navidad",
+      "date": "2026-12-24",
+      "buffer_post": "6b2d5b9561e424a9f8aab6cc",
+      "auto": true
+    },
+    {
+      "id": "wr-excusas",
+      "date": "2026-12-24",
+      "buffer_post": "6b2d5ba117c09749fe0e38b8",
+      "auto": true
+    },
+    {
+      "id": "no-mensajes-3am",
+      "date": "2026-12-24",
+      "buffer_post": "6b2d5bae7d6a8c0c2283b8d4",
+      "auto": true
+    },
+    {
+      "id": "chat-plan-31",
+      "date": "2026-12-24",
+      "buffer_post": "6b2d5bbaa2e9933895f97791",
+      "auto": true
+    },
+    {
+      "id": "wr-gym",
+      "date": "2026-12-24",
+      "buffer_post": "6b2d5bc6bc1a406ff0b314e0",
+      "auto": true
+    },
+    {
+      "id": "wr-24-hora-hora",
+      "date": "2026-12-25",
+      "buffer_post": "6b2ead5e9150bd720a56a673",
+      "auto": true
+    },
+    {
+      "id": "no-25-estado",
+      "date": "2026-12-25",
+      "buffer_post": "6b2ead6f9150bd720a56a910",
+      "auto": true
+    },
+    {
+      "id": "chat-25-sobras",
+      "date": "2026-12-25",
+      "buffer_post": "6b2ead809150bd720a56ab09",
+      "auto": true
+    },
+    {
+      "id": "wr-navidad-numeros",
+      "date": "2026-12-25",
+      "buffer_post": "6b2ead8f73b72b98a4c4a50c",
+      "auto": true
+    },
+    {
+      "id": "no-previa-sin",
+      "date": "2026-12-25",
+      "buffer_post": "6b2eada13b7750b7eaa51812",
+      "auto": true
+    },
+    {
+      "id": "chat-colo-dieta",
+      "date": "2026-12-26",
+      "buffer_post": "6b2ff15ab240e18b87061d6b",
+      "auto": true
+    },
+    {
+      "id": "wr-plata",
+      "date": "2026-12-26",
+      "buffer_post": "6b2ff1683b7750b7ea126933",
+      "auto": true
+    },
+    {
+      "id": "no-idioma-amigos",
+      "date": "2026-12-26",
+      "buffer_post": "6b2ff17a6a8dfd2bf74d2856",
+      "auto": true
+    },
+    {
+      "id": "chat-vecina",
+      "date": "2026-12-26",
+      "buffer_post": "6b2ff18820526577bbdf2028",
+      "auto": true
+    },
+    {
+      "id": "no-propositos-colo",
+      "date": "2026-12-26",
+      "buffer_post": "6b2ff1973b7750b7ea1276a8",
+      "auto": true
+    }
+  ]
+}
