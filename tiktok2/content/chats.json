@@ -20,6 +20,9 @@
     },
     "mama": {
       "name": "Mamá"
+    },
+    "papa": {
+      "name": "Papá"
     }
   },
   "chats": [
@@ -1807,6 +1810,563 @@
       ],
       "desde": "2027-01-03",
       "hasta": "2027-01-06"
+    },
+    {
+      "id": "chat-corte-luz",
+      "group": "Sábado en lo de Juli 🔥",
+      "me": "yo",
+      "hook": "se cortó la luz en plena juntada y salió lo mejor del grupo",
+      "messages": [
+        {
+          "from": "juli",
+          "text": "se cortó la luz en todo el barrio"
+        },
+        {
+          "from": "mati",
+          "text": "quién tocó algo"
+        },
+        {
+          "from": "colo",
+          "text": "yo solo enchufé la freidora"
+        },
+        {
+          "from": "juli",
+          "text": "y el parlante, y el ventilador, y la waflera"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "caro",
+          "text": "para qué queríamos una waflera"
+        },
+        {
+          "from": "colo",
+          "text": "por si pintaba"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Sábado en lo de Juli",
+          "big": "3 HORAS",
+          "sub": "sin luz y sin celular 🕯️"
+        },
+        {
+          "from": "tomi",
+          "text": "fue la mejor noche del año"
+        },
+        {
+          "from": "colo",
+          "text": "de nada"
+        }
+      ],
+      "caption": "la culpa siempre es del que enchufó una cosa más 🕯️ ¿quién es en tu grupo?",
+      "hashtags": [
+        "#amigos",
+        "#verano",
+        "#cortedeluz",
+        "#humor",
+        "#argentina"
+      ]
+    },
+    {
+      "id": "chat-futbol-5",
+      "group": "Fútbol jueves ⚽",
+      "me": "yo",
+      "hook": "faltan 2 para el fútbol y son las 8 de la noche",
+      "messages": [
+        {
+          "from": "mati",
+          "text": "faltan 2 para las 9"
+        },
+        {
+          "from": "juli",
+          "text": "ayer éramos 14"
+        },
+        {
+          "from": "tomi",
+          "text": "yo voy"
+        },
+        {
+          "from": "colo",
+          "text": "yo voy pero de arquero no"
+        },
+        {
+          "from": "mati",
+          "text": "entonces faltan 2 y un arquero"
+        },
+        {
+          "type": "react",
+          "emoji": "🤡"
+        },
+        {
+          "from": "caro",
+          "text": "mi papá puede"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Partido del jueves",
+          "big": "10 JUGADORES",
+          "sub": "el mejor: el papá de Caro 🏆"
+        },
+        {
+          "from": "colo",
+          "text": "me tiró un caño un señor de 58 años"
+        },
+        {
+          "from": "caro",
+          "text": "dice que el jueves que viene va de nuevo"
+        }
+      ],
+      "caption": "siempre faltan 2 ⚽ etiquetá al que se baja a último momento",
+      "hashtags": [
+        "#futbol5",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#futbol"
+      ]
+    },
+    {
+      "id": "chat-planta",
+      "group": "Planta de Caro 🪴",
+      "me": "yo",
+      "hook": "le dejamos la planta de caro al colo por una semana",
+      "messages": [
+        {
+          "from": "caro",
+          "text": "colo cómo está mi planta"
+        },
+        {
+          "from": "colo",
+          "text": "bien"
+        },
+        {
+          "from": "caro",
+          "text": "mandame foto"
+        },
+        {
+          "from": "colo",
+          "text": "está durmiendo"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "juli",
+          "text": "colo las plantas no duermen"
+        },
+        {
+          "from": "colo",
+          "text": "esta sí. muy profundo"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Colo · semana",
+          "big": "0 VASOS",
+          "sub": "de agua. para la planta 🪴"
+        },
+        {
+          "from": "caro",
+          "text": "ERA UN CACTUS"
+        },
+        {
+          "from": "colo",
+          "text": "por eso pensé que se arreglaba solo"
+        }
+      ],
+      "caption": "ni un cactus le podés dejar 🌵 ¿a quién no le dejarías nada?",
+      "hashtags": [
+        "#amigos",
+        "#plantas",
+        "#humor",
+        "#argentina",
+        "#grupodeamigos"
+      ]
+    },
+    {
+      "id": "chat-novia-nueva",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "mati trae a alguien nuevo y el grupo promete portarse bien",
+      "messages": [
+        {
+          "from": "mati",
+          "text": "mañana llevo a alguien. compórtense"
+        },
+        {
+          "from": "juli",
+          "text": "nosotros? siempre"
+        },
+        {
+          "from": "mati",
+          "text": "colo no cuentes lo del disfraz"
+        },
+        {
+          "from": "colo",
+          "text": "cuál de los dos"
+        },
+        {
+          "type": "react",
+          "emoji": "😭"
+        },
+        {
+          "from": "mati",
+          "text": "NINGUNO"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Presentación de Sofi",
+          "big": "4 MINUTOS",
+          "sub": "tardó el Colo en contarlo ⏱️"
+        },
+        {
+          "from": "caro",
+          "text": "los dos disfraces, con fotos"
+        },
+        {
+          "from": "mati",
+          "text": "y ella?"
+        },
+        {
+          "from": "juli",
+          "text": "ya la agregamos al grupo. es nuestra ahora"
+        },
+        {
+          "type": "system",
+          "text": "Juli agregó a Sofi"
+        }
+      ],
+      "caption": "el examen más difícil no es con los suegros 😭",
+      "hashtags": [
+        "#amigos",
+        "#pareja",
+        "#humor",
+        "#argentina",
+        "#presentacion"
+      ]
+    },
+    {
+      "id": "chat-llaves",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "el colo perdió las llaves (de nuevo)",
+      "messages": [
+        {
+          "from": "colo",
+          "text": "alguien vio mis llaves"
+        },
+        {
+          "from": "caro",
+          "text": "dónde las viste por última vez"
+        },
+        {
+          "from": "colo",
+          "text": "si supiera eso no pregunto"
+        },
+        {
+          "from": "juli",
+          "text": "fijate en el freezer"
+        },
+        {
+          "from": "colo",
+          "text": "por qué estarían en el free"
+        },
+        {
+          "from": "colo",
+          "text": "estaban en el freezer"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Llaves del Colo",
+          "big": "7 VECES",
+          "sub": "perdidas en lo que va del año 🔑"
+        },
+        {
+          "from": "tomi",
+          "text": "yo tengo una copia"
+        },
+        {
+          "from": "mati",
+          "text": "yo también"
+        },
+        {
+          "from": "colo",
+          "text": "por eso los quiero"
+        }
+      ],
+      "caption": "todo grupo tiene una copia de las llaves de alguien 🔑 ¿de quién?",
+      "hashtags": [
+        "#amigos",
+        "#llaves",
+        "#humor",
+        "#argentina",
+        "#grupodeamigos"
+      ]
+    },
+    {
+      "id": "chat-gimnasio-grupo",
+      "group": "Gym 6 AM 💪",
+      "me": "yo",
+      "hook": "arrancamos el gimnasio en grupo. duró lo que duró",
+      "messages": [
+        {
+          "from": "juli",
+          "text": "mañana 6 am todos en la puerta"
+        },
+        {
+          "from": "mati",
+          "text": "firme"
+        },
+        {
+          "from": "colo",
+          "text": "nací para esto"
+        },
+        {
+          "from": "tomi",
+          "text": "estoy en la puerta. son 6:10"
+        },
+        {
+          "from": "tomi",
+          "text": "hola?"
+        },
+        {
+          "type": "react",
+          "emoji": "😭"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Gym en grupo",
+          "big": "1 DE 5",
+          "sub": "fue. adivinen quién 💧"
+        },
+        {
+          "from": "colo",
+          "text": "soñé que iba, cuenta?"
+        },
+        {
+          "from": "tomi",
+          "text": "hice amigos nuevos, tienen 70 años"
+        },
+        {
+          "from": "caro",
+          "text": "sos el único que sirve de este grupo"
+        }
+      ],
+      "caption": "etiquetá al que dice firme y no va 💪",
+      "hashtags": [
+        "#gym",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#enero"
+      ]
+    },
+    {
+      "id": "chat-papa",
+      "group": "Papá 🧔",
+      "me": "yo",
+      "hook": "mi viejo descubrió los stickers y ya no hay vuelta atrás",
+      "messages": [
+        {
+          "from": "yo",
+          "text": "pa llego tipo 2"
+        },
+        {
+          "from": "papa",
+          "text": "👍"
+        },
+        {
+          "from": "yo",
+          "text": "me quedo a dormir en lo de mati mejor"
+        },
+        {
+          "from": "papa",
+          "text": "👍"
+        },
+        {
+          "from": "yo",
+          "text": "te molesta?"
+        },
+        {
+          "from": "papa",
+          "text": "👍"
+        },
+        {
+          "from": "yo",
+          "text": "pa estás enojado?"
+        },
+        {
+          "type": "react",
+          "emoji": "😭"
+        },
+        {
+          "from": "papa",
+          "text": "no. es el único que encuentro"
+        },
+        {
+          "from": "papa",
+          "type": "card",
+          "title": "Mi hijo · sábado",
+          "big": "NO MANEJA",
+          "sub": "bien ahí, estoy orgulloso 👍"
+        },
+        {
+          "from": "yo",
+          "text": "pa eso fue re lindo"
+        },
+        {
+          "from": "papa",
+          "text": "👍"
+        }
+      ],
+      "caption": "el pulgar del viejo significa todo y nada 👍 mandaselo al tuyo",
+      "hashtags": [
+        "#papa",
+        "#familia",
+        "#humor",
+        "#argentina",
+        "#mensajes"
+      ]
+    },
+    {
+      "id": "chat-karaoke",
+      "group": "Karaoke 🎤",
+      "me": "yo",
+      "hook": "fuimos a un karaoke y nadie iba a cantar",
+      "messages": [
+        {
+          "from": "caro",
+          "text": "aclaremos algo: yo no canto"
+        },
+        {
+          "from": "mati",
+          "text": "yo tampoco, voy a mirar"
+        },
+        {
+          "from": "juli",
+          "text": "ni loca canto"
+        },
+        {
+          "from": "colo",
+          "text": "ya nos anoté a los 5"
+        },
+        {
+          "type": "react",
+          "emoji": "💀"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Karaoke del viernes",
+          "big": "11 TEMAS",
+          "sub": "la que no cantaba: 6 🎤"
+        },
+        {
+          "from": "mati",
+          "text": "CARO"
+        },
+        {
+          "from": "caro",
+          "text": "el público pedía"
+        },
+        {
+          "from": "tomi",
+          "text": "el público éramos nosotros y el mozo"
+        },
+        {
+          "from": "juli",
+          "text": "el mozo lloró"
+        },
+        {
+          "from": "caro",
+          "text": "de emoción"
+        }
+      ],
+      "caption": "la que dice yo no canto suelta el micrófono a las 4 🎤 etiquetala",
+      "hashtags": [
+        "#karaoke",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#viernes"
+      ]
+    },
+    {
+      "id": "chat-ola-calor",
+      "group": "Los de siempre 🍻",
+      "me": "yo",
+      "hook": "el grupo organizando algo con 38 grados",
+      "messages": [
+        {
+          "from": "mati",
+          "text": "sale algo hoy?"
+        },
+        {
+          "from": "juli",
+          "text": "hace 38 grados"
+        },
+        {
+          "from": "caro",
+          "text": "yo estoy sentada adelante de la heladera abierta"
+        },
+        {
+          "from": "colo",
+          "text": "yo estoy en el súper hace 2 horas"
+        },
+        {
+          "from": "juli",
+          "text": "comprando qué"
+        },
+        {
+          "from": "colo",
+          "text": "nada. tiene aire"
+        },
+        {
+          "type": "react",
+          "emoji": "😂"
+        },
+        {
+          "from": "yo",
+          "type": "card",
+          "title": "Hoy · 38 grados",
+          "big": "14 VASOS",
+          "sub": "de agua entre todos 💧"
+        },
+        {
+          "from": "tomi",
+          "text": "ese es el récord que me gusta"
+        },
+        {
+          "from": "mati",
+          "text": "voy al súper entonces"
+        },
+        {
+          "from": "colo",
+          "text": "pasillo de congelados. los espero"
+        }
+      ],
+      "caption": "plan de hoy: pasillo de congelados 🥵 ¿cuántos grados hace ahí?",
+      "hashtags": [
+        "#calor",
+        "#verano",
+        "#amigos",
+        "#humor",
+        "#argentina"
+      ],
+      "desde": "2027-01-02",
+      "hasta": "2027-02-28"
     }
   ]
 }

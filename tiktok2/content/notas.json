@@ -695,6 +695,182 @@
         "#finde",
         "#notas"
       ]
+    },
+    {
+      "id": "no-frases-taxi",
+      "hook": "cosas que le conté al del taxi sin que me pregunte",
+      "date": "domingo 04:52",
+      "title": "perdón señor del taxi 🚕",
+      "items": [
+        "mi relación con mi hermano",
+        "que cambié de carrera (2 veces)",
+        "la receta de la tarta de mi abuela",
+        "por qué el colo tiene razón",
+        "que él maneja muy bien",
+        "le puse 5 estrellas y casi un abrazo"
+      ],
+      "caption": "los del taxi saben todo de nosotros 🚕 ¿qué le contaste vos?",
+      "hashtags": [
+        "#taxi",
+        "#humor",
+        "#argentina",
+        "#noche",
+        "#notas"
+      ]
+    },
+    {
+      "id": "no-tipos-asado",
+      "hook": "los 6 que están en todo asado argentino",
+      "date": "domingo 13:20",
+      "title": "fauna del asado 🔥",
+      "items": [
+        "el que opina del fuego sin tocarlo",
+        "el que trae ensalada y lo mira raro la gente",
+        "el que llega con la carne ya cortada",
+        "el vegetariano con su morrón y mucha paz",
+        "el que pregunta \"¿falta mucho?\"",
+        "el que lava los platos (mentira, no existe)"
+      ],
+      "caption": "¿cuál sos? 🔥 etiquetá al que opina del fuego",
+      "hashtags": [
+        "#asado",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#tiposdeamigos"
+      ]
+    },
+    {
+      "id": "no-heladera",
+      "hook": "lo que hay en la heladera de mati (vive solo)",
+      "date": "martes 22:14",
+      "title": "inventario 🧊",
+      "items": [
+        "medio limón (edad desconocida)",
+        "una mostaza sin tapa",
+        "hielo, muchísimo hielo",
+        "un táper de su mamá",
+        "otro táper que ya es de la ciencia",
+        "luz. eso sí, muy buena luz"
+      ],
+      "caption": "¿qué hay en la tuya? sin mentir 🧊",
+      "hashtags": [
+        "#vivirsolo",
+        "#humor",
+        "#argentina",
+        "#amigos",
+        "#notas"
+      ]
+    },
+    {
+      "id": "no-mudanza",
+      "hook": "cosas que aprendí ayudando a mudarse a un amigo",
+      "date": "sábado 18:30",
+      "title": "nunca más 📦",
+      "items": [
+        "\"son dos cajas\" es mentira",
+        "el ascensor siempre está roto",
+        "el sillón no entra. nunca entra",
+        "hay una caja que dice \"varios\" y pesa 40 kilos",
+        "te pagan con pizza",
+        "y vas igual a la próxima"
+      ],
+      "caption": "amigo es el que carga el sillón 📦 etiquetá al tuyo",
+      "hashtags": [
+        "#mudanza",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#amistad"
+      ]
+    },
+    {
+      "id": "no-mensajes-vieja",
+      "hook": "mensajes de mi vieja en una noche que salgo",
+      "date": "sábado 23:58",
+      "title": "mamá, en orden ❤️",
+      "items": [
+        "22:00 \"llevate abrigo\"",
+        "22:01 \"hace 30 grados pero refresca\"",
+        "00:30 \"comiste?\"",
+        "02:15 \"no te espero despierta\"",
+        "02:16 \"por dónde andás\"",
+        "05:10 \"ahora sí me duermo\""
+      ],
+      "caption": "avisale que llegaste, no le cuesta nada a nadie ❤️",
+      "hashtags": [
+        "#mama",
+        "#familia",
+        "#humor",
+        "#argentina",
+        "#notas"
+      ]
+    },
+    {
+      "id": "no-kit-llegar",
+      "hook": "lo que hago antes de salir para volver bien",
+      "date": "viernes 20:40",
+      "title": "antes de salir ✅",
+      "items": [
+        "cargar el celu al 100",
+        "comer algo de verdad",
+        "definir quién NO maneja (casi todos)",
+        "guardar plata para la vuelta",
+        "avisarle a alguien dónde estoy",
+        "campera, porque mi vieja tiene razón"
+      ],
+      "caption": "guardalo para el viernes ✅ ¿qué le sumás?",
+      "hashtags": [
+        "#tips",
+        "#viernes",
+        "#amigos",
+        "#argentina",
+        "#notas"
+      ]
+    },
+    {
+      "id": "no-apodos",
+      "hook": "cómo tengo agendados a mis amigos en el celu",
+      "date": "jueves 16:07",
+      "title": "contactos 📱",
+      "items": [
+        "colo NO ATENDER",
+        "mati (el otro mati no)",
+        "juli llaves de repuesto",
+        "caro jefa",
+        "tomi auto",
+        "\"chico campera\" (no sé quién es)"
+      ],
+      "caption": "la 6 la tenemos todos 📱 ¿cómo tenés agendado a tu mejor amigo?",
+      "hashtags": [
+        "#amigos",
+        "#celular",
+        "#humor",
+        "#argentina",
+        "#notas"
+      ]
+    },
+    {
+      "id": "no-debates",
+      "hook": "debates que mi grupo nunca va a cerrar",
+      "date": "domingo 02:20",
+      "title": "sin resolver ⚖️",
+      "items": [
+        "si la pizza fría es mejor",
+        "si 21:00 es 21:00 o 22:30",
+        "quién rompió la silla de juli",
+        "si el que cumple paga o no paga",
+        "si los nachos cuentan como cena",
+        "si el colo tiene razón (4 a 1)"
+      ],
+      "caption": "resolvé la 4 en comentarios, que acá no pudimos ⚖️",
+      "hashtags": [
+        "#debate",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#notas"
+      ]
     }
   ]
 }

@@ -1288,6 +1288,330 @@
         "#grupodeamigos"
       ],
       "end_label": "avisá cuando llegás"
+    },
+    {
+      "id": "wr-grupo-wsp",
+      "hook": "el resumen del grupo de whatsapp, en datos 📱",
+      "slides": [
+        {
+          "label": "mensajes en un mes",
+          "big": "4812",
+          "sub": "ninguno importante"
+        },
+        {
+          "label": "planes propuestos",
+          "big": "37",
+          "sub": "con mucho entusiasmo"
+        },
+        {
+          "label": "planes que se hicieron",
+          "big": "3",
+          "sub": "uno fue de casualidad"
+        },
+        {
+          "label": "el que lee y no contesta",
+          "big": "tomi",
+          "sub": "tildes azules y silencio",
+          "count": false
+        },
+        {
+          "label": "veces que cambió el nombre",
+          "big": "19",
+          "sub": "hoy se llama \"HIELO ✨\""
+        }
+      ],
+      "caption": "¿quién lee y no contesta en el tuyo? 👀",
+      "hashtags": [
+        "#whatsapp",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ]
+    },
+    {
+      "id": "wr-colectivo",
+      "hook": "lo que pasé esperando el bondi de vuelta, en datos 🚌",
+      "slides": [
+        {
+          "label": "minutos de espera",
+          "big": "54",
+          "sub": "la app decía 6"
+        },
+        {
+          "label": "amistades nuevas",
+          "big": "2",
+          "sub": "una es un perro"
+        },
+        {
+          "label": "bondis que pasaron de largo",
+          "big": "3",
+          "sub": "me miró a los ojos"
+        },
+        {
+          "label": "lo que comí",
+          "big": "un pancho",
+          "sub": "fue lo mejor de la noche",
+          "count": false
+        },
+        {
+          "label": "llegué",
+          "big": "de día",
+          "sub": "pero llegué y sin manejar",
+          "count": false
+        }
+      ],
+      "caption": "el bondi de la vuelta es otra salida aparte 🚌 ¿qué línea te tocó?",
+      "hashtags": [
+        "#colectivo",
+        "#bondi",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ]
+    },
+    {
+      "id": "wr-asador",
+      "hook": "el resumen del año del asador del grupo 🔥",
+      "slides": [
+        {
+          "label": "asados",
+          "big": "26",
+          "sub": "\"el próximo lo hace otro\""
+        },
+        {
+          "label": "consejos que nadie pidió",
+          "big": "140",
+          "sub": "todos de Mati"
+        },
+        {
+          "label": "\"¿ya está?\"",
+          "big": "312",
+          "sub": "no, no está"
+        },
+        {
+          "label": "comió sentado",
+          "big": "2",
+          "sub": "el resto, de parado"
+        },
+        {
+          "label": "aplausos",
+          "big": "26",
+          "sub": "por eso vuelve"
+        }
+      ],
+      "caption": "un aplauso para el asador 👏 etiquetalo que no come nunca sentado",
+      "hashtags": [
+        "#asado",
+        "#asador",
+        "#amigos",
+        "#argentina",
+        "#wrapped"
+      ]
+    },
+    {
+      "id": "wr-hermana",
+      "hook": "comparé mi año con el de mi hermana menor 😳",
+      "slides": [
+        {
+          "label": "salidas mías",
+          "big": "18",
+          "sub": "me siento joven"
+        },
+        {
+          "label": "salidas de ella",
+          "big": "61",
+          "sub": "me siento de 80"
+        },
+        {
+          "label": "hora en que me duermo",
+          "big": "23:40",
+          "sub": "con la tele prendida",
+          "count": false
+        },
+        {
+          "label": "hora en que ella sale",
+          "big": "00:30",
+          "sub": "\"es temprano\"",
+          "count": false
+        },
+        {
+          "label": "quién la va a buscar",
+          "big": "yo",
+          "sub": "y lo haría siempre",
+          "count": false
+        }
+      ],
+      "caption": "mandáselo a tu hermana ❤️ ¿quién es el viejo de los dos?",
+      "hashtags": [
+        "#hermanos",
+        "#familia",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ]
+    },
+    {
+      "id": "wr-sin-plata",
+      "hook": "mis findes sin un peso, resumidos 💸",
+      "slides": [
+        {
+          "label": "en la cuenta el viernes",
+          "big": "4200",
+          "sub": "quedaban 9 días del mes"
+        },
+        {
+          "label": "salidas gratis",
+          "big": "5",
+          "sub": "plaza, mate y chisme"
+        },
+        {
+          "label": "juntadas en lo de juli",
+          "big": "4",
+          "sub": "le debo una vida"
+        },
+        {
+          "label": "mejor plan",
+          "big": "plaza",
+          "sub": "con reposera ajena",
+          "count": false
+        },
+        {
+          "label": "lo que aprendí",
+          "big": "nada",
+          "sub": "cobré y me lo gasté",
+          "count": false
+        }
+      ],
+      "caption": "¿cuál es tu mejor plan con cero pesos? 💸",
+      "hashtags": [
+        "#findemes",
+        "#amigos",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ]
+    },
+    {
+      "id": "wr-casamiento",
+      "hook": "fui a un casamiento y anoté todo 💍",
+      "slides": [
+        {
+          "label": "horas hasta que salió la comida",
+          "big": "3",
+          "sub": "casi me como el centro"
+        },
+        {
+          "label": "primos que no conocía",
+          "big": "11",
+          "sub": "a todos les dije \"¡tanto tiempo!\""
+        },
+        {
+          "label": "temas que bailé",
+          "big": "42",
+          "sub": "zapatos: 12"
+        },
+        {
+          "label": "vasos de agua",
+          "big": "7",
+          "sub": "el héroe de la noche"
+        },
+        {
+          "label": "lloré",
+          "big": "2 veces",
+          "sub": "una fue por la mesa dulce",
+          "count": false
+        }
+      ],
+      "caption": "la mesa dulce emociona a cualquiera 😭 ¿en qué momento llorás vos?",
+      "hashtags": [
+        "#casamiento",
+        "#fiesta",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ]
+    },
+    {
+      "id": "wr-la-que-organiza",
+      "hook": "el año de la que organiza todo en el grupo 📋",
+      "slides": [
+        {
+          "label": "encuestas que armó",
+          "big": "48",
+          "sub": "votaron 2"
+        },
+        {
+          "label": "\"¿y? ¿confirman?\"",
+          "big": "203",
+          "sub": "con distintos emojis"
+        },
+        {
+          "label": "reservas",
+          "big": "15",
+          "sub": "a nombre de Caro"
+        },
+        {
+          "label": "plata que le deben",
+          "big": "mucha",
+          "sub": "mejor no mirar",
+          "count": false
+        },
+        {
+          "label": "si ella no está",
+          "big": "no hay",
+          "sub": "ni grupo ni nada",
+          "count": false
+        }
+      ],
+      "caption": "etiquetá a la que organiza todo y devolvele la plata 📋",
+      "hashtags": [
+        "#amigos",
+        "#organizar",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ]
+    },
+    {
+      "id": "wr-viernes-casa",
+      "hook": "mi viernes a la noche quedándome en casa 🛋️",
+      "slides": [
+        {
+          "label": "mensajes de \"dale vení\"",
+          "big": "23",
+          "sub": "el colo mandó 19"
+        },
+        {
+          "label": "series empezadas",
+          "big": "4",
+          "sub": "terminadas: ninguna"
+        },
+        {
+          "label": "tragos",
+          "big": "0",
+          "sub": "y el sábado madrugué"
+        },
+        {
+          "label": "fotos que me mandaron",
+          "big": "31",
+          "sub": "en todas falto yo"
+        },
+        {
+          "label": "me arrepentí",
+          "big": "un poco",
+          "sub": "se me pasó con la pizza",
+          "count": false
+        }
+      ],
+      "caption": "quedarse también es un planazo 🛋️ ¿team salir o team casa?",
+      "hashtags": [
+        "#viernes",
+        "#casa",
+        "#humor",
+        "#argentina",
+        "#wrapped"
+      ]
     }
   ]
 }
